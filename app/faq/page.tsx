@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin } from "lucide-react"
 import { DiscordIcon } from "@/components/discord-icon"
 import { SiteFooter } from "@/components/site-footer"
+import FAQSelector from "@/components/faq-selector"
 
 // Simple FAQ data - no complex structures
 const faqData = [
@@ -326,14 +327,9 @@ export default function FAQPage() {
         </section>
 
         {/* Simple FAQ Layout - Just a list of questions and answers */}
-        <div className="container mx-auto px-4 py-8">
-          <div className="max-w-4xl mx-auto space-y-8">
-            {faqData.map((faq, index) => (
-              <div key={index} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-8">
-                <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">{faq.question}</h2>
-                <div className="prose prose-gray dark:prose-invert max-w-none">{faq.answer}</div>
-              </div>
-            ))}
+        <div className="container mx-auto px-4 py-12">
+          <div className="max-w-6xl mx-auto">
+            <FAQSelector />
           </div>
         </div>
       </main>
