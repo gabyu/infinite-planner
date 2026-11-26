@@ -6,7 +6,7 @@ import { recordCanvas, videoFormat } from "@/lib/review/record"
 import { drawFrame, drawImageCard, IMAGE_SIZE, VIDEO_SIZE, type ReviewAssets } from "@/lib/review/render"
 import { SAMPLE_MEMBERS, sampleFlights, type SampleMember } from "@/lib/review/sample"
 import { buildScene } from "@/lib/review/scene"
-import type { ReviewAirport } from "@/lib/review/summary"
+import type { ReviewAirport, ReviewFlight } from "@/lib/review/summary"
 
 const YEAR = 2026
 
@@ -36,8 +36,14 @@ async function loadAssets(): Promise<ReviewAssets> {
   return { logo, fonts }
 }
 
-export function ReviewStudio({ airports }: { airports: Record<string, ReviewAirport> }) {
-  const [member, setMember] = useState<SampleMember>("two-hubs")
+type Member = SampleMember | "local"
+
+export function ReviewStudio({ airports, localFlights }: { airports: Record<string, ReviewAirport>; localFlights: ReviewFlight[] }) {
+  const [member, setMember] = useState<Member>("two-hubs")
+  const members: [Member, string][] = [
+    ...(Object.keys(SAMPLE_MEMBERS) as SampleMember[]).map((key): [Member, string] => [key, SAMPLE_MEMBERS[key].label]),
+    ...(localFlights.length > 0 ? [["local", `${localFlights.length} real files on this Mac`] as [Member, string]] : []),
+  ]
   const [assets, setAssets] = useState<ReviewAssets | null>(null)
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -49,7 +55,10 @@ export function ReviewStudio({ airports }: { airports: Record<string, ReviewAirp
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const abortRef = useRef<AbortController | null>(null)
 
-  const scene = useMemo(() => buildScene(sampleFlights(member, airports), airports, YEAR, "Sample pilot"), [member, airports])
+  const scene = useMemo(
+    () => buildScene(member === "local" ? localFlights : sampleFlights(member, airports), airports, YEAR, "Sample pilot"),
+    [member, airports, localFlights],
+  )
 
   const draw = useCallback(
     (at: number) => {
@@ -91,7 +100,7 @@ export function ReviewStudio({ airports }: { airports: Record<string, ReviewAirp
   useEffect(() => () => void (video && URL.revokeObjectURL(video.url)), [video])
   useEffect(() => () => void (image && URL.revokeObjectURL(image.url)), [image])
 
-  const choose = (next: SampleMember) => {
+  const choose = (next: Member) => {
     setMember(next)
     setTime(0)
     setVideo(null)
@@ -174,14 +183,14 @@ export function ReviewStudio({ airports }: { airports: Record<string, ReviewAirp
         <div className="flex min-w-0 flex-1 flex-col gap-5">
           <div>
             <h1 className="font-display text-2xl font-semibold">2026 review preview</h1>
-            <p className="mt-1 text-sm text-slate-400">Invented members and routes. Local prototype, nothing is stored.</p>
+            <p className="mt-1 text-sm text-slate-400">Invented members, or your own flight files. Local prototype, nothing is stored.</p>
           </div>
 
           <fieldset disabled={recording} className="flex flex-wrap gap-2">
-            <legend className="mb-2 text-sm text-slate-400">Sample member</legend>
-            {(Object.keys(SAMPLE_MEMBERS) as SampleMember[]).map((key) => (
+            <legend className="mb-2 text-sm text-slate-400">Member</legend>
+            {members.map(([key, label]) => (
               <Button key={key} type="button" size="sm" variant={key === member ? "default" : "secondary"} aria-pressed={key === member} onClick={() => choose(key)}>
-                {SAMPLE_MEMBERS[key].label}
+                {label}
               </Button>
             ))}
           </fieldset>
