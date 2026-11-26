@@ -25,6 +25,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - `supabase/migrations/` 26 SQL files, applied in order; `supabase/bootstrap-first-admin.sql`
 - `scripts/` tests and data builders (`build-airport-data.mjs`, `build-airports.mjs`, `build-globe-land.mjs`)
 - `content/` guides and FAQ text
+- `lib/review/` the 2026 review (numbers, canvas scenes, in-browser MP4 recording); local preview on invented members at `/dev/review-2026` (`pnpm test:review-summary`)
 - `config/partners.ts` partner allowlist; `lib/partners/` (URL validation, server fetch, AeroHub parser, import log); `app/(planner)/import/` the partner link route
 - Design rules: [DESIGN.md](DESIGN.md) and [design-system.md](design-system.md). Follow them for any UI change.
 - Database and RLS: [database-schema.md](database-schema.md)
@@ -63,6 +64,6 @@ useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 ## Status (2026-11-26, confirm with Gab before assuming anything is live)
 - Released to production 2026-11-26: PR 18 (`cdf1412`, Export without arrival, partner import fixes), then PR 19 (`eb7bdb9`, editor panel rework, runway numbers on the map, publish on export). Gab validated both on staging.
 - ASSUMPTION, not checked against the prod database: the airport procedures migration is applied on prod (its code was already on `main` before this release). Old plan: `PROD_ROLLOUT_2026-11.local.md`.
-- Older status notes: `STATUS_HISTORY.local.md`.
+- 2026 review: prototype only, branch `feature/review-2026`, not pushed or released; no member page yet. Older status notes: `STATUS_HISTORY.local.md`.
 
 See also: [RESTORE.md](RESTORE.md).
