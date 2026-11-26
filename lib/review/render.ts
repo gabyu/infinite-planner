@@ -13,6 +13,10 @@ export interface ReviewAssets {
 
 const COLORS = { sky: "#070a14", land: "#37456f", text: "#f3f6ff", muted: "#8d97b8", line: "rgba(141,151,184,0.2)" }
 const MARGIN = 72
+/** Strength of the halo around a moving dot (1 = the first version). */
+const DOT_GLOW = 0.7
+/** Thickness of the flight tracks (1 = the first version). Their faint halo keeps its width. */
+const TRACK_WIDTH = 1.3
 
 type Ctx = CanvasRenderingContext2D
 
@@ -56,7 +60,7 @@ function strokeGlowing(ctx: Ctx, paths: Path2D[], width: number, alpha: number, 
   }
   ctx.globalCompositeOperation = "source-over"
   ctx.globalAlpha = alpha
-  ctx.lineWidth = width
+  ctx.lineWidth = width * TRACK_WIDTH
   paths.forEach((path, i) => {
     ctx.strokeStyle = BUCKET_COLORS[i]
     ctx.stroke(path)
@@ -83,10 +87,11 @@ function glowSprite(bucket: number) {
 }
 
 function glowingDot(ctx: Ctx, x: number, y: number, bucket: number, radius: number, alpha = 1) {
-  ctx.globalAlpha = alpha
+  ctx.globalAlpha = alpha * DOT_GLOW
   ctx.globalCompositeOperation = "lighter"
   ctx.drawImage(glowSprite(bucket), x - radius * 4.5, y - radius * 4.5, radius * 9, radius * 9)
   ctx.globalCompositeOperation = "source-over"
+  ctx.globalAlpha = alpha
   for (const [color, size] of [[BUCKET_COLORS[bucket], radius], ["#ffffff", radius * 0.55]] as const) {
     ctx.fillStyle = color
     ctx.beginPath()
