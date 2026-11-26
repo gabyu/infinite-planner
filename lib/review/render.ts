@@ -8,7 +8,7 @@ export const IMAGE_SIZE = { width: 1080, height: 1350 }
 
 export interface ReviewAssets {
   logo: CanvasImageSource
-  fonts: { display: string; body: string; mono: string }
+  fonts: { display: string; body: string }
 }
 
 const COLORS = { sky: "#070a14", land: "#37456f", text: "#f3f6ff", muted: "#8d97b8", line: "rgba(141,151,184,0.2)" }
@@ -136,18 +136,6 @@ function brand(ctx: Ctx, assets: ReviewAssets, x: number, centerY: number, markS
   const left = align === "left" ? x : x - width
   ctx.drawImage(assets.logo, left, centerY - markSize / 2, markSize, markSize)
   text(ctx, "Infinite Planner", left + markSize + gap, centerY + size * 0.34, { size, family: assets.fonts.display, weight: 600 })
-}
-
-function altitudeLegend(ctx: Ctx, assets: ReviewAssets, x: number, y: number, width: number) {
-  const gradient = ctx.createLinearGradient(x, 0, x + width, 0)
-  ALTITUDE_RAMP.dark.forEach((color, i) => gradient.addColorStop(i / (ALTITUDE_RAMP.dark.length - 1), color))
-  ctx.fillStyle = gradient
-  ctx.beginPath()
-  ctx.roundRect(x, y, width, 10, 5)
-  ctx.fill()
-  const options = { size: 28, family: assets.fonts.mono, color: COLORS.muted }
-  text(ctx, "0 ft", x, y + 44, options)
-  text(ctx, "40,000 ft", x + width, y + 44, { ...options, align: "right" })
 }
 
 // ---- World map ----------------------------------------------------------------------------------------------
@@ -294,7 +282,6 @@ function worldScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, t: numbe
   stat(ctx, assets, number(summary.airports * counted), plural(summary.airports, "airport"), 560, 1330, 440)
   stat(ctx, assets, number(summary.distanceNm * counted), "nautical miles", MARGIN, 1500, 936)
   ctx.globalAlpha = 1
-  altitudeLegend(ctx, assets, 660, 1668, 348)
 }
 
 function scrim(ctx: Ctx, from: number, to: number, top: boolean) {
@@ -420,7 +407,6 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   })
   stat(ctx, assets, number(hub.hub.departures), plural(hub.hub.departures, "departure"), MARGIN, 1500, 440)
   stat(ctx, assets, number(hub.hub.arrivals), plural(hub.hub.arrivals, "arrival"), 560, 1500, 440)
-  altitudeLegend(ctx, assets, 660, 1668, 348)
 }
 
 // ---- Totals -------------------------------------------------------------------------------------------------
@@ -457,7 +443,6 @@ function endScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, u: number)
   })
   ctx.globalAlpha = easeOut((u - 0.9) / 0.7)
   brand(ctx, assets, MARGIN, 1500, 132)
-  text(ctx, "infiniteplanner.gabyu.com", MARGIN, 1630, { size: 36, family: assets.fonts.mono, color: COLORS.muted })
   ctx.globalAlpha = 1
 }
 
@@ -535,6 +520,5 @@ export function drawImageCard(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets
     text(ctx, value, x, y, { size: 54, family: assets.fonts.display, weight: 600, maxWidth: 446 })
     text(ctx, label, x, y + 32, { size: 24, family: assets.fonts.body, color: COLORS.muted, maxWidth: 446 })
   })
-  altitudeLegend(ctx, assets, 64, 1250, 300)
   brand(ctx, assets, 1016, 1272, 64, "right")
 }
