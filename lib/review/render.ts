@@ -69,17 +69,31 @@ function glowSprite(bucket: number) {
   let sprite = sprites.get(bucket)
   if (!sprite) {
     sprite = document.createElement("canvas")
-    sprite.width = sprite.height = 64
+    sprite.width = sprite.height = 128
     const g = sprite.getContext("2d")!
-    const gradient = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+    const gradient = g.createRadialGradient(64, 64, 0, 64, 64, 64)
     gradient.addColorStop(0, "rgba(255,255,255,0.95)")
     gradient.addColorStop(0.18, BUCKET_COLORS[bucket].replace("rgb", "rgba").replace(")", ",0.85)"))
     gradient.addColorStop(1, BUCKET_COLORS[bucket].replace("rgb", "rgba").replace(")", ",0)"))
     g.fillStyle = gradient
-    g.fillRect(0, 0, 64, 64)
+    g.fillRect(0, 0, 128, 128)
     sprites.set(bucket, sprite)
   }
   return sprite
+}
+
+function glowingDot(ctx: Ctx, x: number, y: number, bucket: number, radius: number, alpha = 1) {
+  ctx.globalAlpha = alpha
+  ctx.globalCompositeOperation = "lighter"
+  ctx.drawImage(glowSprite(bucket), x - radius * 4.5, y - radius * 4.5, radius * 9, radius * 9)
+  ctx.globalCompositeOperation = "source-over"
+  for (const [color, size] of [[BUCKET_COLORS[bucket], radius], ["#ffffff", radius * 0.55]] as const) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(x, y, size, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.globalAlpha = 1
 }
 
 function text(
@@ -207,9 +221,8 @@ function drawMap(ctx: Ctx, scene: ReviewScene, camera: Camera, reveal: number, v
   const crowd = clamp(Math.sqrt(30 / Math.max(1, scene.routes.length)), 0.5, 1)
   strokeGlowing(ctx, paths, 3 * crowd, 0.5 + 0.45 * crowd, scene.routes.length <= 60)
 
-  ctx.globalCompositeOperation = "lighter"
-  for (const [x, y, bucket] of heads) ctx.drawImage(glowSprite(bucket), x - 22, y - 22, 44, 44)
-  ctx.globalCompositeOperation = "source-over"
+  const headRadius = 11 * clamp(Math.sqrt(20 / Math.max(1, scene.routes.length)), 0.5, 1)
+  for (const [x, y, bucket] of heads) glowingDot(ctx, x, y, bucket, headRadius)
 
   ctx.fillStyle = COLORS.text
   ctx.globalAlpha = 0.9 * easeOut(reveal * 1.6)
@@ -290,12 +303,6 @@ function scrim(ctx: Ctx, from: number, to: number, top: boolean) {
 
 // ---- Airport close-up ---------------------------------------------------------------------------------------
 
-// Top view of an airliner, nose towards +x.
-const PLANE: [number, number][] = [
-  [17, 0], [12, 2.4], [4, 2.8], [-4, 15], [-8, 15], [-4, 2.8], [-11, 2.2], [-15, 7], [-17, 7], [-15.5, 0],
-  [-17, -7], [-15, -7], [-11, -2.2], [-4, -2.8], [-8, -15], [-4, -15], [4, -2.8], [12, -2.4],
-]
-
 type Project = (east: number, north: number, heightFt: number) => [number, number]
 
 function pointAt(track: HubTrack, along: number) {
@@ -315,7 +322,7 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   const yaw = (hub.rank === 0 ? -0.5 : 0.35) + 0.75 * (u / HUB_S)
   const cos = Math.cos(yaw)
   const sin = Math.sin(yaw)
-  // A tilted view: north is foreshortened and height lifts the aircraft off the ground (exaggerated to be seen).
+  // A tilted view: north is foreshortened and height lifts the dots off the ground (exaggerated to be seen).
   const project: Project = (east, north, height) => [
     540 + (east * cos - north * sin) * scale,
     1010 - (east * sin + north * cos) * scale * 0.72 - (Math.min(height, 24000) / 6076) * scale * 4.2,
@@ -336,7 +343,7 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   const shadows = new Path2D()
   const trails = newPaths()
   const comets = newPaths()
-  const flying: { x: number; y: number; ground: [number, number]; angle: number; bucket: number; alpha: number }[] = []
+  const flying: { x: number; y: number; bucket: number; alpha: number }[] = []
 
   for (const track of hub.tracks) {
     const f = clamp((u - track.start) / HUB_TRAVEL_S)
@@ -366,20 +373,7 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
       previous = next
     }
     if (f < 1) {
-      const behind = pointAt(track, Math.max(0, along - 0.6))
-      const from = project(behind.east, behind.north, behind.height)
-      const angle =
-        along > 0.1
-          ? Math.atan2(previous[1] - from[1], previous[0] - from[0])
-          : Math.atan2(...(([a, b]) => [b[1] - a[1], b[0] - a[0]] as [number, number])([previous, project(p[4], p[5], p[6])]))
-      flying.push({
-        x: previous[0],
-        y: previous[1],
-        ground: project(head.east, head.north, 0),
-        angle,
-        bucket: bucketOf(head.height + airport.elevationFt),
-        alpha: Math.min(1, f / 0.08, (1 - f) / 0.08),
-      })
+      flying.push({ x: previous[0], y: previous[1], bucket: bucketOf(head.height + airport.elevationFt), alpha: Math.min(1, f / 0.08, (1 - f) / 0.08) })
     }
   }
 
@@ -390,7 +384,7 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   strokeGlowing(ctx, trails, 3 * crowd, 0.35 + 0.3 * crowd, hub.tracks.length <= 30)
   strokeGlowing(ctx, comets, 5, 1)
 
-  // Over the trails and under the aircraft, so the runways stay readable.
+  // Over the trails and under the dots, so the runways stay readable.
   ctx.lineCap = "round"
   for (const [width, alpha] of [[16, 0.18], [Math.max(3, scale * 0.12), 0.95]] as const) {
     ctx.strokeStyle = COLORS.text
@@ -405,29 +399,8 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   }
   ctx.globalAlpha = 1
 
-  for (const plane of flying) {
-    ctx.globalAlpha = 0.45 * plane.alpha
-    ctx.strokeStyle = BUCKET_COLORS[plane.bucket]
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.moveTo(plane.x, plane.y)
-    ctx.lineTo(...plane.ground)
-    ctx.stroke()
-    ctx.globalCompositeOperation = "lighter"
-    ctx.globalAlpha = plane.alpha
-    ctx.drawImage(glowSprite(plane.bucket), plane.x - 34, plane.y - 34, 68, 68)
-    ctx.globalCompositeOperation = "source-over"
-    ctx.save()
-    ctx.translate(plane.x, plane.y)
-    ctx.rotate(plane.angle)
-    ctx.fillStyle = COLORS.text
-    ctx.beginPath()
-    PLANE.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)))
-    ctx.closePath()
-    ctx.fill()
-    ctx.restore()
-  }
-  ctx.globalAlpha = 1
+  const dotRadius = 17 * clamp(Math.sqrt(18 / Math.max(1, hub.tracks.length)), 0.7, 1)
+  for (const dot of flying) glowingDot(ctx, dot.x, dot.y, dot.bucket, dotRadius, dot.alpha)
 
   scrim(ctx, 0, 660, true)
   scrim(ctx, 1280, VIDEO_SIZE.height, false)
