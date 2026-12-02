@@ -60,9 +60,10 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 `PROD_ROLLOUT.local.md`, `PROD_MIGRATIONS*.local.sql`, `RELEASE_*.local.md` (per-feature release notes,
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
-## Status (2026-11-26, confirm with Gab before assuming anything is live)
-- Released to production 2026-11-26: PR 18 (`cdf1412`, Export without arrival, partner import fixes), then PR 19 (`eb7bdb9`, editor panel rework, runway numbers on the map, publish on export). Gab validated both on staging.
-- ASSUMPTION, not checked against the prod database: the airport procedures migration is applied on prod (its code was already on `main` before this release). Old plan: `PROD_ROLLOUT_2026-11.local.md`.
+## Status (2026-12-02, confirm with Gab before assuming anything is live)
+- Released to production 2026-12-02: PR 21 (`1aad58b`), the flight time (hours and minutes) in the dashboard Edit details window. Gab validated it on staging. Migration `20261202000000_plan_details_flight_time.sql` is applied on staging and prod.
+- Checked on prod 2026-12-02: the airport procedures tables and functions exist.
+- Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
 - Older status notes: `STATUS_HISTORY.local.md`.
 
 See also: [RESTORE.md](RESTORE.md).
