@@ -16,6 +16,7 @@ export interface PlanDetails {
   aircraft: string | null
   departure_runway: string | null
   arrival_runway: string | null
+  flight_time_minutes: number | null
 }
 
 interface PlanDetailsDialogProps {
@@ -61,13 +62,15 @@ function RunwaySelect({ id, label, value, options, onChange }: { id: string; lab
   )
 }
 
-// Edit the details of a flight plan from the dashboard: flight number, aircraft and the two runways. They live in our system only,
+// Edit the details of a flight plan from the dashboard: flight number, aircraft, the two runways and the flight time. They live in our system only,
 // so this works on an exported plan too; the route and the downloaded file never change.
 export function PlanDetailsDialog({ plan, onClose, onSaved }: PlanDetailsDialogProps) {
   const [flightNumber, setFlightNumber] = useState("")
   const [aircraft, setAircraft] = useState("")
   const [departure, setDeparture] = useState("")
   const [arrival, setArrival] = useState("")
+  const [hours, setHours] = useState("")
+  const [minutes, setMinutes] = useState("")
   const [departureOptions, setDepartureOptions] = useState<string[]>([])
   const [arrivalOptions, setArrivalOptions] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
@@ -80,6 +83,9 @@ export function PlanDetailsDialog({ plan, onClose, onSaved }: PlanDetailsDialogP
     setAircraft(plan.aircraft ?? "")
     setDeparture(plan.departure_runway ?? "")
     setArrival(plan.arrival_runway ?? "")
+    const total = plan.flight_time_minutes
+    setHours(total ? String(Math.floor(total / 60)) : "")
+    setMinutes(total ? String(total % 60) : "")
     setError(null)
     setDepartureOptions([])
     setArrivalOptions([])
@@ -94,6 +100,12 @@ export function PlanDetailsDialog({ plan, onClose, onSaved }: PlanDetailsDialogP
 
   async function save() {
     if (!plan) return
+    // Blank hours and minutes clear the flight time; otherwise it is stored as whole minutes (1 minute to 99h 59m).
+    const flightTimeMinutes = hours === "" && minutes === "" ? null : Number(hours || 0) * 60 + Number(minutes || 0)
+    if (flightTimeMinutes !== null && (flightTimeMinutes < 1 || flightTimeMinutes > 5999)) {
+      setError("Enter a flight time between 1 minute and 99 h 59 min.")
+      return
+    }
     setSaving(true)
     setError(null)
     const details = {
@@ -101,6 +113,7 @@ export function PlanDetailsDialog({ plan, onClose, onSaved }: PlanDetailsDialogP
       aircraft: aircraft.trim() || null,
       departureRunway: departure || null,
       arrivalRunway: arrival || null,
+      flightTimeMinutes,
     }
     try {
       const response = await fetch(`/api/flight-plans/${plan.id}/details`, {
@@ -118,6 +131,7 @@ export function PlanDetailsDialog({ plan, onClose, onSaved }: PlanDetailsDialogP
         aircraft: details.aircraft,
         departure_runway: details.departureRunway,
         arrival_runway: details.arrivalRunway,
+        flight_time_minutes: details.flightTimeMinutes,
       })
       onClose()
     } catch {
@@ -156,6 +170,39 @@ export function PlanDetailsDialog({ plan, onClose, onSaved }: PlanDetailsDialogP
           <div className="grid grid-cols-2 gap-3">
             <RunwaySelect id="details-departure" label="Departure runway" value={departure} options={departureOptions} onChange={setDeparture} />
             <RunwaySelect id="details-arrival" label="Arrival runway" value={arrival} options={arrivalOptions} onChange={setArrival} />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="details-hours">Flight time</Label>
+            <div className="flex items-center gap-2">
+              <Input
+                id="details-hours"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={99}
+                step={1}
+                value={hours}
+                placeholder="0"
+                aria-label="Flight time, hours"
+                onChange={(event) => setHours(event.target.value.replace(/\D/g, "").slice(0, 2))}
+                className="w-20 font-mono"
+              />
+              <span className="text-sm text-muted-foreground">h</span>
+              <Input
+                id="details-minutes"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={59}
+                step={1}
+                value={minutes}
+                placeholder="0"
+                aria-label="Flight time, minutes"
+                onChange={(event) => setMinutes(event.target.value.replace(/\D/g, "").slice(0, 2))}
+                className="w-20 font-mono"
+              />
+              <span className="text-sm text-muted-foreground">min</span>
+            </div>
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
         </div>
