@@ -4,6 +4,9 @@ All notable changes to Infinite Planner are documented here.
 
 ## Unreleased
 
+### Added
+- **Edit the flight time from the dashboard.** The Edit details window now has hours and minutes for the flight time, on drafts and exported plans alike (the downloaded file is not touched). Leave both blank to clear it. Needs migration `20261202000000_plan_details_flight_time.sql` on staging, then prod.
+
 ## 2026-11-26 (editor panel)
 
 ### Added
