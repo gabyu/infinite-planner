@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Film, PencilRuler, Upload } from "lucide-react"
+import { PencilRuler, Upload } from "lucide-react"
 import { PageShell } from "@/components/ds/page-shell"
 import { Button } from "@/components/ui/button"
 import { ActivityOverview } from "@/components/dashboard/activity-overview"
@@ -10,9 +10,7 @@ import { SignInPrompt } from "@/components/dashboard/sign-in-prompt"
 import { FLIGHT_PLAN_SUMMARY_COLUMNS, HISTORY_PAGE_SIZE, type FlightPlanSummary } from "@/lib/flight-plans"
 import { getViewer, isLibraryOpenFor } from "@/lib/library"
 import { getServerSupabase } from "@/lib/supabase/server"
-import { copy } from "@/lib/copy"
 import { REVIEW_YEAR, reviewEnabled } from "@/lib/review/config"
-import { fill } from "@/lib/review/text"
 import { privatePageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = privatePageMetadata("Dashboard")
@@ -34,7 +32,7 @@ function displayNameOf(meta: Record<string, any> | undefined) {
   )
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: { view?: string } }) {
   const supabase = getServerSupabase()
   const {
     data: { user },
@@ -99,18 +97,15 @@ export default async function DashboardPage() {
               <PencilRuler /> Route Sketch
             </Link>
           </Button>
-          {reviewEnabled() && (
-            <Button asChild variant="outline">
-              <Link href="/review" className="no-underline">
-                <Film /> {fill(copy.review.dashboardLink, { year: REVIEW_YEAR })}
-              </Link>
-            </Button>
-          )}
         </div>
       }
     >
       <RefreshIfStale renderedAt={renderedAt} />
-      <ActivityOverview exportTimes={exportTimes} />
+      <ActivityOverview
+        exportTimes={exportTimes}
+        initialView={searchParams.view === "map" ? "map" : "calendar"}
+        review={reviewEnabled() ? { year: REVIEW_YEAR, href: "/review" } : null}
+      />
 
       <section className="mt-8" aria-labelledby="my-flights-title">
         <h2 id="my-flights-title" className="mb-3 text-sm font-semibold">

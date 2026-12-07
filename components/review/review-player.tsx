@@ -1,34 +1,26 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Pause, Play, Share2 } from "lucide-react"
+import { Pause, Play } from "lucide-react"
 import type React from "react"
 import { Button } from "@/components/ui/button"
+import { OutputActions, type Output } from "@/components/review/output-actions"
+import { ReviewStills } from "@/components/review/review-stills"
 import { copy } from "@/lib/copy"
 import { recordCanvas, videoFormat } from "@/lib/review/record"
-import { drawFrame, drawImageCard, IMAGE_SIZE, VIDEO_SIZE, type ReviewAssets } from "@/lib/review/render"
+import { drawFrame, VIDEO_SIZE, type ReviewAssets } from "@/lib/review/render"
 import type { ReviewScene } from "@/lib/review/scene"
 import { fill } from "@/lib/review/text"
 
 const words = copy.review
 
-interface Output {
-  blob: Blob
-  url: string
-  name: string
-}
-
-const canShareFile = (output: Output) =>
-  typeof navigator !== "undefined" && typeof navigator.canShare === "function" && navigator.canShare({ files: [new File([output.blob], output.name, { type: output.blob.type })] })
-
-// The review's video player and its two exports. Everything is drawn and recorded in this browser: the video and the
-// image are never uploaded. `fileBase` names the files ("infinite-planner-2026"); `extra` adds buttons to the row.
+// The review's video player, with the video to record and the ready-made images next to it. Everything is drawn and
+// recorded in this browser: nothing is uploaded. `fileBase` names the files ("infinite-planner-2026"); `extra` adds buttons to the row.
 export function ReviewPlayer({ scene, assets, fileBase, extra }: { scene: ReviewScene; assets: ReviewAssets; fileBase: string; extra?: React.ReactNode }) {
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [recording, setRecording] = useState(false)
   const [video, setVideo] = useState<Output | null>(null)
-  const [image, setImage] = useState<Output | null>(null)
   const [error, setError] = useState<string | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const abortRef = useRef<AbortController | null>(null)
@@ -65,13 +57,11 @@ export function ReviewPlayer({ scene, assets, fileBase, extra }: { scene: Review
     return () => cancelAnimationFrame(frame)
   }, [playing, scene.duration])
 
-  // A new scene (the name was switched) makes the saved files out of date. Object URLs hold the file in memory until released.
+  // A new scene makes the recorded video out of date. Object URLs hold the file in memory until released.
   useEffect(() => {
     setVideo(null)
-    setImage(null)
   }, [scene])
   useEffect(() => () => void (video && URL.revokeObjectURL(video.url)), [video])
-  useEffect(() => () => void (image && URL.revokeObjectURL(image.url)), [image])
 
   async function makeVideo() {
     const canvas = canvasRef.current
@@ -91,26 +81,6 @@ export function ReviewPlayer({ scene, assets, fileBase, extra }: { scene: Review
     }
   }
 
-  function makeImage() {
-    setError(null)
-    const canvas = document.createElement("canvas")
-    canvas.width = IMAGE_SIZE.width
-    canvas.height = IMAGE_SIZE.height
-    drawImageCard(canvas.getContext("2d")!, scene, assets)
-    canvas.toBlob((blob) => {
-      if (!blob) return setError(words.imageFailed)
-      setImage({ blob, url: URL.createObjectURL(blob), name: `${fileBase}.png` })
-    }, "image/png")
-  }
-
-  async function share(output: Output) {
-    try {
-      await navigator.share({ files: [new File([output.blob], output.name, { type: output.blob.type })] })
-    } catch {
-      // Closing the share sheet is not an error.
-    }
-  }
-
   const unsupported = videoFormat() === null
   const percent = Math.round((time / scene.duration) * 100)
 
@@ -124,7 +94,7 @@ export function ReviewPlayer({ scene, assets, fileBase, extra }: { scene: Review
         aria-label={fill(words.canvasLabel, { count: scene.summary.flights })}
         className="h-[min(78vh,760px)] w-auto max-w-full shrink-0 self-center rounded-xl border md:self-start"
       />
-      <div className="flex min-w-0 max-w-md flex-1 flex-col gap-5">
+      <div className="flex min-w-0 max-w-xl flex-1 flex-col gap-6">
         <div className="flex items-center gap-3">
           <Button type="button" size="icon" variant="outline" disabled={recording} aria-label={playing ? words.pause : words.play} onClick={() => setPlaying((p) => !p)}>
             {playing ? <Pause /> : <Play />}
@@ -154,9 +124,6 @@ export function ReviewPlayer({ scene, assets, fileBase, extra }: { scene: Review
               {words.cancel}
             </Button>
           )}
-          <Button type="button" variant="outline" disabled={recording} onClick={makeImage}>
-            {words.makeImage}
-          </Button>
           {extra}
         </div>
 
@@ -169,39 +136,12 @@ export function ReviewPlayer({ scene, assets, fileBase, extra }: { scene: Review
             <video src={video.url} controls playsInline className="w-48 rounded-lg border" />
             <figcaption className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               {fill(words.videoReady, { size: (video.blob.size / 1e6).toFixed(1) })}
-              <Button asChild size="sm">
-                <a href={video.url} download={video.name}>
-                  {words.saveVideo}
-                </a>
-              </Button>
-              {canShareFile(video) && (
-                <Button type="button" size="sm" variant="outline" onClick={() => share(video)}>
-                  <Share2 /> {words.share}
-                </Button>
-              )}
+              <OutputActions output={video} saveLabel={words.saveVideo} />
             </figcaption>
           </figure>
         )}
-        {image && (
-          <figure className="flex flex-col gap-3">
-            {/* A blob made in this tab: next/image has nothing to optimise. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image.url} alt={words.imageAlt} width={IMAGE_SIZE.width} height={IMAGE_SIZE.height} className="h-auto w-56 rounded-lg border" />
-            <figcaption className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              {words.imageReady}
-              <Button asChild size="sm">
-                <a href={image.url} download={image.name}>
-                  {words.saveImage}
-                </a>
-              </Button>
-              {canShareFile(image) && (
-                <Button type="button" size="sm" variant="outline" onClick={() => share(image)}>
-                  <Share2 /> {words.share}
-                </Button>
-              )}
-            </figcaption>
-          </figure>
-        )}
+
+        <ReviewStills scene={scene} assets={assets} fileBase={fileBase} />
       </div>
     </div>
   )
