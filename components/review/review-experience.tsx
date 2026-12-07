@@ -17,7 +17,6 @@ type Load = { state: "loading" } | { state: "failed" } | { state: "ready"; data:
 // `initialData` skips the download: the local preview feeds it a sample member.
 export function ReviewExperience({ pilot, initialData }: { pilot: string | null; initialData?: ReviewData }) {
   const [load, setLoad] = useState<Load>(initialData ? { state: "ready", data: initialData } : { state: "loading" })
-  const [showName, setShowName] = useState(true)
   const { assets, failed } = useReviewAssets()
 
   useEffect(() => {
@@ -33,8 +32,7 @@ export function ReviewExperience({ pilot, initialData }: { pilot: string | null;
   }, [initialData])
 
   const data = load.state === "ready" ? load.data : null
-  const name = showName ? pilot : null
-  const scene = useMemo(() => (data && data.flights.length > 0 ? buildScene(data.flights, data.airports, data.year, name) : null), [data, name])
+  const scene = useMemo(() => (data && data.flights.length > 0 ? buildScene(data.flights, data.airports, data.year, pilot) : null), [data, pilot])
 
   if (load.state === "failed" || failed) return <p className="text-sm text-muted-foreground">{words.loadError}</p>
   if (load.state === "loading" || !assets) return <div role="status" aria-label={words.loading} className="aspect-[9/16] h-[min(78vh,760px)] animate-pulse rounded-xl bg-muted" />
@@ -57,14 +55,6 @@ export function ReviewExperience({ pilot, initialData }: { pilot: string | null;
       scene={scene}
       assets={assets}
       fileBase={`infinite-planner-${scene.year}`}
-      extra={
-        pilot ? (
-          <label className="flex h-[var(--control-h)] items-center gap-2 text-sm">
-            <input type="checkbox" checked={showName} onChange={(event) => setShowName(event.target.checked)} className="h-4 w-4 accent-primary" />
-            {words.showName}
-          </label>
-        ) : null
-      }
     />
   )
 }

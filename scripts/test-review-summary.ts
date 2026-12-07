@@ -4,7 +4,6 @@ import { summarizeYear, type ReviewAirport, type ReviewFlight } from "@/lib/revi
 
 const airport = (icao: string, country: string, lat: number, lng: number): ReviewAirport => ({
   icao,
-  code: icao,
   city: icao,
   country,
   lat,
