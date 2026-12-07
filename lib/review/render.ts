@@ -20,6 +20,7 @@ const TRACK_WIDTH = 1.3
 
 type Ctx = CanvasRenderingContext2D
 
+const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v))
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const easeOut = (t: number) => 1 - (1 - clamp(t)) ** 3
@@ -275,6 +276,13 @@ function worldScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, t: numbe
     color: COLORS.muted,
     maxWidth: 936,
   })
+
+  // In creation order the date follows the routes as they are drawn.
+  if (scene.chronological) {
+    let latest: number | null = null
+    for (const route of scene.routes) if (reveal > route.start && route.at !== null) latest = route.at
+    if (latest !== null) text(ctx, shortDate.format(latest), VIDEO_SIZE.width - MARGIN, 460, { size: 46, family: assets.fonts.body, color: COLORS.muted, align: "right" })
+  }
 
   const counted = easeOut(reveal)
   ctx.globalAlpha = easeOut((t - 0.6) / 0.6)

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { recordCanvas, videoFormat } from "@/lib/review/record"
 import { drawFrame, drawImageCard, IMAGE_SIZE, VIDEO_SIZE, type ReviewAssets } from "@/lib/review/render"
 import { SAMPLE_MEMBERS, sampleFlights, type SampleMember } from "@/lib/review/sample"
-import { buildScene } from "@/lib/review/scene"
+import { buildScene, type ReviewOrder } from "@/lib/review/scene"
 import type { ReviewAirport, ReviewFlight } from "@/lib/review/summary"
 
 const YEAR = 2026
@@ -37,6 +37,7 @@ type Member = SampleMember | "local"
 
 export function ReviewStudio({ airports, localFlights }: { airports: Record<string, ReviewAirport>; localFlights: ReviewFlight[] }) {
   const [member, setMember] = useState<Member>("two-hubs")
+  const [order, setOrder] = useState<ReviewOrder>("chronological")
   const members: [Member, string][] = [
     ...(Object.keys(SAMPLE_MEMBERS) as SampleMember[]).map((key): [Member, string] => [key, SAMPLE_MEMBERS[key].label]),
     ...(localFlights.length > 0 ? [["local", `${localFlights.length} real files on this Mac`] as [Member, string]] : []),
@@ -53,8 +54,8 @@ export function ReviewStudio({ airports, localFlights }: { airports: Record<stri
   const abortRef = useRef<AbortController | null>(null)
 
   const scene = useMemo(
-    () => buildScene(member === "local" ? localFlights : sampleFlights(member, airports), airports, YEAR, "Sample pilot"),
-    [member, airports, localFlights],
+    () => buildScene(member === "local" ? localFlights : sampleFlights(member, airports), airports, YEAR, "Sample pilot", order),
+    [member, airports, localFlights, order],
   )
 
   const draw = useCallback(
@@ -96,6 +97,13 @@ export function ReviewStudio({ airports, localFlights }: { airports: Record<stri
   // Object URLs hold the whole file in memory until they are released.
   useEffect(() => () => void (video && URL.revokeObjectURL(video.url)), [video])
   useEffect(() => () => void (image && URL.revokeObjectURL(image.url)), [image])
+
+  const chooseOrder = (next: ReviewOrder) => {
+    setOrder(next)
+    setTime(0)
+    setVideo(null)
+    setImage(null)
+  }
 
   const choose = (next: Member) => {
     setMember(next)
@@ -187,6 +195,20 @@ export function ReviewStudio({ airports, localFlights }: { airports: Record<stri
             <legend className="mb-2 text-sm text-slate-400">Member</legend>
             {members.map(([key, label]) => (
               <Button key={key} type="button" size="sm" variant={key === member ? "default" : "secondary"} aria-pressed={key === member} onClick={() => choose(key)}>
+                {label}
+              </Button>
+            ))}
+          </fieldset>
+
+          <fieldset disabled={recording} className="flex flex-wrap gap-2">
+            <legend className="mb-2 text-sm text-slate-400">Order of the flights</legend>
+            {(
+              [
+                ["chronological", "As created"],
+                ["as-given", "As listed"],
+              ] as const
+            ).map(([key, label]) => (
+              <Button key={key} type="button" size="sm" variant={key === order ? "default" : "secondary"} aria-pressed={key === order} onClick={() => chooseOrder(key)}>
                 {label}
               </Button>
             ))}

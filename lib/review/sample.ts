@@ -145,10 +145,13 @@ function synthesize(origin: ReviewAirport, arrival: ReviewAirport, seed: number)
 }
 
 export function sampleFlights(member: SampleMember, airports: Record<string, ReviewAirport>): ReviewFlight[] {
-  return SAMPLE_MEMBERS[member].flights.flatMap((pair, i) => {
+  const flights = SAMPLE_MEMBERS[member].flights.flatMap((pair, i) => {
     const [from, to] = pair.split("-")
     // A few repeats, as a real member has on a favourite route.
     const times = member === "two-hubs" && i < 6 ? 2 : 1
     return airports[from] && airports[to] ? Array.from({ length: times }, (_, k) => synthesize(airports[from], airports[to], i * 3 + k * 5 + 1)) : []
   })
+  // Dates spread over the two months since accounts opened, deliberately not in the order of the list.
+  const first = Date.UTC(2026, 9, 6)
+  return flights.map((flight, j) => ({ ...flight, at: first + (((j * 37) % flights.length) / flights.length) * 60 * 86_400_000 }))
 }

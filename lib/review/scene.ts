@@ -22,6 +22,8 @@ export interface WorldRoute {
   /** Draw window inside the world scene, 0..1. */
   start: number
   length: number
+  /** When the first flight of this route was created, if known. */
+  at: number | null
 }
 
 export interface HubTrack {
@@ -29,6 +31,8 @@ export interface HubTrack {
   /** East NM, north NM, height above the field in ft, distance flown along the track in NM. Ordered as flown. */
   points: Float32Array
   lengthNm: number
+  /** When the flight was created (epoch ms), 0 if unknown. */
+  at: number
   /** Seconds into the hub scene. */
   start: number
 }
@@ -41,7 +45,12 @@ export interface HubScene {
   runways: [number, number, number, number][]
 }
 
+/** "chronological": flights play in the order they were created. "as-given": in the order of the list. */
+export type ReviewOrder = "chronological" | "as-given"
+
 export interface ReviewScene {
+  /** True when flights play in creation order and every one has a date, so the video can show the date. */
+  chronological: boolean
   year: number
   pilot: string | null
   summary: ReviewSummary
@@ -123,21 +132,23 @@ function distanceAlong(path: LatLngAlt[], index: number) {
 
 // There and back, and a route flown ten times, are the same line on a world map: draw it once.
 function worldFlights(flights: ReviewFlight[]) {
-  const pairs = new Map<string, { flight: ReviewFlight; flown: number }>()
-  for (const flight of flights) {
+  const pairs = new Map<string, { flight: ReviewFlight; flown: number; index: number }>()
+  flights.forEach((flight, index) => {
     const key = [flight.origin, flight.destination].sort().join("-")
     const pair = pairs.get(key)
     if (pair) pair.flown++
-    else pairs.set(key, { flight, flown: 1 })
-  }
+    else pairs.set(key, { flight, flown: 1, index })
+  })
+  // The most flown pairs are kept, then drawn in the order of their first flight.
   return [...pairs.values()]
     .sort((a, b) => b.flown - a.flown)
     .slice(0, WORLD_MAX_ROUTES)
+    .sort((a, b) => a.index - b.index)
     .map((pair) => pair.flight)
 }
 
 // The part of a flight within HUB_TRACK_NM of the airport, as local east/north/height, a point every NM at most.
-function hubTrack(path: LatLngAlt[], airport: ReviewAirport, kind: HubTrack["kind"]): Omit<HubTrack, "start"> | null {
+function hubTrack(path: LatLngAlt[], airport: ReviewAirport, kind: HubTrack["kind"]): Omit<HubTrack, "start" | "at"> | null {
   const ordered = kind === "departure" ? path : [...path].reverse()
   const cos = Math.cos(airport.lat * DEG)
   const local = (p: LatLngAlt) => [wrapLng(p[1] - airport.lng) * cos * 60, (p[0] - airport.lat) * 60, Math.max(0, p[2] - airport.elevationFt)]
@@ -169,26 +180,29 @@ function hubTrack(path: LatLngAlt[], airport: ReviewAirport, kind: HubTrack["kin
 
 export const HUB_TRAVEL_S = 3.4
 
-function hubScene(hub: Hub, rank: 0 | 1, flights: ReviewFlight[]): HubScene {
+function hubScene(hub: Hub, rank: 0 | 1, flights: ReviewFlight[], chronological: boolean): HubScene {
   const { airport } = hub
   const departures: Omit<HubTrack, "start">[] = []
   const arrivals: Omit<HubTrack, "start">[] = []
   for (const flight of flights) {
     if (flight.origin === airport.icao) {
       const track = hubTrack(flight.path, airport, "departure")
-      if (track) departures.push(track)
+      if (track) departures.push({ ...track, at: flight.at ?? 0 })
     }
     if (flight.destination === airport.icao) {
       const track = hubTrack(flight.path, airport, "arrival")
-      if (track) arrivals.push(track)
+      if (track) arrivals.push({ ...track, at: flight.at ?? 0 })
     }
   }
-  // Take turns between departures and arrivals, so both happen all through the scene.
-  const mixed: Omit<HubTrack, "start">[] = []
-  for (let i = 0; i < Math.max(departures.length, arrivals.length); i++) {
-    if (departures[i]) mixed.push(departures[i])
-    if (arrivals[i]) mixed.push(arrivals[i])
-  }
+  // In creation order, a departure and an arrival take their true place. Otherwise they take turns, so both
+  // happen all through the scene.
+  let mixed: Omit<HubTrack, "start">[] = []
+  if (chronological) mixed = [...departures, ...arrivals].sort((a, b) => a.at - b.at)
+  else
+    for (let i = 0; i < Math.max(departures.length, arrivals.length); i++) {
+      if (departures[i]) mixed.push(departures[i])
+      if (arrivals[i]) mixed.push(arrivals[i])
+    }
   const shown =
     mixed.length <= HUB_MAX_TRACKS ? mixed : Array.from({ length: HUB_MAX_TRACKS }, (_, i) => mixed[Math.floor((i * mixed.length) / HUB_MAX_TRACKS)])
   const window = HUB_S - 0.6 - HUB_TRAVEL_S - 0.5
@@ -228,22 +242,33 @@ function boundsOf(routes: WorldRoute[]) {
   return { centerLng, minX: -half, maxX: half, minLat, maxLat }
 }
 
-export function buildScene(flights: ReviewFlight[], airports: Record<string, ReviewAirport>, year: number, pilot: string | null): ReviewScene {
+export function buildScene(
+  flights: ReviewFlight[],
+  airports: Record<string, ReviewAirport>,
+  year: number,
+  pilot: string | null,
+  order: ReviewOrder = "chronological",
+): ReviewScene {
   const usable = flights.filter((f) => f.path.length > 1)
+  const chronological = order === "chronological"
+  // A stable sort: flights without a date keep their place.
+  if (chronological) usable.sort((a, b) => (a.at ?? 0) - (b.at ?? 0))
   const summary = summarizeYear(usable, airports)
   const drawn = worldFlights(usable)
   const routes = drawn.map((flight, i) => ({
     points: worldPoints(flight.path),
     start: drawn.length > 1 ? (i / (drawn.length - 1)) * 0.62 : 0.1,
     length: 0.38,
+    at: flight.at ?? null,
   }))
   const stops = new Map<string, [number, number]>()
   for (const f of usable) {
     stops.set(f.origin, [f.path[0][0], f.path[0][1]])
     stops.set(f.destination, [f.path[f.path.length - 1][0], f.path[f.path.length - 1][1]])
   }
-  const hubs = summary.hubs.map((hub, rank) => hubScene(hub, rank as 0 | 1, usable))
+  const hubs = summary.hubs.map((hub, rank) => hubScene(hub, rank as 0 | 1, usable, chronological))
   return {
+    chronological: chronological && usable.length > 0 && usable.every((f) => f.at !== undefined),
     year,
     pilot,
     summary,
