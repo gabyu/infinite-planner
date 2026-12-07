@@ -10,8 +10,7 @@ export const IMAGE_SIZE = { width: 1080, height: 1350 }
 
 export interface ReviewAssets {
   logo: CanvasImageSource
-  /** `mono` is for the big airport code at the top of each airport close-up. */
-  fonts: { display: string; body: string; mono: string }
+  fonts: { display: string; body: string }
 }
 
 const COLORS = { sky: "#070a14", land: "#37456f", text: "#f3f6ff", muted: "#8d97b8", line: "rgba(141,151,184,0.2)" }
@@ -409,7 +408,7 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   scrim(ctx, 1280, VIDEO_SIZE.height, false)
 
   const alone = scene.hubs.length === 1
-  text(ctx, airport.icao, MARGIN, 390, { size: 210, family: assets.fonts.mono, weight: 600 })
+  text(ctx, airport.icao, MARGIN, 390, { size: 230, family: assets.fonts.display, weight: 700 })
   text(ctx, airport.city, MARGIN, 475, { size: 60, family: assets.fonts.body, maxWidth: 936 })
   text(ctx, hub.rank === 1 ? words.hubSecond : scene.summary.flights === 1 ? words.hubSingleFlight : alone ? words.hubOnly : words.hubFirst, MARGIN, 540, {
     size: 42,
