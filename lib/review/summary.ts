@@ -7,6 +7,8 @@ export interface ReviewFlight {
   destination: string
   path: LatLngAlt[]
   flightTimeMinutes?: number | null
+  /** When the plan was created (epoch milliseconds): the order the review plays them in. */
+  at?: number
 }
 
 export interface ReviewAirport {
