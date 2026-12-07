@@ -12,8 +12,13 @@ export interface Output {
 
 const fileOf = (output: Output) => new File([output.blob], output.name, { type: output.blob.type })
 
+// Phones and tablets (a touch screen as the main pointer). On a computer the browser's share sheet is unreliable for
+// large files, and Save does the job.
 const canShareFile = (output: Output) =>
-  typeof navigator !== "undefined" && typeof navigator.canShare === "function" && navigator.canShare({ files: [fileOf(output)] })
+  typeof navigator !== "undefined" &&
+  typeof navigator.canShare === "function" &&
+  window.matchMedia("(pointer: coarse)").matches &&
+  navigator.canShare({ files: [fileOf(output)] })
 
 async function share(output: Output) {
   try {

@@ -123,7 +123,7 @@ export const copy = {
     emptyBody: "Your review is built from the flight plans you export. Export one and it appears here.",
     emptyAction: "Convert a flight",
     dashboardLink: "{year} review",
-    thanks: "Thank you for planning your flights with Infinite Planner.", // PROVISIONAL
+    thanks: "Thank you for planning your flights with Infinite Planner.",
     play: "Play",
     pause: "Pause",
     position: "Position in the video, in seconds",
@@ -140,12 +140,12 @@ export const copy = {
     cancelled: "Recording cancelled.",
     encoderFailed: "The browser's video encoder failed. Try again.",
     canvasLabel: "Animation of your {count} flight plans",
-    stillsHeading: "Ready-made images", // PROVISIONAL
-    stillStats: "Your year in numbers", // PROVISIONAL
-    stillWorld: "All your flight plans", // PROVISIONAL
-    stillAirport: "{airport}", // PROVISIONAL
-    save: "Save", // PROVISIONAL
-    saveStill: "Save the image: {label}", // PROVISIONAL
+    stillsHeading: "Ready-made images",
+    stillStats: "Your year in numbers",
+    stillWorld: "All your flight plans",
+    stillAirport: "{airport}",
+    save: "Save",
+    saveStill: "Save the image: {label}",
     // Written on the video and the image
     video: {
       headline: "My {year}",
