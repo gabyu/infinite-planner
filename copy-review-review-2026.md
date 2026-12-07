@@ -15,3 +15,16 @@
 | `videoReady`, `imageReady` | After making | Your video is ready ({size} MB). / Your image is ready. |
 | `videoUnsupported`, `videoFailed`, `imageFailed`, `tabHidden`, `cancelled`, `encoderFailed` | Problems | see `lib/copy.ts` |
 | `video.*` | On the video and the image | My {year}; Custom FPLs by {name} (Every flight I planned, if an account has no name); flight plan(s), airport(s), country/countries, departure(s), arrival(s), nautical miles, flight time entered, {hours} h, {from} to {to}, longest route, {distance} NM, busiest airport, {movements}; My busiest airport, My second airport, My home airport, Where I took off |
+
+## To approve (added 2026-12-07)
+Marked `// PROVISIONAL`: production is blocked until you approve them. The "Make image" button is gone, replaced by ready-made images beside the video, so `makeImage`, `imageReady`, `imageFailed`, `imageAlt` and `saveImage` were removed.
+
+| Key | Where | Text |
+|---|---|---|
+| `thanks` | First sentence under the page title, before `intro` | Thank you for planning your flights with Infinite Planner. |
+| `stillsHeading` | Title of the ready-made images | Ready-made images |
+| `stillStats` | Caption: the stats card | Your year in numbers |
+| `stillWorld` | Caption: the map with every flight plan | All your flight plans |
+| `stillAirport` | Caption: one image per airport | {airport} (the 4-letter code) |
+| `save` | Button under each image | Save |
+| `saveStill` | Screen-reader label of that button | Save the image: {label} |
