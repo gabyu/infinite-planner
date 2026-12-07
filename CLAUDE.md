@@ -64,6 +64,6 @@ useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 ## Status (2026-11-26, confirm with Gab before assuming anything is live)
 - Released to production 2026-11-26: PR 18 (`cdf1412`, Export without arrival, partner import fixes), then PR 19 (`eb7bdb9`, editor panel rework, runway numbers on the map, publish on export). Gab validated both on staging.
 - ASSUMPTION, not checked against the prod database: the airport procedures migration is applied on prod (its code was already on `main` before this release). Old plan: `PROD_ROLLOUT_2026-11.local.md`.
-- 2026 review: built on branch `feature/review-2026`, not pushed or released; its copy is PROVISIONAL, which blocks a production build until approved. Not tested with a real signed-in member or against staging.
+- 2026 review: built on branch `feature/review-2026`, not pushed or released; its copy is approved (2026-12-07). Not tested with a real signed-in member or against staging.
 
 See also: [RESTORE.md](RESTORE.md).

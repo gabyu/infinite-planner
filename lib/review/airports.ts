@@ -15,7 +15,6 @@ export function reviewAirports(codes: Iterable<string>): Record<string, ReviewAi
     if (!info || !data) continue
     out[info.icao] = {
       icao: info.icao,
-      code: info.iata || info.icao,
       city: shortCity(info.city) || info.name,
       country: info.country,
       lat: data.lat,

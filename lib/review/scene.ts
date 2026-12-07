@@ -62,8 +62,6 @@ export interface ReviewScene {
   /** Longitude the world map is centred on, and the box (degrees from it) that holds every route. */
   bounds: { centerLng: number; minX: number; maxX: number; minLat: number; maxLat: number }
   hubs: HubScene[]
-  /** ICAO code -> the short code shown on screen. */
-  codes: Record<string, string>
   duration: number
 }
 
@@ -277,7 +275,6 @@ export function buildScene(
     land: land(),
     bounds: boundsOf(routes),
     hubs,
-    codes: Object.fromEntries([...stops.keys()].flatMap((icao) => (airports[icao] ? [[icao, airports[icao].code]] : []))),
     duration: INTRO_AND_WORLD_S + hubs.length * HUB_S + END_S,
   }
 }

@@ -15,8 +15,6 @@ export interface ReviewFlight {
 
 export interface ReviewAirport {
   icao: string
-  /** IATA code when there is one, else the ICAO code. */
-  code: string
   city: string
   country: string
   lat: number

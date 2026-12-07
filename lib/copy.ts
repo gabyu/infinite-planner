@@ -112,60 +112,59 @@ export const copy = {
   },
 
   // Live airport information (editor Options). Every line below waits for Gabriel's approval.
-  // The yearly review: the page, and the words written on the video and the image. {placeholders} are filled in by fill().
+  // The yearly review: the page, and the words written on the video and the image (approved by Gab on 2026-12-07). {placeholders} are filled in by fill().
   review: {
-    title: "Your {year} review", // PROVISIONAL
-    intro: "Everything you planned this year, as a video and an image to share.", // PROVISIONAL
-    signIn: "Your review is built from your exported flight plans. Sign in to see it.", // PROVISIONAL
-    loading: "Preparing your review", // PROVISIONAL
-    loadError: "Couldn't load your review right now. Try again in a moment.", // PROVISIONAL
-    emptyTitle: "Nothing to review yet", // PROVISIONAL
-    emptyBody: "Your review is built from the flight plans you export. Export one and it appears here.", // PROVISIONAL
-    emptyAction: "Convert a flight", // PROVISIONAL
-    dashboardLink: "{year} review", // PROVISIONAL
-    play: "Play", // PROVISIONAL
-    pause: "Pause", // PROVISIONAL
-    position: "Position in the video, in seconds", // PROVISIONAL
-    showName: "Show my name", // PROVISIONAL
-    makeVideo: "Make video", // PROVISIONAL
-    makeImage: "Make image", // PROVISIONAL
-    recording: "Recording, {percent}%", // PROVISIONAL
-    recordingHint: "Keep this tab open until it's done.", // PROVISIONAL
-    cancel: "Cancel", // PROVISIONAL
-    saveVideo: "Save video", // PROVISIONAL
-    saveImage: "Save image", // PROVISIONAL
-    share: "Share", // PROVISIONAL
-    videoReady: "Your video is ready ({size} MB).", // PROVISIONAL
-    imageReady: "Your image is ready.", // PROVISIONAL
-    videoUnsupported: "This browser can't record video. Make the image instead.", // PROVISIONAL
-    videoFailed: "The video couldn't be made. Try again.", // PROVISIONAL
-    imageFailed: "The image couldn't be made. Try again.", // PROVISIONAL
-    tabHidden: "Recording stopped because the tab was hidden. Keep it open and try again.", // PROVISIONAL
-    cancelled: "Recording cancelled.", // PROVISIONAL
-    encoderFailed: "The browser's video encoder failed. Try again.", // PROVISIONAL
-    canvasLabel: "Animation of your {count} flight plans", // PROVISIONAL
-    imageAlt: "Still image of your review", // PROVISIONAL
+    title: "Your {year} review",
+    intro: "Everything you planned this year, as a video and an image to share.",
+    signIn: "Your review is built from your exported flight plans. Sign in to see it.",
+    loading: "Preparing your review",
+    loadError: "Couldn't load your review right now. Try again in a moment.",
+    emptyTitle: "Nothing to review yet",
+    emptyBody: "Your review is built from the flight plans you export. Export one and it appears here.",
+    emptyAction: "Convert a flight",
+    dashboardLink: "{year} review",
+    play: "Play",
+    pause: "Pause",
+    position: "Position in the video, in seconds",
+    makeVideo: "Make video",
+    makeImage: "Make image",
+    recording: "Recording, {percent}%",
+    recordingHint: "Keep this tab open until it's done.",
+    cancel: "Cancel",
+    saveVideo: "Save video",
+    saveImage: "Save image",
+    share: "Share",
+    videoReady: "Your video is ready ({size} MB).",
+    imageReady: "Your image is ready.",
+    videoUnsupported: "This browser can't record video. Make the image instead.",
+    videoFailed: "The video couldn't be made. Try again.",
+    imageFailed: "The image couldn't be made. Try again.",
+    tabHidden: "Recording stopped because the tab was hidden. Keep it open and try again.",
+    cancelled: "Recording cancelled.",
+    encoderFailed: "The browser's video encoder failed. Try again.",
+    canvasLabel: "Animation of your {count} flight plans",
+    imageAlt: "Still image of your review",
     // Written on the video and the image
     video: {
-      headline: "My {year}", // PROVISIONAL
-      byName: "Flight plans by {name}", // PROVISIONAL
-      byNobody: "Every flight I planned", // PROVISIONAL
-      flightPlan: { one: "flight plan", other: "flight plans" }, // PROVISIONAL
-      airport: { one: "airport", other: "airports" }, // PROVISIONAL
-      country: { one: "country", other: "countries" }, // PROVISIONAL
-      departure: { one: "departure", other: "departures" }, // PROVISIONAL
-      arrival: { one: "arrival", other: "arrivals" }, // PROVISIONAL
-      movement: { one: "movement", other: "movements" }, // PROVISIONAL
-      nauticalMiles: "nautical miles", // PROVISIONAL
-      flightTime: "flight time entered", // PROVISIONAL
-      hours: "{hours} h", // PROVISIONAL
-      route: "{from} to {to}", // PROVISIONAL
-      longestRoute: "longest route, {distance} NM", // PROVISIONAL
-      busiestAirport: "busiest airport, {movements}", // PROVISIONAL
-      hubFirst: "My busiest airport", // PROVISIONAL
-      hubSecond: "My second airport", // PROVISIONAL
-      hubOnly: "My home airport", // PROVISIONAL
-      hubSingleFlight: "Where I took off", // PROVISIONAL
+      headline: "My {year}",
+      byName: "Custom FPLs by {name}",
+      byNobody: "Every flight I planned",
+      flightPlan: { one: "flight plan", other: "flight plans" },
+      airport: { one: "airport", other: "airports" },
+      country: { one: "country", other: "countries" },
+      departure: { one: "departure", other: "departures" },
+      arrival: { one: "arrival", other: "arrivals" },
+      movement: { one: "movement", other: "movements" },
+      nauticalMiles: "nautical miles",
+      flightTime: "flight time entered",
+      hours: "{hours} h",
+      route: "{from} to {to}",
+      longestRoute: "longest route, {distance} NM",
+      busiestAirport: "busiest airport, {movements}",
+      hubFirst: "My busiest airport",
+      hubSecond: "My second airport",
+      hubOnly: "My home airport",
+      hubSingleFlight: "Where I took off",
     },
   },
 
