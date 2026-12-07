@@ -7,6 +7,8 @@ export interface ReviewFlight {
   destination: string
   path: LatLngAlt[]
   flightTimeMinutes?: number | null
+  /** Length of the full route, when `path` was thinned and no longer measures it. */
+  distanceNm?: number
   /** When the plan was created (epoch milliseconds): the order the review plays them in. */
   at?: number
 }
@@ -74,7 +76,7 @@ export function summarizeYear(flights: ReviewFlight[], airports: Record<string, 
   for (const flight of flights) {
     move(flight.origin, "departures")
     move(flight.destination, "arrivals")
-    const length = pathLengthNm(flight.path)
+    const length = flight.distanceNm ?? pathLengthNm(flight.path)
     total += length
     minutes += flight.flightTimeMinutes ?? 0
     if (!longest || length > longest.distanceNm) longest = { origin: flight.origin, destination: flight.destination, distanceNm: length }

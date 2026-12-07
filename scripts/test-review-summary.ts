@@ -54,6 +54,11 @@ assert.equal(two.flightMinutes, 90)
 assert.equal(two.countries, 3)
 assert.deepEqual(two.longest, { origin: "BBBB", destination: "DDDD", distanceNm: 1801 })
 
+// A thinned path carries the length of the whole route.
+const measured = summarizeYear([{ ...flight("AAAA", "BBBB"), distanceNm: 777 }], airports)
+assert.equal(measured.distanceNm, 777)
+assert.equal(measured.longest?.distanceNm, 777)
+
 // An airport missing from the dataset counts as an airport but is never a hub.
 const unknown = summarizeYear([{ origin: "ZZZZ", destination: "AAAA", path: [[1, 1, 0], [0, 0, 0]] }], airports)
 assert.deepEqual(unknown.hubs.map((h) => h.airport.icao), ["AAAA"])
