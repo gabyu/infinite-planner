@@ -22,6 +22,7 @@ export NODE_PATH="$PWD/node_modules/.pnpm/node_modules"
 | `IF_API_KEY` | Infinite Flight Live API key, one per environment |
 | `NEXT_PUBLIC_CARTO_BASEMAPS_KEY` | Carto basemaps account |
 | `NEXT_PUBLIC_ENV` | `staging` on staging, unset in prod |
+| `REVIEW_ENABLED` | `true` opens the yearly review (`/review`): set on staging and, since its release, in Production. Always on in development |
 | `PROCEDURES_DIR` | local folder of KMLs for `/dev/procedures`; optional |
 
 Local dev should point at the **staging** Supabase project, not prod.

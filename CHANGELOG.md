@@ -4,6 +4,11 @@ All notable changes to Infinite Planner are documented here.
 
 ## Unreleased
 
+## 2026-12-07 (2026 review)
+
+### Added
+- **Your 2026 review**. A third view in the dashboard, next to Activity and Map (and at `/review`, with the same row of views on top), turns your exported plans of the year into a vertical video (1080 x 1920, MP4) with the Infinite Planner logo, ready for Instagram. The flights play in the order you created them, with the date on top, over a dark world map in the altitude colours. The two airports you used most get a close-up of their departures and arrivals; a second airport only gets one when it has at least 3 movements. Next to the video, ready-made images to save or share: your year in numbers, all your flight plans on the map, and one close-up per airport. A thank-you opens the page. Your name and the 4-letter ICAO codes are on it. The video and the images are made in your browser and never uploaded. Plans are counted by the UTC date they were exported on.
+
 ## 2026-12-02 (flight time)
 
 ### Added
