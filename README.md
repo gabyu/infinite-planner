@@ -9,6 +9,7 @@
 | [/convert](https://infiniteplanner.gabyu.com/convert) | Import a KML file from FlightRadar24 or FlightAware and turn it into an Infinite Flight plan. |
 | [/sketch](https://infiniteplanner.gabyu.com/sketch) | **Route Sketch**: draw a route on a blank map with Line and Pen tools, then export it the same way. Desktop only. |
 | [/dashboard](https://infiniteplanner.gabyu.com/dashboard) | Your personal dashboard: activity graph, drafts and exported flights (signed in). |
+| [/review](https://infiniteplanner.gabyu.com/review) | Your year in flight plans as a vertical video and ready-made images to share, made in your browser (signed in). |
 | `/shared/<token>` | A public, read-only page for a plan someone shared: map, details, download. No account needed. |
 
 ## Features
@@ -32,6 +33,7 @@ Nothing requires an account. Signed out, Convert and Sketch work exactly as befo
 
 - **Sign in with Discord** from the header; your Discord username is your public identity on the site.
 - **Dashboard**: a graph of your plans over the last year and **My flights**, newest first, with source, flight number, airports and flight time.
+- **Yearly review** (`/review`, a third view next to Activity and Map): the plans you exported in the year, played in the order you created them as a vertical MP4 (1080 x 1920) and as ready-made images, with your name, your totals and your two busiest airports. Drawn and recorded in your browser; nothing is uploaded.
 - **Drafts**: your plan is autosaved while you edit (on closing the map in Convert, once the route has two points and both airports in Sketch, then every minute). Reopen a draft with **Edit**.
 - **Exported plans are final**: you can view, re-download, share, **Duplicate** (creates a new, unshared draft) or delete them. Only the generated plan is stored, never the imported KML.
 - **Share links**: one click creates a public link anyone can open. It always shows the plan as it is now, shows the author's Discord username, and **Stop sharing** switches it off immediately. Sharing again makes a brand new link.

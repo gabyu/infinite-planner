@@ -10,6 +10,7 @@ import { SignInPrompt } from "@/components/dashboard/sign-in-prompt"
 import { FLIGHT_PLAN_SUMMARY_COLUMNS, HISTORY_PAGE_SIZE, type FlightPlanSummary } from "@/lib/flight-plans"
 import { getViewer, isLibraryOpenFor } from "@/lib/library"
 import { getServerSupabase } from "@/lib/supabase/server"
+import { REVIEW_YEAR, reviewEnabled } from "@/lib/review/config"
 import { privatePageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = privatePageMetadata("Dashboard")
@@ -31,7 +32,7 @@ function displayNameOf(meta: Record<string, any> | undefined) {
   )
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: { view?: string } }) {
   const supabase = getServerSupabase()
   const {
     data: { user },
@@ -100,7 +101,11 @@ export default async function DashboardPage() {
       }
     >
       <RefreshIfStale renderedAt={renderedAt} />
-      <ActivityOverview exportTimes={exportTimes} />
+      <ActivityOverview
+        exportTimes={exportTimes}
+        initialView={searchParams.view === "map" ? "map" : "calendar"}
+        review={reviewEnabled() ? { year: REVIEW_YEAR, href: "/review" } : null}
+      />
 
       <section className="mt-8" aria-labelledby="my-flights-title">
         <h2 id="my-flights-title" className="mb-3 text-sm font-semibold">
