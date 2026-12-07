@@ -25,7 +25,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - `supabase/migrations/` 26 SQL files, applied in order; `supabase/bootstrap-first-admin.sql`
 - `scripts/` tests and data builders (`build-airport-data.mjs`, `build-airports.mjs`, `build-globe-land.mjs`)
 - `content/` guides and FAQ text
-- 2026 review: `app/(planner)/review/` (page), `app/api/review/` (the member's plans, thinned), `components/review/` (player), `lib/review/` (summary, scene, canvas renderer, in-browser MP4 recorder). Off unless `REVIEW_ENABLED=true` (always on in dev). Local benches on sample members: `/dev/review-2026` and `/dev/review-2026/member`. Tests: `pnpm test:review-summary`, `pnpm test:review-thin`. Its words are in `copy.review` (see [copy-review-review-2026.md](copy-review-review-2026.md))
+- 2026 review: on staging since 2026-12-07 (PR 24, `REVIEW_ENABLED=true`, Gab checked it). Dashboard tab and ready-made images are on `feature/review-tabs`, with 7 PROVISIONAL strings that block a production build until approved. Not released.
 - `config/partners.ts` partner allowlist; `lib/partners/` (URL validation, server fetch, AeroHub parser, import log); `app/(planner)/import/` the partner link route
 - Design rules: [DESIGN.md](DESIGN.md) and [design-system.md](design-system.md). Follow them for any UI change.
 - Database and RLS: [database-schema.md](database-schema.md)
@@ -66,6 +66,6 @@ useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 - Checked on prod 2026-12-02: the airport procedures tables and functions exist.
 - Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
 - Older status notes: `STATUS_HISTORY.local.md`.
-- 2026 review: built on branch `feature/review-2026` (staging only, `REVIEW_ENABLED=true`); not released. Copy approved 2026-12-07. Not yet tested with a signed-in member.
+- 2026 review: on staging since 2026-12-07 (PR 24, `REVIEW_ENABLED=true`, Gab checked it). Dashboard tab and ready-made images are on `feature/review-tabs`, with 7 PROVISIONAL strings that block a production build until approved. Not released.
 
 See also: [RESTORE.md](RESTORE.md).

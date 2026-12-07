@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { DashboardTabs } from "@/components/dashboard/dashboard-tabs"
 import { PageShell } from "@/components/ds/page-shell"
 import { ReviewExperience } from "@/components/review/review-experience"
 import { SignInPrompt } from "@/components/dashboard/sign-in-prompt"
@@ -29,6 +30,8 @@ export default async function ReviewPage() {
   if (!reviewEnabled()) notFound()
 
   const title = fill(copy.review.title, { year: REVIEW_YEAR })
+  // A thank-you first, then what the page offers.
+  const description = `${copy.review.thanks} ${copy.review.intro}`
   const supabase = getServerSupabase()
   const {
     data: { user },
@@ -36,13 +39,14 @@ export default async function ReviewPage() {
 
   if (!user)
     return (
-      <PageShell noBack title={title} description={copy.review.intro}>
+      <PageShell noBack title={title} description={description}>
         <SignInPrompt message={copy.review.signIn} />
       </PageShell>
     )
 
   return (
-    <PageShell noBack title={title} description={copy.review.intro}>
+    <PageShell noBack title={title} description={description}>
+      <DashboardTabs current="review" review={{ year: REVIEW_YEAR, href: "/review" }} />
       <ReviewExperience pilot={displayNameOf(user.user_metadata)} />
     </PageShell>
   )
