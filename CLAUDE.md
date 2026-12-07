@@ -54,6 +54,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - `scripts/fixtures/aerohub-QR520-YPPH-EGLL.kml` is the partner's own export and is committed on purpose.
 - Real tracker KMLs in `test-kml/` and everything `*.local.*` are gitignored on purpose. Never commit them.
 - `pnpm-workspace.yaml` and `.claude/` are machine-specific and gitignored, except `.claude/rules/` (versioned).
+- The 2026 review video draws the real tracks, including those of FlightRadar24 / FlightAware plans, which cannot be published on Explore. Gab accepted this on 2026-12-07: the member posts it themselves and the animation is short.
 - One commit deleted `components/dashboard/library-overview.tsx` by mistake and it was restored. Check imports before deleting.
 
 ## Local-only files (not in git, back up with ~/Dev)
