@@ -10,7 +10,7 @@ export const IMAGE_SIZE = { width: 1080, height: 1350 }
 
 export interface ReviewAssets {
   logo: CanvasImageSource
-  /** `mono` is for codes (airports, flight numbers), as everywhere on the site. */
+  /** `mono` is for the big airport code at the top of each airport close-up. */
   fonts: { display: string; body: string; mono: string }
 }
 
@@ -422,9 +422,9 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
 
 // ---- Totals -------------------------------------------------------------------------------------------------
 
-function totals(scene: ReviewScene): [value: string, label: string, isCode?: boolean][] {
+function totals(scene: ReviewScene): [value: string, label: string][] {
   const { summary } = scene
-  const rows: [string, string, boolean?][] = [
+  const rows: [string, string][] = [
     [number(summary.flights), noun(summary.flights, words.flightPlan)],
     [number(summary.distanceNm), words.nauticalMiles],
     [number(summary.airports), noun(summary.airports, words.airport)],
@@ -435,7 +435,6 @@ function totals(scene: ReviewScene): [value: string, label: string, isCode?: boo
     rows.push([
       fill(words.route, { from: summary.longest.origin, to: summary.longest.destination }),
       fill(words.longestRoute, { distance: number(summary.longest.distanceNm) }),
-      true,
     ])
   }
   return rows
@@ -448,11 +447,11 @@ function endScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, u: number)
   ctx.fillRect(0, 0, VIDEO_SIZE.width, VIDEO_SIZE.height)
 
   text(ctx, fill(words.headline, { year: scene.year }), MARGIN, 350, { size: 160, family: assets.fonts.display, weight: 700 })
-  totals(scene).forEach(([value, label, isCode], i) => {
+  totals(scene).forEach(([value, label], i) => {
     const shown = easeOut((u - 0.25 - i * 0.14) / 0.6)
     ctx.globalAlpha = shown
     const y = 510 + i * 152 + (1 - shown) * 30
-    text(ctx, value, MARGIN, y, { size: 80, family: isCode ? assets.fonts.mono : assets.fonts.display, weight: 600, maxWidth: 936 })
+    text(ctx, value, MARGIN, y, { size: 80, family: assets.fonts.display, weight: 600, maxWidth: 936 })
     text(ctx, label, MARGIN, y + 46, { size: 34, family: assets.fonts.body, color: COLORS.muted })
   })
   ctx.globalAlpha = 1
@@ -526,13 +525,13 @@ export function drawImageCard(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets
   const top = scene.hubs[0]?.hub
   if (top) {
     const movements = top.departures + top.arrivals
-    rows.push([top.airport.icao, fill(words.busiestAirport, { movements: `${movements} ${noun(movements, words.movement)}` }), true])
+    rows.push([top.airport.icao, fill(words.busiestAirport, { movements: `${movements} ${noun(movements, words.movement)}` })])
   }
   const perColumn = Math.ceil(rows.length / 2)
-  rows.forEach(([value, label, isCode], i) => {
+  rows.forEach(([value, label], i) => {
     const x = i < perColumn ? 64 : 570
     const y = 880 + (i % perColumn) * (perColumn > 3 ? 92 : 112)
-    text(ctx, value, x, y, { size: 54, family: isCode ? assets.fonts.mono : assets.fonts.display, weight: 600, maxWidth: 446 })
+    text(ctx, value, x, y, { size: 54, family: assets.fonts.display, weight: 600, maxWidth: 446 })
     text(ctx, label, x, y + 32, { size: 24, family: assets.fonts.body, color: COLORS.muted, maxWidth: 446 })
   })
   brand(ctx, assets, 1016, 1272, 64, "right")
