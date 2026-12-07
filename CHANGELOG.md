@@ -4,6 +4,9 @@ All notable changes to Infinite Planner are documented here.
 
 ## Unreleased
 
+### Changed
+- **2026 review video**: the world map stays one second longer once all the routes are drawn, and each airport close-up holds one second after its last track appears, so the whole picture can be read. The video is 3 seconds longer with two airports.
+
 ## 2026-12-07 (2026 review)
 
 ### Added

@@ -12,8 +12,10 @@ const HUB_MAX_TRACKS = 60
 /** The world map draws each pair of airports once, at most this many (the most flown first). */
 const WORLD_MAX_ROUTES = 160
 
-export const INTRO_AND_WORLD_S = 8.5
-export const HUB_S = 7
+export const INTRO_AND_WORLD_S = 9.5
+export const HUB_S = 8
+/** After the last track of an airport is drawn, the scene holds still this long so the whole picture can be read. */
+export const HUB_HOLD_S = 1
 export const END_S = 4.5
 
 export interface WorldRoute {
@@ -203,7 +205,7 @@ function hubScene(hub: Hub, rank: 0 | 1, flights: ReviewFlight[], chronological:
     }
   const shown =
     mixed.length <= HUB_MAX_TRACKS ? mixed : Array.from({ length: HUB_MAX_TRACKS }, (_, i) => mixed[Math.floor((i * mixed.length) / HUB_MAX_TRACKS)])
-  const window = HUB_S - 0.6 - HUB_TRAVEL_S - 0.5
+  const window = HUB_S - HUB_HOLD_S - 0.6 - HUB_TRAVEL_S - 0.5
   const tracks = shown.map((track, i) => ({ ...track, start: 0.6 + (shown.length > 1 ? (i / (shown.length - 1)) * window : 0) }))
 
   const cos = Math.cos(airport.lat * DEG)
