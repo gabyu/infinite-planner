@@ -1,4 +1,5 @@
 // Records the canvas while the review plays, with the browser's own encoder: nothing is sent to a server.
+import { copy } from "@/lib/copy"
 
 // Instagram wants H.264 MP4. The levels listed are the ones that allow 1080x1920 at 30 frames a second.
 const FORMATS = [
@@ -25,7 +26,7 @@ export function recordCanvas(
   onProgress: (time: number) => void,
 ) {
   const type = videoFormat()
-  if (!type || !canvas.captureStream) return Promise.reject(new Error("This browser cannot record video."))
+  if (!type || !canvas.captureStream) return Promise.reject(new Error(copy.review.videoUnsupported))
 
   return new Promise<Blob>((resolve, reject) => {
     const stream = canvas.captureStream(30)
@@ -49,11 +50,11 @@ export function recordCanvas(
         reject(error)
       }
     }
-    const hidden = () => document.hidden && fail(new Error("Recording stopped because the tab was hidden. Keep it open and try again."))
-    const aborted = () => fail(new Error("Recording cancelled."))
+    const hidden = () => document.hidden && fail(new Error(copy.review.tabHidden))
+    const aborted = () => fail(new Error(copy.review.cancelled))
 
     recorder.ondataavailable = (event) => event.data.size > 0 && chunks.push(event.data)
-    recorder.onerror = () => fail(new Error("The browser's video encoder failed."))
+    recorder.onerror = () => fail(new Error(copy.review.encoderFailed))
     recorder.onstop = () => {
       cleanUp()
       if (failure) reject(failure)
@@ -67,7 +68,7 @@ export function recordCanvas(
       recorder.start(1000)
     } catch (error) {
       cleanUp()
-      reject(error instanceof Error ? error : new Error("This browser cannot record video."))
+      reject(error instanceof Error ? error : new Error(copy.review.videoUnsupported))
       return
     }
     const started = performance.now()

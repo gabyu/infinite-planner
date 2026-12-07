@@ -1,6 +1,8 @@
 // Draws the review on a canvas. A frame depends only on the scene and the time, so the preview, the recorded
 // video and the still image are all the same drawing.
 import { ALTITUDE_RAMP, RAMP_MAX_FT } from "@/components/home/altitude-ramp"
+import { BRAND_NAME } from "@/lib/brand"
+import { fill, noun, videoCopy as words } from "./text"
 import { END_S, HUB_S, HUB_TRAVEL_S, INTRO_AND_WORLD_S, LAND_STEP, wrapLng, type HubScene, type HubTrack, type ReviewScene } from "./scene"
 
 export const VIDEO_SIZE = { width: 1080, height: 1920 }
@@ -29,7 +31,7 @@ const easeInOut = (t: number) => {
   return v < 0.5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2
 }
 const number = (v: number) => Math.round(v).toLocaleString("en-GB")
-const plural = (n: number, word: string) => (n === 1 ? word : `${word}s`)
+const byline = (pilot: string | null) => (pilot ? fill(words.byName, { name: pilot }) : words.byNobody)
 
 // The altitude colours of Infinite Planner (dark theme), in steps so a frame strokes a dozen paths, not thousands.
 const BUCKETS = 16
@@ -133,10 +135,10 @@ function brand(ctx: Ctx, assets: ReviewAssets, x: number, centerY: number, markS
   const size = markSize * 0.58
   ctx.font = `600 ${size}px ${assets.fonts.display}`
   const gap = markSize * 0.24
-  const width = markSize + gap + ctx.measureText("Infinite Planner").width
+  const width = markSize + gap + ctx.measureText(BRAND_NAME).width
   const left = align === "left" ? x : x - width
   ctx.drawImage(assets.logo, left, centerY - markSize / 2, markSize, markSize)
-  text(ctx, "Infinite Planner", left + markSize + gap, centerY + size * 0.34, { size, family: assets.fonts.display, weight: 600 })
+  text(ctx, BRAND_NAME, left + markSize + gap, centerY + size * 0.34, { size, family: assets.fonts.display, weight: 600 })
 }
 
 // ---- World map ----------------------------------------------------------------------------------------------
@@ -269,8 +271,8 @@ function worldScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, t: numbe
   scrim(ctx, 0, 620, true)
   scrim(ctx, 1180, VIDEO_SIZE.height, false)
 
-  text(ctx, `My ${scene.year}`, MARGIN, 380, { size: 200, family: assets.fonts.display, weight: 700 })
-  text(ctx, scene.pilot ? `Flight plans by ${scene.pilot}` : "Every flight I planned", MARGIN, 460, {
+  text(ctx, fill(words.headline, { year: scene.year }), MARGIN, 380, { size: 200, family: assets.fonts.display, weight: 700 })
+  text(ctx, byline(scene.pilot), MARGIN, 460, {
     size: 46,
     family: assets.fonts.body,
     color: COLORS.muted,
@@ -286,9 +288,9 @@ function worldScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, t: numbe
 
   const counted = easeOut(reveal)
   ctx.globalAlpha = easeOut((t - 0.6) / 0.6)
-  stat(ctx, assets, number(summary.flights * counted), plural(summary.flights, "flight plan"), MARGIN, 1330, 440)
-  stat(ctx, assets, number(summary.airports * counted), plural(summary.airports, "airport"), 560, 1330, 440)
-  stat(ctx, assets, number(summary.distanceNm * counted), "nautical miles", MARGIN, 1500, 936)
+  stat(ctx, assets, number(summary.flights * counted), noun(summary.flights, words.flightPlan), MARGIN, 1330, 440)
+  stat(ctx, assets, number(summary.airports * counted), noun(summary.airports, words.airport), 560, 1330, 440)
+  stat(ctx, assets, number(summary.distanceNm * counted), words.nauticalMiles, MARGIN, 1500, 936)
   ctx.globalAlpha = 1
 }
 
@@ -408,13 +410,13 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
   const alone = scene.hubs.length === 1
   text(ctx, airport.code, MARGIN, 390, { size: 230, family: assets.fonts.display, weight: 700 })
   text(ctx, airport.city, MARGIN, 475, { size: 60, family: assets.fonts.body, maxWidth: 936 })
-  text(ctx, hub.rank === 1 ? "My second airport" : scene.summary.flights === 1 ? "Where I took off" : alone ? "My home airport" : "My busiest airport", MARGIN, 540, {
+  text(ctx, hub.rank === 1 ? words.hubSecond : scene.summary.flights === 1 ? words.hubSingleFlight : alone ? words.hubOnly : words.hubFirst, MARGIN, 540, {
     size: 42,
     family: assets.fonts.body,
     color: COLORS.muted,
   })
-  stat(ctx, assets, number(hub.hub.departures), plural(hub.hub.departures, "departure"), MARGIN, 1500, 440)
-  stat(ctx, assets, number(hub.hub.arrivals), plural(hub.hub.arrivals, "arrival"), 560, 1500, 440)
+  stat(ctx, assets, number(hub.hub.departures), noun(hub.hub.departures, words.departure), MARGIN, 1500, 440)
+  stat(ctx, assets, number(hub.hub.arrivals), noun(hub.hub.arrivals, words.arrival), 560, 1500, 440)
 }
 
 // ---- Totals -------------------------------------------------------------------------------------------------
@@ -422,15 +424,15 @@ function airportScene(ctx: Ctx, scene: ReviewScene, hub: HubScene, assets: Revie
 function totals(scene: ReviewScene): [value: string, label: string][] {
   const { summary } = scene
   const rows: [string, string][] = [
-    [number(summary.flights), plural(summary.flights, "flight plan")],
-    [number(summary.distanceNm), "nautical miles"],
-    [number(summary.airports), plural(summary.airports, "airport")],
-    [number(summary.countries), summary.countries === 1 ? "country" : "countries"],
+    [number(summary.flights), noun(summary.flights, words.flightPlan)],
+    [number(summary.distanceNm), words.nauticalMiles],
+    [number(summary.airports), noun(summary.airports, words.airport)],
+    [number(summary.countries), noun(summary.countries, words.country)],
   ]
-  if (summary.flightMinutes) rows.push([`${number(summary.flightMinutes / 60)} h`, "flight time entered"])
+  if (summary.flightMinutes) rows.push([fill(words.hours, { hours: number(summary.flightMinutes / 60) }), words.flightTime])
   if (summary.longest) {
     const code = (icao: string) => scene.hubs.find((h) => h.hub.airport.icao === icao)?.hub.airport.code ?? scene.codes[icao] ?? icao
-    rows.push([`${code(summary.longest.origin)} to ${code(summary.longest.destination)}`, `longest route, ${number(summary.longest.distanceNm)} NM`])
+    rows.push([fill(words.route, { from: code(summary.longest.origin), to: code(summary.longest.destination) }), fill(words.longestRoute, { distance: number(summary.longest.distanceNm) })])
   }
   return rows
 }
@@ -441,7 +443,7 @@ function endScene(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets, u: number)
   ctx.fillStyle = "rgba(7,10,20,0.8)"
   ctx.fillRect(0, 0, VIDEO_SIZE.width, VIDEO_SIZE.height)
 
-  text(ctx, `My ${scene.year}`, MARGIN, 350, { size: 160, family: assets.fonts.display, weight: 700 })
+  text(ctx, fill(words.headline, { year: scene.year }), MARGIN, 350, { size: 160, family: assets.fonts.display, weight: 700 })
   totals(scene).forEach(([value, label], i) => {
     const shown = easeOut((u - 0.25 - i * 0.14) / 0.6)
     ctx.globalAlpha = shown
@@ -510,8 +512,8 @@ export function drawImageCard(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets
   ctx.fillStyle = COLORS.sky
   ctx.fillRect(0, 860, IMAGE_SIZE.width, IMAGE_SIZE.height - 860)
 
-  text(ctx, `My ${scene.year}`, 64, 150, { size: 124, family: assets.fonts.display, weight: 700 })
-  text(ctx, scene.pilot ? `Flight plans by ${scene.pilot}` : "Every flight I planned", 64, 212, {
+  text(ctx, fill(words.headline, { year: scene.year }), 64, 150, { size: 124, family: assets.fonts.display, weight: 700 })
+  text(ctx, byline(scene.pilot), 64, 212, {
     size: 36,
     family: assets.fonts.body,
     color: COLORS.muted,
@@ -520,7 +522,10 @@ export function drawImageCard(ctx: Ctx, scene: ReviewScene, assets: ReviewAssets
 
   const rows = totals(scene)
   const top = scene.hubs[0]?.hub
-  if (top) rows.push([top.airport.code, `busiest airport, ${top.departures + top.arrivals} ${plural(top.departures + top.arrivals, "movement")}`])
+  if (top) {
+    const movements = top.departures + top.arrivals
+    rows.push([top.airport.code, fill(words.busiestAirport, { movements: `${movements} ${noun(movements, words.movement)}` })])
+  }
   const perColumn = Math.ceil(rows.length / 2)
   rows.forEach(([value, label], i) => {
     const x = i < perColumn ? 64 : 570
