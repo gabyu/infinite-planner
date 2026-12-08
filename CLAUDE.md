@@ -25,7 +25,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - `supabase/migrations/` 26 SQL files, applied in order; `supabase/bootstrap-first-admin.sql`
 - `scripts/` tests and data builders (`build-airport-data.mjs`, `build-airports.mjs`, `build-globe-land.mjs`)
 - `content/` guides and FAQ text
-- 2026 review: on staging since 2026-12-07 (PR 24, `REVIEW_ENABLED=true`, Gab checked it). Dashboard tab and ready-made images are on `feature/review-tabs`, with 7 PROVISIONAL strings that block a production build until approved. Not released.
+- 2026 review: released 2026-12-07 behind `REVIEW_ENABLED`; `app/(planner)/review`, `app/api/review`, `components/review/`, and a dashboard view.
 - `config/partners.ts` partner allowlist; `lib/partners/` (URL validation, server fetch, AeroHub parser, import log); `app/(planner)/import/` the partner link route
 - Design rules: [DESIGN.md](DESIGN.md) and [design-system.md](design-system.md). Follow them for any UI change.
 - Database and RLS: [database-schema.md](database-schema.md)
@@ -62,10 +62,9 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 `PROD_ROLLOUT.local.md`, `PROD_MIGRATIONS*.local.sql`, `RELEASE_*.local.md` (per-feature release notes,
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
-## Status (2026-12-07, confirm with Gab before assuming anything is live)
-- Released to production 2026-12-07: the 2026 review (PRs 24, 25, 26; release PR 27, `491ce56`). `REVIEW_ENABLED=true` is set in the Production and the staging environments on Vercel. No migration. Gab validated it on staging.
-- Checked after the release: production `/review` answers 200 and `/api/review` answers 401 when signed out. Not checked by Claude: a signed-in member in production.
-- Rollback: remove `REVIEW_ENABLED` from the Production environment and redeploy; the review is hidden again.
+## Status (2026-12-08, confirm with Gab before assuming anything is live)
+- Released to production 2026-12-08: departure procedures can be saved after a backtrack and on straight-out departures (PR 31, release PR 32, `2bb520f`). No migration. Gab validated it on staging.
+- 2026 review live since 2026-12-07 (`REVIEW_ENABLED=true` on Production and staging). Rollback: remove it from Production and redeploy.
 - Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
 - Older status notes: `STATUS_HISTORY.local.md`.
 
