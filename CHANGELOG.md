@@ -4,6 +4,10 @@ All notable changes to Infinite Planner are documented here.
 
 ## Unreleased
 
+### Fixed
+- **Saving a departure after a backtrack.** A flight that taxies back up the runway before turning around was read as a takeoff from the opposite end (04 instead of 22), so the Save procedure button never appeared for the runway you picked. The takeoff now starts at the turnaround, and trimming the ground waypoints removes the backtrack too.
+- **Saving a straight-out departure.** A departure with no turn was judged too short and could not be saved.
+
 ### Changed
 - **2026 review video**: the world map stays one second longer once all the routes are drawn, and each airport close-up holds one second after its last track appears, so the whole picture can be read. The video is 3 seconds longer with two airports.
 

@@ -294,3 +294,28 @@ assert.ok(angleBetween(bearingDeg({ lat: 0, lng: 0 }, { lat: 1, lng: 0 }), 0) < 
 assert.equal(angleBetween(350, 10), 20)
 
 console.log("runway-guide: all checks passed")
+
+// A backtrack (NTAA, runway 22): the flight enters the runway part way along, taxis back up it to the threshold, turns
+// around and takes off. The way back up the runway must not be read as a takeoff from the opposite end (04).
+{
+  const NTAA: TrimAirport = { elevationFt: data.NTAA[0], lat: data.NTAA[1], lng: data.NTAA[2], runways: data.NTAA[3] }
+  const e22 = findRunwayEnd(NTAA, "22")!
+  const on = (along: number, across = 0) => offset(offset(e22, e22.headingTrue, along), e22.headingTrue + 90, across)
+  const ground: LatLng[] = [
+    on(1900, -250), on(1850, -150), on(1800, -80), // apron and taxiway
+    on(1750), on(1400), on(1000), on(600), on(250), on(60), // backtrack
+    on(10, 15), on(5, -12), on(20, -5), // turnaround
+    on(150), on(500), on(1100), on(1900), // takeoff roll
+  ]
+  const plan: TrimPoint[] = ground.map((point) => ({ ...point, altitude: data.NTAA[0] ?? 0 }))
+  for (const [metres, altitude] of [[3600, 600], [6000, 2000], [12_000, 6000], [30_000, 15_000], [60_000, 24_000], [120_000, 30_000], [250_000, 33_000], [400_000, 33_000]] as const) {
+    plan.push({ ...on(metres), altitude })
+  }
+  const departure = extractDeparture(plan, NTAA, splitPhases(plan))!
+  assert.equal(departure.runwayEnd, "22", `backtrack read as ${departure.runwayEnd} (${departure.reasons.join("; ")})`)
+  assert.equal(departure.confidence, "high", departure.reasons.join("; "))
+  // The kept path starts at the threshold, not where the flight entered the runway.
+  assert.ok(departure.points[0].along < 100, `starts ${departure.points[0].along} m along`)
+  assert.ok(departure.points.every((point) => point.along > -50))
+  console.log("runway-guide: backtrack departure ok")
+}
