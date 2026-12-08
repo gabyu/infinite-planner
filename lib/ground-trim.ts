@@ -45,6 +45,10 @@ const NM_M = 1852
 // miss the runway inside it (tracker positions are noisy and sparse).
 const ROLL_LOOKBACK = 40
 const ROLL_GAP = 1
+// A backtrack: at least this far taxied against the takeoff direction before turning around. Points within the margin of
+// the turnaround belong to it (tracker positions jitter while the aircraft turns).
+const BACKTRACK_MIN_M = 150
+const TURNAROUND_MARGIN_M = 50
 
 const rad = (deg: number) => (deg * Math.PI) / 180
 
@@ -81,6 +85,29 @@ export function isOnRunway(point: TrimPoint, runways: RunwayRow[]): boolean {
 function fieldElevation(points: TrimPoint[], airport: TrimAirport): number {
   if (airport.elevationFt !== null) return airport.elevationFt
   return Math.min(...points.slice(0, 10).map((p) => p.altitude))
+}
+
+/**
+ * Where the takeoff roll starts inside the run of on-runway waypoints. Usually its first one. After a backtrack (the
+ * runway taxied the other way up to its end, then a turnaround) it is the last waypoint of the turnaround: otherwise the
+ * way back up the runway reads as a takeoff from the opposite end.
+ */
+function takeoffStart(points: TrimPoint[], first: number, last: number, airborne: number): number {
+  const to = points[airborne]
+  const from = points[airborne - 1]
+  const kx = Math.cos(rad(to.lat)) * rad(1) * EARTH_M
+  const ky = rad(1) * EARTH_M
+  const dx = (to.lng - from.lng) * kx
+  const dy = (to.lat - from.lat) * ky
+  const length = Math.hypot(dx, dy)
+  if (length === 0) return first
+  // Metres of each waypoint of the run along the takeoff direction (the origin does not matter).
+  const along = points.slice(first, last + 1).map((p) => ((p.lng - to.lng) * kx * dx + (p.lat - to.lat) * ky * dy) / length)
+  const rearmost = Math.min(...along)
+  let turned = along.length - 1
+  while (along[turned] > rearmost + TURNAROUND_MARGIN_M) turned--
+  const backtracked = Math.max(...along.slice(0, turned + 1)) - rearmost >= BACKTRACK_MIN_M
+  return backtracked ? first + turned : first
 }
 
 /**
@@ -121,7 +148,7 @@ function trimStart(points: TrimPoint[], airport: TrimAirport, anchor: "first" | 
         } else if (++misses > ROLL_GAP) break
       }
       // The anchor waypoint becomes waypoint 1 and the next one must still be there.
-      const keepFrom = anchor === "first" ? first : last
+      const keepFrom = anchor === "first" ? takeoffStart(points, first, last, airborne) : last
       if (keepFrom >= 1 && points.length - keepFrom >= 2) {
         return { remove: Array.from({ length: keepFrom }, (_, i) => i), approximate: false }
       }
