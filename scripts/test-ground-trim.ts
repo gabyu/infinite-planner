@@ -74,4 +74,14 @@ const climb = [at(49.0, 2.06, 600), at(49.0, 2.1, 2000), at(49.0, 2.2, 8000), at
 assert.equal(isOnRunway(at(49.00004, 2.01, 100), [runway]), true)
 assert.equal(isOnRunway(at(49.0008, 2.01, 100), [runway]), false)
 
+// A backtrack: onto the runway part way along, back up it to the end, turn around, take off. The plan starts at the
+// turnaround, and without the way back up the runway.
+{
+  const back = [at(49, 2.016, 100), at(49, 2.01, 100), at(49, 2.004, 100), at(49, 2.0005, 100)]
+  const plan = [...taxi, ...back, ...roll, ...climb]
+  const result = planTrim(plan, airport, "departure")
+  assert.equal(result.approximate, false)
+  assert.equal(plan[result.remove.length], roll[0])
+}
+
 console.log("ground-trim: all tests passed")
