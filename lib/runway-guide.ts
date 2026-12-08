@@ -173,6 +173,12 @@ function limit(points: FramePoint[]): FramePoint[] {
   return reduced
 }
 
+// A straight path simplifies to two points: keep the middle one too (a guide has at least three, and it carries an altitude).
+function withMiddle(stored: FramePoint[], framed: FramePoint[]): FramePoint[] {
+  if (stored.length >= 3 || framed.length < 3) return stored
+  return [stored[0], framed[Math.floor(framed.length / 2)], stored[stored.length - 1]]
+}
+
 /**
  * The departure of a plan: from the line-up point (found like the ground trim does) to the top of climb. `points` is the plan
  * as it stands (a plan already trimmed starts at the line-up point), `split` says where departure ends (route-phases).
@@ -216,7 +222,7 @@ export function extractDeparture(points: TrimPoint[], airport: TrimAirport, spli
     if (distanceM(anchor, points[i]) / NM_M > MAX_GUIDE_RADIUS_NM) break
     framed.push(toRunwayFrame(points[i], anchor))
   }
-  const stored = limit(framed)
+  const stored = withMiddle(limit(framed), framed)
   if (stored.length < 3) reasons.push("the departure is too short to keep")
 
   const tocBearing = bearingDeg(anchor, points[toc])
@@ -284,12 +290,7 @@ export function extractArrival(points: TrimPoint[], airport: TrimAirport, split:
   while (fromIndex < touchdown - 1 && distanceM(anchor, points[fromIndex]) / NM_M > MAX_GUIDE_RADIUS_NM) fromIndex++
   const framed: FramePoint[] = []
   for (let i = fromIndex; i <= touchdown; i++) framed.push(toRunwayFrame(points[i], anchor))
-  let stored = limit(framed)
-  // A straight final simplifies to two points: keep the middle one too (a guide has at least three, and it carries an altitude).
-  if (stored.length < 3 && framed.length >= 3) {
-    const middle = framed[Math.floor(framed.length / 2)]
-    stored = [stored[0], middle, stored[stored.length - 1]]
-  }
+  const stored = withMiddle(limit(framed), framed)
   if (stored.length < 3) reasons.push("the arrival is too short to keep")
 
   const start = points[startOfArrival]
