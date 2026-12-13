@@ -64,9 +64,11 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
 ## Status (2026-12-13, confirm with Gab before assuming anything is live)
+- Released 2026-12-13 (PR 38): export saves before the download and retries once. Awaiting Kevin's confirmation on a phone (cause likely, not proven).
 - Released 2026-12-13 (PR 35, migration `20261213000000` on both databases): admins may publish FR24 / FlightAware plans; members can't, AeroHub never.
 - Released 2026-12-08: departure procedures can be saved after a backtrack and on straight-out departures. 2026 review live since 2026-12-07 (`REVIEW_ENABLED`; remove it and redeploy to roll back).
 - Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
-- Older status notes: `STATUS_HISTORY.local.md`.
+
+Older status notes: `STATUS_HISTORY.local.md`.
 
 See also: [RESTORE.md](RESTORE.md).
