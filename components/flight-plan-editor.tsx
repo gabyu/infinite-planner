@@ -27,7 +27,7 @@ import { PartnerBanner, PartnerLogo } from "@/components/import/partner-banner"
 import type { PreloadedImport } from "@/lib/partners/preloaded"
 import { generateFPL, fplFileName } from "@/lib/fpl-generator"
 import { saveFplInBrowser } from "@/lib/fpl-download"
-import { SAVE_BEFORE_DOWNLOAD_MS, sendWithRetry, settleWithin } from "@/lib/flight-plan-save"
+import { nextAutosave, SAVE_BEFORE_DOWNLOAD_MS, sendWithRetry, settleWithin } from "@/lib/flight-plan-save"
 import { applyBrandingOverlay, isBrandingSlot } from "@/lib/branding"
 import { buildExportWaypoints } from "@/lib/export-trim"
 import { useArrivalCut } from "@/hooks/use-arrival-cut"
@@ -720,6 +720,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
     setSavedPlanId(null)
     setSavedStatus(null)
     setSavedFingerprint(null)
+    setExportedFingerprint(null)
     setLastSavedAt(null)
     setPlanShare(PRIVATE_SHARE)
     setFlightNumberEdit(undefined)
@@ -734,6 +735,8 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
     status: FlightPlanStatus,
     finalWaypoints: Waypoint[],
     fingerprint: string,
+    // An earlier attempt at this save got no answer: it may have gone through.
+    resend = false,
   ): Promise<string | null> => {
     if (!planSource) return "This plan's source couldn't be determined."
 
@@ -763,7 +766,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
     // A request that gets no answer is sent again, flagged so the server doesn't create the plan twice.
     const send = (url: string, method: "POST" | "PUT") =>
       sendWithRetry((retry) =>
-        fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...plan, retry }) }),
+        fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...plan, retry: retry || resend }) }),
       )
     const startNewRow = () => {
       savedPlanIdRef.current = null
@@ -798,13 +801,26 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
   const autosaveDraft = async () => {
     if (!authUser || !draftArmed || savingRef.current) return
     if (!planSource || waypoints.length < 2 || !icaoReady) return
-    if (savedFingerprint === currentFingerprint) return
+    const status = nextAutosave({
+      current: currentFingerprint,
+      saved: savedFingerprint,
+      exported: exportedFingerprint,
+      savedStatus: savedStatusRef.current,
+    })
+    if (!status) return
 
     savingRef.current = true
     setIsSaving(true)
-    const saveError = await savePlan("draft", applyBrandingOverlay(waypoints, includeBranding), currentFingerprint)
+    const saveError = await savePlan(
+      status,
+      applyBrandingOverlay(waypoints, includeBranding),
+      currentFingerprint,
+      status === "exported",
+    )
     savingRef.current = false
     setIsSaving(false)
+    // The export is confirmed after all: take down the "wasn't saved" message.
+    if (status === "exported" && !saveError) setError(null)
     setAutosaveError(saveError)
   }
   // The interval below must always run the latest closure, not the one from when it started.
