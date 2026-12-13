@@ -10,7 +10,7 @@ const bodySchema = z.object({ visibility: z.enum(["private", "public"]), declara
 function messageFor(error: { code?: string; message?: string }) {
   const text = error.message ?? ""
   if (text.includes("plan_not_exported")) return "Export the flight plan first: only exported plans can be made public."
-  // Plans that come from a tracker export are never published; the database decides, whatever the interface shows.
+  // Plans that come from a tracker export are refused (admins excepted); the database decides, whatever the interface shows.
   if (text.includes("tracker_derived")) return legalCopy.publishOnlyOwnDesigns
   if (text.includes("publishing_blocked")) return "Publishing is disabled for your account."
   if (text.includes("unchanged_fork")) return "Change the route before publishing a copy of someone else's flight plan."
@@ -54,7 +54,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     p_declaration_key: visibility === "public" && declaration ? DECLARATION_WORDING_KEY : null,
   })
   if (error) {
-    // An Imported plan needs the owner's declaration first: the switch asks for it, then tries again.
+    // An imported or tracker plan needs the owner's declaration first: the switch asks for it, then tries again.
     if ((error.message ?? "").includes("declaration_required")) {
       return json({ error: legalCopy.declarationRequired, code: "declaration_required" }, 409)
     }
