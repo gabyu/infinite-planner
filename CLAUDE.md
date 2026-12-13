@@ -54,7 +54,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - `scripts/fixtures/aerohub-QR520-YPPH-EGLL.kml` is the partner's own export and is committed on purpose.
 - Real tracker KMLs in `test-kml/` and everything `*.local.*` are gitignored on purpose. Never commit them.
 - `pnpm-workspace.yaml` and `.claude/` are machine-specific and gitignored, except `.claude/rules/` (versioned).
-- The 2026 review video draws the real tracks, including those of FlightRadar24 / FlightAware plans, which cannot be published on Explore. Gab accepted this on 2026-12-07: the member posts it themselves and the animation is short.
+- The 2026 review video draws the real tracks, including those of FlightRadar24 / FlightAware plans, which members cannot publish on Explore. Gab accepted this on 2026-12-07: the member posts it themselves and the animation is short.
 - One commit deleted `components/dashboard/library-overview.tsx` by mistake and it was restored. Check imports before deleting.
 
 ## Local-only files (not in git, back up with ~/Dev)
@@ -62,9 +62,9 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 `PROD_ROLLOUT.local.md`, `PROD_MIGRATIONS*.local.sql`, `RELEASE_*.local.md` (per-feature release notes,
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
-## Status (2026-12-08, confirm with Gab before assuming anything is live)
-- Released to production 2026-12-08: departure procedures can be saved after a backtrack and on straight-out departures (PR 31, release PR 32, `2bb520f`). No migration. Gab validated it on staging.
-- 2026 review live since 2026-12-07 (`REVIEW_ENABLED=true` on Production and staging). Rollback: remove it from Production and redeploy.
+## Status (2026-12-13, confirm with Gab before assuming anything is live)
+- Not released: admins may publish FR24 / FlightAware plans (branch `feature/admin-publish-tracker`). Needs `20261213000000_admin_publish_tracker.sql` on staging, then prod.
+- Released 2026-12-08: departure procedures can be saved after a backtrack and on straight-out departures. 2026 review live since 2026-12-07 (`REVIEW_ENABLED`; remove it and redeploy to roll back).
 - Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
 - Older status notes: `STATUS_HISTORY.local.md`.
 
