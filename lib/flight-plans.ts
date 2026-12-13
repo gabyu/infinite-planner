@@ -18,6 +18,21 @@ export function isTrackerDerived(originSources: readonly string[] | null | undef
   return originSources.some((source) => !SHAREABLE_SOURCES.includes(source))
 }
 
+// The tracker files an admin may publish anyway. AeroHub is not one. The SQL twin is public.admin_may_publish().
+export const ADMIN_PUBLISHABLE_TRACKERS: readonly string[] = ["FlightRadar24", "FlightAware"]
+
+// Whether to offer publishing: anyone for a plan that isn't tracker-derived, admins for FlightRadar24 / FlightAware too.
+export function canPublish(originSources: readonly string[] | null | undefined, isAdmin: boolean): boolean {
+  if (!isTrackerDerived(originSources)) return true
+  if (!isAdmin || !originSources || originSources.length === 0) return false
+  return originSources.every((source) => SHAREABLE_SOURCES.includes(source) || ADMIN_PUBLISHABLE_TRACKERS.includes(source))
+}
+
+// Publishing asks for the owner's declaration (the checkbox) for any file that was not designed here.
+export function needsDeclaration(originSources: readonly string[]): boolean {
+  return originSources.some((source) => source === "Imported" || ADMIN_PUBLISHABLE_TRACKERS.includes(source))
+}
+
 // draft: autosaved while editing in Convert or Sketch, editable. exported: the FPL was
 // downloaded, the plan is locked for good (the database refuses any change); further changes
 // start from a duplicate, which is a new draft.

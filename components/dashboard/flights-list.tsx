@@ -41,7 +41,8 @@ import {
   HISTORY_PAGE_SIZE,
   flightPlanEditPath,
   formatFlightTime,
-  isTrackerDerived,
+  canPublish,
+  needsDeclaration,
   sourceLabel,
   type FlightPlanSummary,
 } from "@/lib/flight-plans"
@@ -62,6 +63,8 @@ interface FlightsListProps {
   total: number
   // The library is open to this user: Public sharing, the tabs for Published / Favorites / Imported.
   library?: boolean
+  // An admin may also publish FlightRadar24 / FlightAware plans (the database checks this itself).
+  isAdmin?: boolean
 }
 
 interface Favorite {
@@ -85,8 +88,8 @@ interface Lineage {
 
 const shareOf = (plan: FlightPlanSummary) => ({ visibility: plan.visibility, publicId: plan.public_id })
 
-// Tracker-derived plans can't be published (a public one can still be switched off).
-const notPublishable = (plan: FlightPlanSummary) => isTrackerDerived(plan.origin_sources) && plan.visibility !== "public"
+// Tracker-derived plans can't be published, except by an admin (a public one can still be switched off).
+const notPublishable = (plan: FlightPlanSummary, isAdmin: boolean) => !canPublish(plan.origin_sources, isAdmin) && plan.visibility !== "public"
 
 // Page numbers to show (0-based): the first, the last and the ones around the current page; null = a gap.
 function pageWindow(current: number, count: number): (number | null)[] {
@@ -102,7 +105,7 @@ const routeOf = (plan: FlightPlanSummary) => `${plan.origin_airport} → ${plan.
 // The signed-in user's flight plans, drafts and exported ones in one list, newest first (no tabs,
 // no sorting or filtering). Drafts can be viewed, edited and deleted; exported plans are locked and
 // can be viewed, downloaded, made public, duplicated (into a new draft) and deleted.
-export function FlightsList({ initialPlans, total: initialTotal, library = false }: FlightsListProps) {
+export function FlightsList({ initialPlans, total: initialTotal, library = false, isAdmin = false }: FlightsListProps) {
   const [plans, setPlans] = useState(initialPlans)
   const [total, setTotal] = useState(initialTotal)
   const [page, setPage] = useState(0)
@@ -494,11 +497,11 @@ export function FlightsList({ initialPlans, total: initialTotal, library = false
                     {!isDraft && plan.moderation_status === "hidden" && (
                       <span className="text-xs text-muted-foreground">{legalCopy.planNotAvailable}</span>
                     )}
-                    {!isDraft && plan.moderation_status !== "hidden" && notPublishable(plan) && plan.source === "AeroHub" && (
+                    {!isDraft && plan.moderation_status !== "hidden" && notPublishable(plan, isAdmin) && plan.source === "AeroHub" && (
                       // AeroHub plans are never offered for publishing: a plain label, no explanation bubble.
                       <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">Private</span>
                     )}
-                    {!isDraft && plan.moderation_status !== "hidden" && notPublishable(plan) && plan.source !== "AeroHub" && (
+                    {!isDraft && plan.moderation_status !== "hidden" && notPublishable(plan, isAdmin) && plan.source !== "AeroHub" && (
                       // No switch where publishing isn't possible: an info bubble says why.
                       <TooltipProvider delayDuration={100}>
                         <Tooltip>
@@ -515,7 +518,7 @@ export function FlightsList({ initialPlans, total: initialTotal, library = false
                         </Tooltip>
                       </TooltipProvider>
                     )}
-                    {!isDraft && plan.moderation_status !== "hidden" && !notPublishable(plan) && (
+                    {!isDraft && plan.moderation_status !== "hidden" && !notPublishable(plan, isAdmin) && (
                       <VisibilitySwitch
                         planId={plan.id}
                         origin={plan.origin_airport}
@@ -524,7 +527,7 @@ export function FlightsList({ initialPlans, total: initialTotal, library = false
                         share={shareOf(plan)}
                         layout="inline"
                         short
-                        requiresDeclaration={plan.origin_sources.includes("Imported")}
+                        requiresDeclaration={needsDeclaration(plan.origin_sources)}
                         onShareChange={(share) =>
                           patchPlan(plan.id, {
                             visibility: share.visibility,
