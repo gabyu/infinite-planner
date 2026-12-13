@@ -50,7 +50,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - The service-role key and `IF_API_KEY` are server-only. Never prefix them `NEXT_PUBLIC_`, log them, or bundle them.
 - `LIVE_API_ENABLED=false` kills every live Infinite Flight feature; `LIVE_REQUIRES_ROLE` gates live card and procedures to admin/contributor.
 - Infinite Flight flies waypoint to waypoint only, so curves are baked into extra waypoints. Plans cap at 250 waypoints.
-- Export saves the plan **before** starting the download (4 s cap): a phone can cancel a request still pending when a download starts. A save with no answer is retried once with `retry: true`, which `POST /api/flight-plans` uses to avoid a duplicate (`lib/flight-plan-save.ts`, `pnpm test:plan-save`).
+- Export saves the plan **before** starting the download (4 s cap): a phone can cancel a request still pending when a download starts. A save with no answer is retried once with `retry: true`, which `POST /api/flight-plans` uses to avoid a duplicate. While a downloaded plan's save is unconfirmed, autosave resends the export, never a draft (`lib/flight-plan-save.ts`, `pnpm test:plan-save`).
 - Exported plans are final. Only the generated plan is stored, never the imported KML.
 - `scripts/fixtures/aerohub-QR520-YPPH-EGLL.kml` is the partner's own export and is committed on purpose.
 - Real tracker KMLs in `test-kml/` and everything `*.local.*` are gitignored on purpose. Never commit them.
@@ -64,9 +64,11 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
 ## Status (2026-12-13, confirm with Gab before assuming anything is live)
+- Released 2026-12-13 (PR 38 and its follow-up): export saves before the download, retries, and never leaves a draft beside an unconfirmed export. Awaiting Kevin's confirmation on a phone (cause likely, not proven).
 - Released 2026-12-13 (PR 35, migration `20261213000000` on both databases): admins may publish FR24 / FlightAware plans; members can't, AeroHub never.
 - Released 2026-12-08: departure procedures can be saved after a backtrack and on straight-out departures. 2026 review live since 2026-12-07 (`REVIEW_ENABLED`; remove it and redeploy to roll back).
 - Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
-- Older status notes: `STATUS_HISTORY.local.md`.
+
+Older status notes: `STATUS_HISTORY.local.md`.
 
 See also: [RESTORE.md](RESTORE.md).
