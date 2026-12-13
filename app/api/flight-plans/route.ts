@@ -31,6 +31,7 @@ export async function POST(request: Request) {
       .from("flight_plans")
       .select("id, status, created_at, flight_number, origin_airport, destination_airport, includes_branding, flight_time_minutes, waypoints")
       .eq("source", parsed.data.source)
+      .eq("status", columns.status)
       .eq("origin_airport", columns.origin_airport)
       .eq("destination_airport", columns.destination_airport)
       .gte("created_at", new Date(Date.now() - SAVE_RETRY_WINDOW_MS).toISOString())
