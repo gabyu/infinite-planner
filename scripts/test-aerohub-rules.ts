@@ -5,7 +5,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { getPartner, partners } from "@/config/partners"
 import { legalCopy, partnerImportCopy } from "@/lib/copy"
-import { FLIGHT_PLAN_SOURCES, SHAREABLE_SOURCES, isTrackerDerived, sourceLabel, sourceShort } from "@/lib/flight-plans"
+import { FLIGHT_PLAN_SOURCES, SHAREABLE_SOURCES, canPublish, isTrackerDerived, needsDeclaration, sourceLabel, sourceShort } from "@/lib/flight-plans"
 import { applyNamingRules, ownWaypointName } from "@/lib/waypoint-names"
 
 // Publishing: AeroHub is a tracker-style source, like FlightRadar24 and FlightAware (the database says the same through
@@ -17,6 +17,19 @@ assert.equal(isTrackerDerived(["AeroHub", "Sketch"]), true, "a copy keeps the or
 assert.equal(isTrackerDerived(["Sketch"]), false)
 assert.equal(isTrackerDerived(["Imported"]), false)
 assert.equal(isTrackerDerived([]), true)
+// Admins may also publish FlightRadar24 / FlightAware plans, never AeroHub ones or an unknown origin.
+for (const tracker of ["FlightRadar24", "FlightAware"]) {
+  assert.equal(canPublish([tracker], false), false)
+  assert.equal(canPublish([tracker], true), true)
+  assert.equal(needsDeclaration([tracker]), true)
+}
+assert.equal(canPublish(["AeroHub"], true), false)
+assert.equal(canPublish(["AeroHub", "FlightAware"], true), false)
+assert.equal(canPublish([], true), false)
+assert.equal(canPublish(["Sketch"], false), true)
+assert.equal(canPublish(["Imported"], false), true)
+assert.equal(needsDeclaration(["Imported"]), true)
+assert.equal(needsDeclaration(["Sketch"]), false)
 assert.equal(sourceLabel("AeroHub"), "AeroHub Radar")
 assert.equal(sourceShort("AeroHub"), "AeroHub")
 

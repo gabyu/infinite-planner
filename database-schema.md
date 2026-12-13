@@ -140,6 +140,11 @@ CREATE TABLE flight_plans (
   existed before the migration were all saved at export time, so they were backfilled as `exported`. For a
   draft, `created_at` is its last save; for an exported plan it is the export time (the trigger stamps it on the
   draft -> exported change), so the activity graphs count by `created_at` where `status = 'exported'`.
+- **Publishing** (`set_plan_visibility`, plus the `flight_plans_origin_guard` trigger): a tracker-derived plan
+  (`origin_sources` outside `app_settings.shareable_sources`) is refused. The one exception, since
+  `20261213000000_admin_publish_tracker.sql`: its owner is an active admin and the only trackers are FlightRadar24 /
+  FlightAware (`admin_may_publish`; never AeroHub). Tracker and `Imported` plans need the owner's declaration, recorded
+  in `plan_declarations`. A plan an admin published stays public if the admin is later demoted.
 - **Dashboard and admin graph**: the user dashboard (`/dashboard`) reads the user's own exported rows (RLS) and
   the admin overview reads the same table unfiltered through `admin_flight_export_times(since)`, which now
   selects from `flight_plans` where `status = 'exported'` instead of `flight_statistics`. There is no backfill:

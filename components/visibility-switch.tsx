@@ -23,7 +23,7 @@ interface VisibilitySwitchProps {
   layout?: "field" | "inline"
   // A shorter label where the column already says "Visibility" (the dashboard table).
   short?: boolean
-  // The plan comes from an imported file: publishing needs the declaration (the server also says so if this is wrong).
+  // The plan comes from an imported or tracker file: publishing needs the declaration (the server also says so if this is wrong).
   requiresDeclaration?: boolean
   disabled?: boolean
   disabledReason?: string

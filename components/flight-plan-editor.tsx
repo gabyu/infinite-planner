@@ -36,7 +36,8 @@ import {
   AUTOSAVE_INTERVAL_MS,
   BRANDING_MIN_WAYPOINTS,
   PRIVATE_SHARE,
-  isTrackerDerived,
+  canPublish,
+  needsDeclaration,
   type FlightPlanSource,
   type FlightPlanStatus,
   type PlanShare,
@@ -53,6 +54,7 @@ import { FlightTimeField } from "@/components/flight-time-field"
 import { Checkbox } from "@/components/ui/checkbox"
 import { getBrowserSupabase } from "@/lib/supabase/client"
 import { useAuthUser } from "@/hooks/use-auth-user"
+import { useIsAdmin } from "@/hooks/use-is-admin"
 import { sampleCubicBezier } from "@/lib/bezier"
 import { WaypointTable } from "@/components/waypoint-table"
 import { DrawingBoard } from "@/components/drawing-board"
@@ -637,8 +639,10 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
   }
 
   const planSource: FlightPlanSource | null = mode === "draw" ? "Sketch" : importSource
-  // Publishing is only offered for a plan designed here; the server refuses anything else anyway.
-  const trackerDerived = isTrackerDerived([...originSources, ...(planSource ? [planSource] : [])])
+  // Publishing is only offered where the database allows it: tracker files are for admins alone.
+  const allSources = [...originSources, ...(planSource ? [planSource] : [])]
+  const isAdmin = useIsAdmin(Boolean(authUser))
+  const publishRefused = !canPublish(allSources, isAdmin)
   const icaoReady = /^[A-Z]{4}$/.test(originAirport) && /^[A-Z]{4}$/.test(destinationAirport)
   const effectiveBranding = includeBranding && waypoints.length >= BRANDING_MIN_WAYPOINTS
 
@@ -1909,10 +1913,10 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
 
   // An exported plan, as shown, is locked.
   const locked = canSave && savedStatus === "exported" && !isDirty
-  // Plans converted from a tracker file can't be published: no switch at all (one already public keeps it).
-  const showPublish = libraryOpen && !isAeroHub && (!trackerDerived || planShare.visibility === "public")
-  const requiresDeclaration = [...originSources, ...(planSource ? [planSource] : [])].includes("Imported")
-  const publishOnExport = showPublish && !trackerDerived && publishIntent && !locked
+  // Where publishing is refused there is no switch at all (a plan already public keeps it).
+  const showPublish = libraryOpen && !isAeroHub && (!publishRefused || planShare.visibility === "public")
+  const requiresDeclaration = needsDeclaration(allSources)
+  const publishOnExport = showPublish && !publishRefused && publishIntent && !locked
   const exportDisabled = waypoints.length === 0 || isLoading || arrival.loading
 
   // The export block above the button: one line per switch.
@@ -1931,9 +1935,9 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
             setPublishIntent(share.visibility === "public")
           }}
           requiresDeclaration={requiresDeclaration}
-          disabled={trackerDerived}
+          disabled={publishRefused}
           disabledReason={legalCopy.publishOnlyOwnDesigns}
-          pending={canSetVisibility || trackerDerived ? undefined : { checked: publishIntent, onChange: setPublishIntent }}
+          pending={canSetVisibility || publishRefused ? undefined : { checked: publishIntent, onChange: setPublishIntent }}
           publishRequest={publishRequest}
         />
       )}
