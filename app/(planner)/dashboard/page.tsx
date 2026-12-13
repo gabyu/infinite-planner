@@ -57,7 +57,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
   // The queries only ever see the signed-in user's own rows (RLS), the same flight_plans table the
   // admin overview reads unfiltered.
   const since = new Date(Date.now() - GRAPH_WINDOW_DAYS * 86_400_000).toISOString()
-  const libraryOpen = await isLibraryOpenFor(await getViewer())
+  const viewer = await getViewer()
+  const libraryOpen = await isLibraryOpenFor(viewer)
   const [plans, exported] = await Promise.all([
     supabase
       .from("flight_plans")
@@ -114,7 +115,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
         {plans.error ? (
           <p className="text-sm text-muted-foreground">Couldn&apos;t load your flight plans right now.</p>
         ) : (
-          <FlightsList key={renderedAt} initialPlans={(plans.data ?? []) as unknown as FlightPlanSummary[]} total={plans.count ?? 0} library={libraryOpen} />
+          <FlightsList key={renderedAt} initialPlans={(plans.data ?? []) as unknown as FlightPlanSummary[]} total={plans.count ?? 0} library={libraryOpen} isAdmin={viewer.isAdmin} />
         )}
       </section>
     </PageShell>
