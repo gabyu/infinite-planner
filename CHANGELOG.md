@@ -5,6 +5,7 @@ All notable changes to Infinite Planner are documented here.
 ## 2026-12-13 (exports saved to the dashboard)
 
 ### Fixed
+- **No more extra draft after an unconfirmed export.** If the page got no answer for an export, it now keeps trying to confirm that export (and then removes the error message) instead of saving a draft next to it.
 - **An export that was sometimes not saved to the dashboard** ("Couldn't reach the server"), seen on a phone. The plan is now saved before the download starts (waiting a few seconds at most), and a save that gets no answer is tried once more without creating a duplicate.
 
 ## 2026-12-13 (admin publishing of tracker plans)

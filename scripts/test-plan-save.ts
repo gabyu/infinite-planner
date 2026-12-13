@@ -1,6 +1,6 @@
 // Run with `pnpm test:plan-save`. Plain asserts: the project has no test runner.
 import assert from "node:assert/strict"
-import { findSamePlan, sendWithRetry, settleWithin } from "@/lib/flight-plan-save"
+import { findSamePlan, nextAutosave, sendWithRetry, settleWithin } from "@/lib/flight-plan-save"
 
 const columns = {
   status: "exported",
@@ -22,6 +22,20 @@ const stored = {
 }
 
 async function main() {
+  // What the autosave has to do.
+  const page = { current: "v2", saved: "v1", exported: null, savedStatus: "draft" as const }
+  assert.equal(nextAutosave(page), "draft")
+  assert.equal(nextAutosave({ ...page, saved: "v2" }), null)
+  // Downloaded, but the save was never confirmed: finish the export, never write a draft next to it.
+  assert.equal(nextAutosave({ ...page, exported: "v2" }), "exported")
+  assert.equal(nextAutosave({ ...page, saved: null, savedStatus: null, exported: "v2" }), "exported")
+  // Even when a draft already holds the same content.
+  assert.equal(nextAutosave({ ...page, saved: "v2", exported: "v2" }), "exported")
+  // Confirmed: nothing left to do.
+  assert.equal(nextAutosave({ current: "v2", saved: "v2", exported: "v2", savedStatus: "exported" }), null)
+  // Edited after the export: a new draft.
+  assert.equal(nextAutosave({ current: "v3", saved: "v1", exported: "v2", savedStatus: "draft" }), "draft")
+
   // A retried save finds the row the first attempt wrote.
   assert.equal(findSamePlan([stored], columns)?.id, "a")
   // Anything different is another plan.
