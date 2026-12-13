@@ -50,6 +50,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - The service-role key and `IF_API_KEY` are server-only. Never prefix them `NEXT_PUBLIC_`, log them, or bundle them.
 - `LIVE_API_ENABLED=false` kills every live Infinite Flight feature; `LIVE_REQUIRES_ROLE` gates live card and procedures to admin/contributor.
 - Infinite Flight flies waypoint to waypoint only, so curves are baked into extra waypoints. Plans cap at 250 waypoints.
+- Export saves the plan **before** starting the download (4 s cap): a phone can cancel a request still pending when a download starts. A save with no answer is retried once with `retry: true`, which `POST /api/flight-plans` uses to avoid a duplicate (`lib/flight-plan-save.ts`, `pnpm test:plan-save`).
 - Exported plans are final. Only the generated plan is stored, never the imported KML.
 - `scripts/fixtures/aerohub-QR520-YPPH-EGLL.kml` is the partner's own export and is committed on purpose.
 - Real tracker KMLs in `test-kml/` and everything `*.local.*` are gitignored on purpose. Never commit them.

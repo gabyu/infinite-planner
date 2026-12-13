@@ -27,6 +27,7 @@ import { PartnerBanner, PartnerLogo } from "@/components/import/partner-banner"
 import type { PreloadedImport } from "@/lib/partners/preloaded"
 import { generateFPL, fplFileName } from "@/lib/fpl-generator"
 import { saveFplInBrowser } from "@/lib/fpl-download"
+import { SAVE_BEFORE_DOWNLOAD_MS, sendWithRetry, settleWithin } from "@/lib/flight-plan-save"
 import { applyBrandingOverlay, isBrandingSlot } from "@/lib/branding"
 import { buildExportWaypoints } from "@/lib/export-trim"
 import { useArrivalCut } from "@/hooks/use-arrival-cut"
@@ -744,7 +745,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
       setPlanShare(PRIVATE_SHARE)
     }
 
-    const body = JSON.stringify({
+    const plan = {
       source: planSource,
       status,
       flightNumber: detectedFlightNumber,
@@ -757,10 +758,13 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
       aircraft: aircraft.trim() || null,
       departureRunway,
       arrivalRunway,
-    })
+    }
 
+    // A request that gets no answer is sent again, flagged so the server doesn't create the plan twice.
     const send = (url: string, method: "POST" | "PUT") =>
-      fetch(url, { method, headers: { "Content-Type": "application/json" }, body })
+      sendWithRetry((retry) =>
+        fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...plan, retry }) }),
+      )
     const startNewRow = () => {
       savedPlanIdRef.current = null
       setPlanShare(PRIVATE_SHARE)
@@ -941,6 +945,20 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
       // "Export without arrival" changes this file only: what is saved below is always the whole plan.
       const fplContent = generateFPL(buildExportWaypoints(waypoints, { includeBranding, arrival: arrival.cut ?? undefined }))
       const fileName = fplFileName(originAirport, destinationAirport)
+
+      // The save goes first: a phone may cancel a request that is still pending when a download starts.
+      // Exporting the very plan that is already saved as exported again has nothing new to save.
+      let saving: Promise<string | null> | null = null
+      if (authUser && !(savedStatusRef.current === "exported" && savedFingerprint === currentFingerprint)) {
+        savingRef.current = true
+        setIsSaving(true)
+        saving = savePlan("exported", finalWaypoints, currentFingerprint).finally(() => {
+          savingRef.current = false
+          setIsSaving(false)
+        })
+        await settleWithin(saving, SAVE_BEFORE_DOWNLOAD_MS)
+      }
+
       saveFplInBrowser(fplContent, fileName)
       downloaded = true
       setExportedFingerprint(currentFingerprint)
@@ -977,16 +995,9 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
         })
       }
 
-      if (!authUser) return
+      if (!saving) return
 
-      // Exporting the very plan that is already saved as exported again: nothing new to save.
-      if (savedStatusRef.current === "exported" && savedFingerprint === currentFingerprint) return
-
-      savingRef.current = true
-      setIsSaving(true)
-      const saveError = await savePlan("exported", finalWaypoints, currentFingerprint)
-      savingRef.current = false
-      setIsSaving(false)
+      const saveError = await saving
       if (saveError) {
         setError(`Exported as ${fileName}, but it wasn't saved to your dashboard: ${saveError}`)
       } else {
