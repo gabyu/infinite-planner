@@ -2,6 +2,11 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## Unreleased (admin publishing of tracker plans)
+
+### Changed
+- **Admins can publish plans converted from FlightRadar24 or FlightAware files**, after ticking the same "right to share" box as for an imported file; the declaration is recorded. Nothing changes for anyone else, and AeroHub Radar plans stay private.
+
 ## 2026-12-08 (departure after a backtrack)
 
 ### Fixed

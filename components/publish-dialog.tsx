@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { legalCopy } from "@/lib/copy"
 
 // THE publish dialog: one component, one set of strings, used by every place a plan can be published (the switch in
-// the dashboard, the editor for Convert and Sketch). A plan that needs the declaration (origin Imported) gets the
+// the dashboard, the editor for Convert and Sketch). A plan that needs the declaration (an imported or tracker file) gets the
 // checkbox, empty each time the dialog opens and required before the button works; any other plan gets the same
 // dialog without it. Closing (Not now, the X, Escape, a click outside) records nothing.
 export function PublishDialog({
