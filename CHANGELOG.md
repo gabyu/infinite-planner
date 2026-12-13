@@ -2,6 +2,11 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2026-12-13 (exports saved to the dashboard)
+
+### Fixed
+- **An export that was sometimes not saved to the dashboard** ("Couldn't reach the server"), seen on a phone. The plan is now saved before the download starts (waiting a few seconds at most), and a save that gets no answer is tried once more without creating a duplicate.
+
 ## 2026-12-13 (admin publishing of tracker plans)
 
 ### Changed
