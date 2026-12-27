@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
+import { setThemeWithFade } from "@/lib/theme-transition"
 import { LayoutDashboard, LogOut, Moon, Sun, UserRound } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -63,7 +64,7 @@ export function ProfileMenu({ email, name, avatarUrl }: ProfileMenuProps) {
             <UserRound /> Profile
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => setTheme(isDark ? "light" : "dark")}>
+        <DropdownMenuItem onSelect={() => setThemeWithFade(isDark ? "light" : "dark", setTheme)}>
           {isDark ? <Sun /> : <Moon />}
           {isDark ? "Light mode" : "Dark mode"}
         </DropdownMenuItem>

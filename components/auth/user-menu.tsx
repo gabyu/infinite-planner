@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
+import { setThemeWithFade } from "@/lib/theme-transition"
 import { LogOut, Moon, ShieldCheck, Sun, UserRound } from "lucide-react"
 import type { User } from "@supabase/supabase-js"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -124,7 +125,7 @@ export function UserMenu() {
                 </DropdownMenuItem>
               </>
             )}
-            <DropdownMenuItem onSelect={() => setTheme(isDark ? "light" : "dark")}>
+            <DropdownMenuItem onSelect={() => setThemeWithFade(isDark ? "light" : "dark", setTheme)}>
               {isDark ? <Sun /> : <Moon />}
               {isDark ? "Light mode" : "Dark mode"}
             </DropdownMenuItem>
