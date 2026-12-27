@@ -609,6 +609,8 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
     } catch {}
   }
   const [askPublishOnExport, setAskPublishOnExport] = useState(false)
+  // Resolves the wait for a publish that the export started (see performExport).
+  const publishSettledRef = useRef<(() => void) | null>(null)
   const [publishRequest, setPublishRequest] = useState<{ planId: string; declaration: boolean; nonce: number } | null>(null)
 
   // "Export FPL": busy while the file is made and saved, then a short confirmation.
@@ -965,6 +967,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
       // The save goes first: a phone may cancel a request that is still pending when a download starts.
       // Exporting the very plan that is already saved as exported again has nothing new to save.
       let saving: Promise<string | null> | null = null
+      let publishRequested = false
       if (authUser && !(savedStatusRef.current === "exported" && savedFingerprint === currentFingerprint)) {
         savingRef.current = true
         setIsSaving(true)
@@ -972,7 +975,17 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
           savingRef.current = false
           setIsSaving(false)
         })
+        let saveResult: string | null | undefined
+        void saving.then((result) => (saveResult = result))
         await settleWithin(saving, SAVE_BEFORE_DOWNLOAD_MS)
+        // Publishing is a request too: it goes out before the download starts, or the phone may drop it.
+        if (publish && saveResult === null && savedPlanIdRef.current) {
+          const published = new Promise<void>((resolve) => (publishSettledRef.current = resolve))
+          publishRequested = true
+          setPublishRequest({ planId: savedPlanIdRef.current, declaration: publish.declaration, nonce: Date.now() })
+          await settleWithin(published, SAVE_BEFORE_DOWNLOAD_MS)
+          publishSettledRef.current = null
+        }
       }
 
       saveFplInBrowser(fplContent, fileName)
@@ -1018,7 +1031,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
         setError(`Exported as ${fileName}, but it wasn't saved to your dashboard: ${saveError}`)
       } else {
         setAutosaveError(null)
-        if (publish && savedPlanIdRef.current) {
+        if (publish && savedPlanIdRef.current && !publishRequested) {
           setPublishRequest({ planId: savedPlanIdRef.current, declaration: publish.declaration, nonce: Date.now() })
         }
       }
@@ -1966,6 +1979,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
           disabledReason={legalCopy.publishOnlyOwnDesigns}
           pending={canSetVisibility || publishRefused ? undefined : { checked: publishIntent, onChange: setPublishIntent }}
           publishRequest={publishRequest}
+          onPublishSettled={() => publishSettledRef.current?.()}
         />
       )}
       {canSave && autosaveError && !locked && <p className="text-xs text-destructive">Draft not saved: {autosaveError}</p>}

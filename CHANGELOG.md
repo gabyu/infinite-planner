@@ -2,6 +2,11 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2026-12-27 (publishing on export)
+
+### Fixed
+- **"Couldn't change the visibility" shown after an export that did publish the plan** (seen on a tablet). Publishing now goes out before the download starts, like the save, and a publish that gets no answer is tried once more.
+
 ## 2026-12-13 (exports saved to the dashboard)
 
 ### Fixed
