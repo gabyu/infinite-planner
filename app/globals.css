@@ -700,3 +700,10 @@ html body[data-scroll-locked] .right-scroll-bar-position {
   outline: 3px solid hsl(221 83% 53%);
   outline-offset: 2px;
 }
+
+/* Light / dark switch: half-second cross-fade (lib/theme-transition.ts). */
+html.theme-fade::view-transition-old(root),
+html.theme-fade::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: ease;
+}
