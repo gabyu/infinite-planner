@@ -9,6 +9,7 @@ import { PublishDialog } from "@/components/publish-dialog"
 import { HelpTip } from "@/components/editor/help-tip"
 import { copy, visibilityCopy } from "@/lib/copy"
 import { cn } from "@/lib/utils"
+import { sendWithRetry } from "@/lib/flight-plan-save"
 
 interface VisibilitySwitchProps {
   planId: string
@@ -32,6 +33,8 @@ interface VisibilitySwitchProps {
   // Publish this plan now (it has just been exported with the switch on, and the publish dialog confirmed). A new
   // `nonce` asks again.
   publishRequest?: { planId: string; declaration: boolean; nonce: number } | null
+  // Called when a publish asked for by `publishRequest` has ended, well or badly (the export waits for it before the download).
+  onPublishSettled?: () => void
   className?: string
 }
 
@@ -50,6 +53,7 @@ export function VisibilitySwitch({
   disabledReason,
   pending,
   publishRequest,
+  onPublishSettled,
   className,
 }: VisibilitySwitchProps) {
   const [busy, setBusy] = useState(false)
@@ -67,11 +71,15 @@ export function VisibilitySwitch({
     setBusy(true)
     setError(null)
     try {
-      const response = await fetch(`/api/plans/${planId}/visibility`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visibility, declaration }),
-      })
+      // A request that gets no answer (Safari drops requests pending when a download starts) is sent once more:
+      // setting a visibility twice is harmless, the database function skips what is already done.
+      const response = await sendWithRetry(() =>
+        fetch(`/api/plans/${planId}/visibility`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ visibility, declaration }),
+        }),
+      )
       const body = await response.json().catch(() => null)
       if (response.status === 409 && body?.code === "consent_required") {
         setAskConsent(true)
@@ -109,7 +117,7 @@ export function VisibilitySwitch({
     if (!publishRequest || publishRequest.planId !== planId || handled.current === publishRequest.nonce) return
     handled.current = publishRequest.nonce
     setDeclarationGiven(publishRequest.declaration)
-    void choose("public", publishRequest.declaration)
+    void choose("public", publishRequest.declaration).finally(() => onPublishSettled?.())
     // `choose` is rebuilt on every render; only a new request matters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [publishRequest, planId])
