@@ -2,6 +2,11 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2026-12-27 (light / dark fade)
+
+### Changed
+- **Switching between light and dark mode now fades over half a second** instead of snapping. It stays instant with reduced motion turned on and in browsers without View Transitions.
+
 ## 2026-12-27 (publishing on export)
 
 ### Fixed
