@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import { parseProvider, signInPagePath, supabaseProviderId } from "@/lib/auth/providers"
 import { greetingName } from "@/lib/auth/names"
 import { canDiscard } from "@/lib/auth/duplicate-account"
+import { safeNextPath } from "@/lib/safe-redirect"
 import { ifOpenIdConfiguration as oidc } from "@/lib/auth/if-discovery"
 
 assert.equal(parseProvider("infinite-flight", true), "infinite-flight")
@@ -29,10 +30,12 @@ assert.equal(greetingName([flight], "IFAna"), "IFAna")
 assert.equal(greetingName([{ provider: "discord", identity_data: {} }], "ana_b"), "ana_b")
 assert.equal(greetingName(undefined, null), null)
 // Only a brand-new, empty, Infinite Flight-only account may delete itself.
-const fresh = { providers: ["custom:infinite-flight"], role: "user", plans: 0, likes: 0 }
+const fresh = { providers: ["custom:infinite-flight"], role: "user", blocked: false, plans: 0, likes: 0 }
 assert.equal(canDiscard(fresh), true)
 for (const change of [
   { plans: 1 },
+  { blocked: true }, // deleting the account would lift the publishing block
+  { blocked: null },
   { likes: 1 },
   { role: "admin" },
   { role: "contributor" },
@@ -42,4 +45,13 @@ for (const change of [
   { providers: [] },
 ])
   assert.equal(canDiscard({ ...fresh, ...change }), false, JSON.stringify(change))
+// The URL parser drops tabs and newlines, so "/<tab>/evil.test" would leave the site.
+for (const bad of ["/\t/evil.test", "/\n/evil.test", "/\r//evil.test", "/a\\b"])
+  assert.equal(safeNextPath(bad), "/", JSON.stringify(bad))
+assert.equal(safeNextPath(["/a", "/b"] as unknown as string), "/")
+assert.equal(safeNextPath("/explore?q=a%20b#top"), "/explore?q=a%20b#top")
+
+// A failed sign-in bounced off a members-only page keeps its reason out of the destination.
+assert.equal(signInPagePath("/explore?auth_error=Not+invited&x=1"), "/signin?next=%2Fexplore%3Fx%3D1&auth_error=Not%20invited")
+assert.equal(signInPagePath("/explore?auth_error=1"), "/signin?next=%2Fexplore&auth_error=1")
 console.log("if-login: ok")

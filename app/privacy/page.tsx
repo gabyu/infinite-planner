@@ -148,9 +148,6 @@ export default function PrivacyPage() {
             .
           </li>
           <li>
-            <strong>Infinite Flight</strong>, which handles authentication if you sign in with it.
-          </li>
-          <li>
             <strong>Ko-fi</strong>, only if you choose to support the project. The link in the footer opens Ko-fi's
             own website, a separate service. We send Ko-fi no information about you, and we do not load anything from
             Ko-fi on our pages. What you give Ko-fi (card details, name, email, a message) is handled by Ko-fi and its

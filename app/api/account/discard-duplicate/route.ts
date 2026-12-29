@@ -15,7 +15,7 @@ async function check(request: Request) {
   const id = auth.user.id
   const [account, profile, plans, likes] = await Promise.all([
     service.auth.admin.getUserById(id),
-    service.from("profiles").select("role").eq("id", id).maybeSingle(),
+    service.from("profiles").select("role, publishing_blocked").eq("id", id).maybeSingle(),
     service.from("flight_plans").select("id", { count: "exact", head: true }).eq("user_id", id),
     service.from("plan_likes").select("plan_id", { count: "exact", head: true }).eq("user_id", id),
   ])
@@ -29,6 +29,7 @@ async function check(request: Request) {
   const eligible = canDiscard({
     providers: identities.map((identity) => identity.provider),
     role: profile.data?.role ?? null,
+    blocked: profile.data?.publishing_blocked ?? null,
     plans: plans.count,
     likes: likes.count,
   })

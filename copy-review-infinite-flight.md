@@ -71,3 +71,9 @@ Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie p
 | `components/admin/contributor-search.tsx` | aria-label="Find a Discord member by name" | aria-label="Find a member by name" |
 | `app/admin-dashboard/(protected)/contributors/page.tsx` | Discord members raised to publish | Members raised to publish |
 | `app/admin-dashboard/(protected)/contributors/page.tsx` | <TableHead>Discord user</TableHead> | <TableHead>User</TableHead> |
+| `content/terms.ts` | optional sign-in through Discord, which | optional sign-in through Discord or Infinite Flight, which |
+| `content/terms.ts` | the security of your Discord account. Authentication is handled by Discord; we do not manage it and only receive confirmation of your sign-in from Discord. | the security of the Discord or Infinite Flight account you sign in with. Authentication is handled by that provider; we do not manage it and only receive confirmation of your sign-in from it. |
+| `content/terms.ts` | Your Discord username is the name by which | Your public name (your Discord username, or else your Infinite Flight name) is the name by which |
+| `content/terms.ts` | your Discord username and your avatar are shown with it. | that name and your avatar are shown with it. |
+| `content/terms.ts` | your Discord username and avatar are displayed with it as its author | your public name and avatar are displayed with it as its author |
+| `content/terms.ts` | requires signing in with Discord. | requires signing in. |

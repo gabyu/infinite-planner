@@ -17,7 +17,12 @@ export function parseProvider(
   return value === "infinite-flight" && infiniteFlightEnabled ? "infinite-flight" : "discord"
 }
 
-// The page with both buttons, for the places that can only redirect.
+// The page with both buttons, for the places that can only redirect. A failure notice caught in `next` (a
+// sign-in that failed on the way to a members-only page) moves out of it, so it shows now and not after success.
 export function signInPagePath(next: string | null) {
-  return `/signin?next=${encodeURIComponent(safeNextPath(next))}`
+  const url = new URL(safeNextPath(next), "http://site.invalid")
+  const reason = url.searchParams.get("auth_error")
+  url.searchParams.delete("auth_error")
+  const path = `/signin?next=${encodeURIComponent(url.pathname + url.search + url.hash)}`
+  return reason === null ? path : `${path}&auth_error=${encodeURIComponent(reason)}`
 }
