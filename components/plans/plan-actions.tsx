@@ -4,12 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Download, Flag, Heart, Import } from "lucide-react"
-import { DiscordIcon } from "@/components/discord-icon"
+import { INFINITE_FLIGHT_LOGIN, ProviderButtons } from "@/components/auth/provider-buttons"
 import { VisibilitySwitch } from "@/components/visibility-switch"
 import { Button } from "@/components/ui/button"
 import { legalCopy } from "@/lib/copy"
 import { ReportDialog } from "@/components/plans/report-dialog"
-import { signInWithDiscordTo, useAuthUser } from "@/hooks/use-auth-user"
+import { signInPagePath } from "@/lib/auth/providers"
+import { signInWith, useAuthUser } from "@/hooks/use-auth-user"
 import type { PlanShare } from "@/lib/flight-plans"
 import { cn } from "@/lib/utils"
 
@@ -73,7 +74,10 @@ export function PlanActions({ publicId, path, initial, origin, destination, flig
     if (ready) refresh()
   }, [ready, user?.id, refresh])
 
-  const signIn = (intent: Intent) => signInWithDiscordTo(`${path}?intent=${intent}`)
+  const afterSignIn = (intent: Intent) => `${path}?intent=${intent}`
+  // With two providers, a signed-out click goes to the page that offers both.
+  const signIn = (intent: Intent) =>
+    INFINITE_FLIGHT_LOGIN ? router.push(signInPagePath(afterSignIn(intent))) : signInWith("discord", afterSignIn(intent))
 
   const like = useCallback(
     async (liked: boolean) => {
@@ -224,10 +228,9 @@ export function PlanActions({ publicId, path, initial, origin, destination, flig
             <li>Import it and adjust the route, altitudes and names to your liking.</li>
             <li>Build your own library of flight plans.</li>
           </ul>
-          <Button size="lg" className="mt-5 gap-2 rounded-full px-6" onClick={() => signIn("import")}>
-            <DiscordIcon className="h-4 w-4" />
-            Continue with Discord
-          </Button>
+          <div className="mt-5">
+            <ProviderButtons next={afterSignIn("import")} size="lg" buttonClassName="rounded-full px-6" />
+          </div>
         </div>
       )}
 

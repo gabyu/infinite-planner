@@ -39,7 +39,7 @@ interface VisibilitySwitchProps {
 }
 
 // The visibility of one exported flight plan: a switch between Private (only you) and Public (listed in
-// Explore, indexed by search engines, your Discord name and avatar shown). Changes go through
+// Explore, indexed by search engines, your name and avatar shown). Changes go through
 // /api/plans/{id}/visibility, which asks the database function that owns the rules (only the owner, only an
 // exported plan) and drops the cached public page. The first time someone goes public they confirm what that means.
 export function VisibilitySwitch({
@@ -184,7 +184,7 @@ export function VisibilitySwitch({
           <DialogHeader>
             <DialogTitle>Share this flight plan with the community?</DialogTitle>
             <DialogDescription>
-              It will show up in Explore for everyone to enjoy, with your Discord name and avatar as its author. You can
+              It will show up in Explore for everyone to enjoy, with your name and avatar as its author. You can
               make it private again whenever you like.
             </DialogDescription>
           </DialogHeader>

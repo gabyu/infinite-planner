@@ -8,7 +8,7 @@ Product description and feature list: [README.md](README.md). Do not repeat it h
 
 ## Stack and commands
 Next.js 14 App Router, React, TypeScript, Tailwind, Radix/shadcn, Leaflet, Supabase (Postgres + Auth
-with Discord), Vercel. Package manager: **pnpm**.
+with Discord and Infinite Flight), Vercel. Package manager: **pnpm**.
 
 ```bash
 pnpm install
@@ -63,11 +63,11 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 `PROD_ROLLOUT.local.md`, `PROD_MIGRATIONS*.local.sql`, `RELEASE_*.local.md` (per-feature release notes,
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
-## Status (2026-12-27, confirm with Gab before assuming anything is live)
+## Status (2026-12-29, confirm with Gab before assuming anything is live)
+- Infinite Flight sign-in: on `feat/infinite-flight-login`; staging only, not released. Stores only the account link (scope `openid`). IF approved the production client 2026-12-29. To release: `RELEASE_infinite-flight.local.md` (prod needs migrations `20261229000000`, `…000100`).
 - Released 2026-12-27: publishing on export goes out before the download and is retried if unanswered (iPad showed "Couldn't change the visibility" though the plan was public). Awaiting Gab's check on the iPad.
-- Released 2026-12-13: export saves before the download, retries, and never leaves a draft beside an unconfirmed export (PR 38 and follow-up); admins may publish FR24 / FlightAware plans (PR 35, migration `20261213000000` on both databases).
-- 2026 review live since 2026-12-07 (`REVIEW_ENABLED`; remove it and redeploy to roll back).
-- Supabase's migration history on prod is incomplete (older migrations were run by hand): check the objects themselves, not `list_migrations`.
+- Released 2026-12-13: export saves before the download and retries (PR 38); admins may publish FR24 / FlightAware plans (migration `20261213000000` on both).
+- 2026 review live since 2026-12-07 (`REVIEW_ENABLED`). Prod migration history is incomplete: check the objects, not `list_migrations`.
 
 Older status notes: `STATUS_HISTORY.local.md`.
 

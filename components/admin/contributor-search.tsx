@@ -40,8 +40,8 @@ export function ContributorSearch() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find a Discord member by name"
-            aria-label="Find a Discord member by name"
+            placeholder="Find a member by name"
+            aria-label="Find a member by name"
             maxLength={100}
             className="pl-9"
           />

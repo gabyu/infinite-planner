@@ -120,8 +120,8 @@ export async function UsersSection({
             type="search"
             name="q"
             defaultValue={q}
-            placeholder="Search by Discord name"
-            aria-label="Search users by Discord name"
+            placeholder="Search by name"
+            aria-label="Search users by name"
             maxLength={100}
             className="pl-9"
           />
@@ -147,7 +147,7 @@ export async function UsersSection({
         <Table>
           <TableHeader>
             <TableRow>
-              {header("name", "Discord user")}
+              {header("name", "User")}
               {header("signed_up", "Signed up", "w-32")}
               {header("exported", "Exported", "w-28")}
               {header("drafts", "Drafts", "w-24")}
@@ -159,7 +159,7 @@ export async function UsersSection({
             {users.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
-                  {q ? `No user matches "${q}".` : "No one has signed in with Discord yet."}
+                  {q ? `No user matches "${q}".` : "No one has signed in yet."}
                 </TableCell>
               </TableRow>
             )}

@@ -8,6 +8,31 @@
 import { LIBRARY_NAV_LABEL } from "@/lib/brand"
 
 export const copy = {
+  auth: {
+    signIn: "Sign in",
+    nameLabel: "Your public name",
+    nameHint: "2 to 32 characters. Shown as the author of the flight plans you publish.",
+    nameSave: "Save name",
+    nameLength: "Use 2 to 32 characters.",
+    nameCharacters: "Use letters, numbers, spaces and punctuation only.",
+    nameReserved: "That name is reserved. Choose another.",
+    nameTaken: "Someone already uses that name. Choose another.",
+    nameFailed: "Couldn't save your name. Please try again.",
+    signInTitle: "Sign in to Infinite Planner",
+    withDiscord: "Continue with Discord",
+    withInfiniteFlight: "Continue with Infinite Flight",
+    connectDiscord: "Connect Discord",
+    connectInfiniteFlight: "Connect Infinite Flight",
+    connectPrompt: "Connect Infinite Flight, so both buttons open this account.",
+    connectFailed: "Couldn't start the connection. Please try again.",
+    alreadyDiscord: "I already use Discord",
+    alreadyDiscordTitle: "Already signed up with Discord?",
+    alreadyDiscordBody: "This is a new, empty account. We can remove it and sign you in with Discord, then connect Infinite Flight to the account you already have.",
+    alreadyDiscordConfirm: "Remove it and continue with Discord",
+    keepAccount: "No, keep this account",
+    discardFailed: "Couldn't remove this account. Sign out, sign in again and retry.",
+    identityTaken: "That login already belongs to another account. If that account is new and empty, sign in with it and choose “I already use Discord”. Otherwise, contact us.",
+  },
   editor: {
     // Panel
     panelCollapse: "Hide panel",

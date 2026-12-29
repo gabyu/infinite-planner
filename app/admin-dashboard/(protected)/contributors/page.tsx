@@ -34,7 +34,7 @@ export default async function ContributorsPage() {
     <>
       <PageHeader
         title="Contributors"
-        description="Discord members raised to publish flight plans during the soft launch. They keep the badge after the launch. Admins are contributors by default."
+        description="Members raised to publish flight plans during the soft launch. They keep the badge after the launch. Admins are contributors by default."
       />
 
       <section aria-labelledby="add" className="mb-8">
@@ -52,7 +52,7 @@ export default async function ContributorsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Discord user</TableHead>
+                <TableHead>User</TableHead>
                 <TableHead className="w-32">Since</TableHead>
                 <TableHead className="w-28">Published</TableHead>
                 <TableHead className="w-28">Downloads</TableHead>

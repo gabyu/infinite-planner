@@ -11,8 +11,8 @@ const FIRST_LOGIN = `${ADMIN_BASE}/first-login`
 // request once the library is launched, is untouched. Only library routes ever reach the flag lookup.
 const LIBRARY_PREFIXES = ["/explore/plans/"]
 
-// The library is for signed-in Discord members only, never for search engines: every page below (Explore, hubs, plans and
-// their OG/Twitter images, pilot profiles) sends an anonymous visitor to the Discord sign-in, and the library's API routes
+// The library is for signed-in members only, never for search engines: every page below (Explore, hubs, plans and
+// their OG/Twitter images, pilot profiles) sends an anonymous visitor to the sign-in, and the library's API routes
 // answer 401. The gate sits in front of the ISR/data caches, so cached plan pages are never served to an anonymous request.
 const MEMBER_PAGE_PREFIXES = ["/explore", "/pilots"]
 const MEMBER_API_PREFIXES = ["/api/library/links", "/api/plans/"]
@@ -29,7 +29,7 @@ function membersOnly(request: NextRequest, response: NextResponse, user: Awaited
     return null
   }
   const blocked = isApi
-    ? NextResponse.json({ error: "Sign in with Discord to use the library." }, { status: 401 })
+    ? NextResponse.json({ error: "Sign in to use the library." }, { status: 401 })
     : NextResponse.redirect(new URL(`/auth/signin?next=${encodeURIComponent(pathname + search)}`, request.url))
   response.cookies.getAll().forEach((cookie) => blocked.cookies.set(cookie))
   blocked.headers.set("Cache-Control", "private, no-store")

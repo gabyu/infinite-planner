@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { getServerSupabase } from "@/lib/supabase/server"
 import { safeNextPath } from "@/lib/safe-redirect"
+import { copy } from "@/lib/copy"
 
 // OAuth (Discord) return point: swaps the one-time code for a session cookie.
 export async function GET(request: NextRequest) {
@@ -14,6 +15,8 @@ export async function GET(request: NextRequest) {
 
   // On a provider/Supabase failure (e.g. sign-ups disabled) the redirect carries the reason instead of a code.
   let reason = searchParams.get("error_description") ?? searchParams.get("error")
+  // Connecting a login that another account already holds.
+  if (searchParams.get("error_code") === "identity_already_exists") reason = copy.auth.identityTaken
 
   const supabase = getServerSupabase()
   if (code && supabase) {
@@ -27,6 +30,6 @@ export async function GET(request: NextRequest) {
 
   // Back to where they were, flagged so the header can say the sign-in didn't work (and why, when known).
   const failed = new URL(next, base)
-  failed.searchParams.set("auth_error", reason ? reason.slice(0, 200) : "1")
+  failed.searchParams.set("auth_error", reason ? reason.slice(0, 300) : "1")
   return NextResponse.redirect(failed)
 }
