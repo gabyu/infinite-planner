@@ -860,7 +860,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
     if (!id || draftLoadedRef.current) return
 
     if (!authUser) {
-      setResume({ state: "error", message: "Sign in with Discord to open your drafts." })
+      setResume({ state: "error", message: "Sign in to open your drafts." })
       return
     }
     setResume({ state: "loading" })
@@ -2051,7 +2051,7 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
         </p>
       ) : (
         <p className="mt-3 text-xs text-muted-foreground">
-          Not signed in: plans you export aren&apos;t saved. Sign in with Discord (top right) first to save drafts, keep
+          Not signed in: plans you export aren&apos;t saved. Sign in (top right) first to save drafts, keep
           a dashboard and share plans. Signing in reloads the page.
         </p>
       )

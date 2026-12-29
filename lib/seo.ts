@@ -99,7 +99,7 @@ export const PAGES = {
     description:
       "Straight answers on what data Infinite Planner collects with and without an account, why, who sees it, how long we keep it and your GDPR rights.",
     summary:
-      "Privacy Policy: no personal data is collected without an account, only anonymous flight plan statistics. Signing in with Discord stores the Discord username and avatar. Covers legal basis (GDPR), recipients, retention and user rights.",
+      "Privacy Policy: no personal data is collected without an account, only anonymous flight plan statistics. Signing in stores a public name and avatar. Covers legal basis (GDPR), recipients, retention and user rights.",
     schema: "WebPage",
     indexable: true,
   },

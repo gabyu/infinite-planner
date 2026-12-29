@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       seo="privacy"
       icon={<ShieldCheck className="h-6 w-6" />}
       title="Privacy Policy"
-      intro="Short version: today, we don't collect anything tied to you personally — just anonymous flight plan stats. If you sign in with Discord (a feature we're currently rolling out), we store your Discord username and avatar to run your account, nothing more."
+      intro="Short version: today, we don't collect anything tied to you personally — just anonymous flight plan stats. If you sign in with Discord or Infinite Flight, we store your public name and avatar to run your account, nothing more."
     >
       <section>
         <h2>1. Who we are</h2>
@@ -43,15 +43,12 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>3. Information we collect when you sign in with Discord</h2>
+        <h2>3. Information we collect when you sign in</h2>
         <p>
-          The Service offers optional sign-in through Discord. If you choose to sign in, Discord provides us with your
-          Discord username, avatar, and email address. We use your username and avatar to identify and display your
-          account. Your email address is held by our authentication provider only to operate sign-in, and we do not use
-          it to contact you.
+          The Service offers optional sign-in through Discord or Infinite Flight. If you sign in with Discord, Discord provides us with your Discord username, avatar, and email address. If you sign in with Infinite Flight, Infinite Flight provides us with your account identifier, name, username and picture, and no email address. We use your name and avatar to identify and display your account. If you connect both to one account, your Discord name and avatar are the ones shown. An email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you.
         </p>
         <p>
-          We never receive or store your Discord password. Flight plans you generate while signed in are stored and
+          We never receive or store your Discord or Infinite Flight password. Flight plans you generate while signed in are stored and
           linked to your account.
         </p>
         <p>
@@ -59,19 +56,19 @@ export default function PrivacyPage() {
           departure and arrival airports, the waypoints, the altitudes and the date) can appear on the home page,
           for example on its globe of recent flights, and on a full-screen visualization page showing the latest
           flights. This applies to the flight plans of all users alike. The display never includes your Discord
-          username, avatar, email address or any other information that identifies you.
+          name, avatar, email address or any other information that identifies you.
         </p>
         <p>
-          Your Discord username is the name by which you are identified on the Service, and the only element of your
+          Your public name is the name by which you are identified on the Service, and the only element of your
           profile that is visible to anyone, until you make a flight plan public. When you make a flight plan public,
-          your Discord username and avatar are displayed with it as its author to the signed-in users who open its page. Your email address is never shown to other users or visitors.
+          your public name and avatar are displayed with it as its author to the signed-in users who open its page. Your email address is never shown to other users or visitors.
         </p>
         <p>
           A flight plan you make <strong>public</strong> is listed in the Service's library for signed-in users. The library is not indexed by search
           engines. A <strong>private</strong> plan is visible to you only.
         </p>
         <p>
-          Signed-in users can open a pilot profile page, which shows your Discord username and avatar, the month you
+          Signed-in users can open a pilot profile page, which shows your public name and avatar, the month you
           joined, the flight plans you published, and a few totals: the number of flight plans you created (including
           private ones), your published plans, the total distance, and the downloads and likes your plans received. It
           also shows your favorite airport and your most frequent flight numbers; these are worked out from all of your
@@ -93,7 +90,7 @@ export default function PrivacyPage() {
         <p>
           Our use of cookies is described in our <Link href="/cookies">Cookie Policy</Link>. In summary, no optional
           cookies are used unless you consent to analytics. A strictly necessary session cookie is used if you sign in
-          with Discord, in order to keep you signed in.
+          with Discord or Infinite Flight, in order to keep you signed in.
         </p>
       </section>
 
@@ -109,11 +106,11 @@ export default function PrivacyPage() {
             any time.
           </li>
           <li>
-            <strong>Discord account data:</strong> your consent, given when you choose to sign in. You may delete your
+            <strong>Account data from Discord or Infinite Flight:</strong> your consent, given when you choose to sign in. You may delete your
             account at any time (see Section 9).
           </li>
           <li>
-            <strong>Display of your Discord name and avatar on public flight plans:</strong> your consent, given when you
+            <strong>Display of your public name and avatar on public flight plans:</strong> your consent, given when you
             make a flight plan public, as the confirmation screen informs you.
           </li>
         </ul>
@@ -124,7 +121,7 @@ export default function PrivacyPage() {
         <p>We share information only with the following recipients, and only as needed to operate the Service:</p>
         <ul>
           <li>
-            <strong>The signed-in users who open a flight plan you make public</strong>, who can view it, sees your Discord name and
+            <strong>The signed-in users who open a flight plan you make public</strong>, who can view it, sees your public name and
             avatar as its author and, once signed in, can download it. You can make it private at any time, after which
             its page no longer works.
           </li>
@@ -134,6 +131,9 @@ export default function PrivacyPage() {
               Discord's Privacy Policy
             </a>
             .
+          </li>
+          <li>
+            <strong>Infinite Flight</strong>, which handles authentication if you sign in with it.
           </li>
           <li>
             <strong>Supabase</strong>, our database and authentication provider, which stores the information
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
             individual, standard retention limits for personal data do not apply to them.
           </li>
           <li>
-            Discord account data is kept until you delete your account. Deleting it also removes the flight plans you
+            Account data is kept until you delete your account. Deleting it also removes the flight plans you
             published, your likes and download records, and the reports you sent. Copies of your plans that other users
             imported stay in their accounts, without any link back to you.
           </li>
@@ -198,7 +198,7 @@ export default function PrivacyPage() {
         <p>
           If you are located in the EU, the UK, or another jurisdiction with similar protections, you have the right to
           access, correct, export, or delete your personal data, and to object to or restrict certain processing. As
-          accounts are a recent addition, these rights currently apply principally to Discord account data. To
+          accounts are a recent addition, these rights currently apply principally to account data. To
           exercise any of them, please contact us using the details in Section 12.
         </p>
       </section>

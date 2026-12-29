@@ -49,14 +49,14 @@ or those inserts are silently rejected.
 
 ## Accounts and admin dashboard
 
-Users can sign in with Discord (Supabase Auth). Site operators use a separate email/password
+Users can sign in with Discord or Infinite Flight (Supabase Auth). Site operators use a separate email/password
 login at `/admin-dashboard`. Everything lives in `supabase/migrations/20261002000000_profiles_and_admin.sql`
 (additive, safe to run before the app code is deployed, and it does not touch `flight_statistics`).
 
 ```sql
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users (id) ON DELETE CASCADE,
-  discord_username TEXT,
+  discord_username TEXT,                      -- PUBLIC name, whichever provider it came from
   avatar_url TEXT,
   role TEXT NOT NULL DEFAULT 'user',          -- 'user' | 'admin'
   timezone TEXT,                              -- IANA name; NULL = browser-detected
@@ -68,8 +68,10 @@ CREATE TABLE profiles (
 - **Row Level Security**: a signed-in user reads their own row; admins read all rows. The only
   writable column for clients is `timezone` (column-level grant), so `role` and
   `must_change_password` can't be changed from the browser. No client can insert or delete.
-- **Who creates rows**: a trigger on `auth.users` creates the profile for **Discord** sign-ups only
-  (role `user`). Admin accounts are created server-side (service role) by the "Create admin" action,
+- **Who creates rows**: triggers on `auth.identities` and `auth.users` call `sync_oauth_profile`, which
+  creates or refreshes the profile of every **Discord** and **Infinite Flight** account (role `user`;
+  `20261229000000_oauth_profiles.sql`). Name and avatar come from `auth.identities`, never `user_metadata`;
+  a Discord identity wins over an Infinite Flight one. Admin accounts are created server-side (service role) by the "Create admin" action,
   or by hand for the first one (`supabase/bootstrap-first-admin.sql`).
 - **`is_admin()`** is true only for `role = 'admin'` **and** `must_change_password = false`, so an admin
   with a pending temporary password has no data access until they've chosen their own.

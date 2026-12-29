@@ -288,7 +288,7 @@ export const faqData = [
           Explore is the library of flight plans published by the community. A flight plan converted from
           a FlightRadar24 or FlightAware file stays private. Every flight plan you export is <strong>private</strong> until you
           switch its <strong>visibility</strong> to <strong>public</strong>. A public flight plan is listed in Explore for
-          signed-in users, and your Discord name and avatar are shown with it.
+          signed-in users, and your name and avatar are shown with it.
         </p>
         <p>
           You can switch it back to private at any time and its page stops working.
@@ -302,7 +302,7 @@ export const faqData = [
     answer: (
       <div className="space-y-4">
         <p>
-          Yes, once you are signed in with Discord. <strong>Download</strong> gives you the .fpl file for Infinite
+          Yes, once you are signed in. <strong>Download</strong> gives you the .fpl file for Infinite
           Flight. <strong>Import</strong> puts a copy in your dashboard as a draft that you can open in the flight plan
           editor, adjust and export as your own: the original is never changed, and your copy stays yours even if its
           author later makes theirs private. You can also like a flight plan to find it again under Favorites.

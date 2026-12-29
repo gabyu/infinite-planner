@@ -50,7 +50,7 @@ export default async function PilotPage({
   if (!viewer.userId) {
     return (
       <PageShell title="Pilot profile" description="Profiles are for signed-in pilots.">
-        <SignInPrompt message="Sign in with Discord to see pilot profiles." />
+        <SignInPrompt message="Sign in to see pilot profiles." />
       </PageShell>
     )
   }
