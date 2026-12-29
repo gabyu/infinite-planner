@@ -31,7 +31,7 @@ export default function CookiesPage() {
           cookie banner. It is set only after you sign in and is removed when you sign out.
         </p>
         <p>
-          Signing in with Discord shares your Discord username, avatar, and email address with us through our authentication provider, Supabase. Signing in with Infinite Flight shares your account identifier, name, username and picture. We use your name and avatar to display your account, and we do not use your email address for any other purpose or to contact you. See our <Link href="/privacy">Privacy Policy</Link> for
+          Signing in with Discord shares your Discord username, avatar, and email address with us through our authentication provider, Supabase. Signing in with Infinite Flight shares only your account identifier. We use your public name and avatar to display your account, and we do not use your email address for any other purpose or to contact you. See our <Link href="/privacy">Privacy Policy</Link> for
           details.
         </p>
       </section>

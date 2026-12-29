@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { greetingName } from "@/lib/auth/names"
+import { PublicNameForm } from "@/components/auth/public-name-form"
 import { ConnectPrompt } from "@/components/auth/connect-prompt"
 import { PencilRuler, Upload } from "lucide-react"
 import { PageShell } from "@/components/ds/page-shell"
@@ -94,6 +95,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
       }
     >
       {searchParams.connect === "infinite-flight" && <ConnectPrompt />}
+      {/* Without Discord there is no name to take from the provider: the pilot types their own. */}
+      {!user.identities?.some((identity) => identity.provider === "discord") &&
+        user.identities?.some((identity) => identity.provider === "custom:infinite-flight") && (
+          <PublicNameForm current={profile.data?.discord_username ?? ""} />
+        )}
       <RefreshIfStale renderedAt={renderedAt} />
       <ActivityOverview
         exportTimes={exportTimes}
