@@ -13,7 +13,6 @@ export const copy = {
     nameLabel: "Your public name", // PROVISIONAL
     nameHint: "2 to 32 characters. Shown as the author of the flight plans you publish.", // PROVISIONAL
     nameSave: "Save name", // PROVISIONAL
-    nameSaved: "Name saved.", // PROVISIONAL
     nameLength: "Use 2 to 32 characters.", // PROVISIONAL
     nameCharacters: "Use letters, numbers, spaces and punctuation only.", // PROVISIONAL
     nameReserved: "That name is reserved. Choose another.", // PROVISIONAL

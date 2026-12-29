@@ -26,7 +26,6 @@ Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie p
 | `copy.auth.nameLabel` | Your public name |
 | `copy.auth.nameHint` | 2 to 32 characters. Shown as the author of the flight plans you publish. |
 | `copy.auth.nameSave` | Save name |
-| `copy.auth.nameSaved` | Name saved. |
 | `copy.auth.nameLength` | Use 2 to 32 characters. |
 | `copy.auth.nameCharacters` | Use letters, numbers, spaces and punctuation only. |
 | `copy.auth.nameReserved` | That name is reserved. Choose another. |
