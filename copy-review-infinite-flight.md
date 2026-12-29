@@ -2,7 +2,7 @@
 
 **Approved by Gab on 2026-12-29.** New strings are in `lib/copy.ts` (`copy.auth`). The other changes are edits to existing text.
 
-Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie pages changed) should be set to the release date.
+`LEGAL_LAST_UPDATED` in `lib/legal.ts` is set to 29 December 2026; change it if the release slips.
 
 ## New strings
 

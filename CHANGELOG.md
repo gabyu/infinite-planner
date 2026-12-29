@@ -2,7 +2,7 @@
 
 All notable changes to Infinite Planner are documented here.
 
-## Unreleased (Continue with Infinite Flight)
+## 2026-12-29 (Continue with Infinite Flight)
 
 ### Added
 - **Sign in with Infinite Flight**, next to Discord, once `NEXT_PUBLIC_IF_LOGIN_ENABLED` is on. Only the link to the Infinite Flight account is stored; without Discord, pilots choose their public name on the dashboard.
