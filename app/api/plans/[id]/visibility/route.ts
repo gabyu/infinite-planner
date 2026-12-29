@@ -42,7 +42,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
       .select("discord_username, library_consent_at")
       .eq("id", user.id)
       .maybeSingle()
-    if (!profile?.discord_username) return json({ error: "Link your Discord account to publish." }, 403)
+    if (!profile?.discord_username) return json({ error: "Sign in with Discord or Infinite Flight to publish." }, 403)
     // The first time, the person has to agree to the name and avatar being shown and indexed.
     if (!profile.library_consent_at) return json({ error: "Please confirm before publishing.", code: "consent_required" }, 409)
   }

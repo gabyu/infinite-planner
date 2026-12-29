@@ -2,6 +2,15 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## Unreleased (Continue with Infinite Flight)
+
+### Added
+- **Sign in with Infinite Flight**, next to Discord, once `NEXT_PUBLIC_IF_LOGIN_ENABLED` is on.
+- **Connect both** to one account from the account menu. A new, empty Infinite Flight account can be removed on the spot by someone who already uses Discord.
+
+### Changed
+- The header, dashboard and review greeting take the account's name from its profile. Sign-in wording no longer assumes Discord.
+
 ## 2026-12-27 (light / dark fade)
 
 ### Changed

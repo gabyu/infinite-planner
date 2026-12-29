@@ -1,6 +1,6 @@
 # Infinite Planner
 
-**The Flight Plan Hub for [Infinite Flight](https://infiniteflight.com).** Convert a real-world flight into a ready-to-use flight plan, or draw one from scratch. Sign in with Discord to keep, share and reuse your plans.
+**The Flight Plan Hub for [Infinite Flight](https://infiniteflight.com).** Convert a real-world flight into a ready-to-use flight plan, or draw one from scratch. Sign in with Discord or Infinite Flight to keep, share and reuse your plans.
 
 🌐 **Production:** [infiniteplanner.gabyu.com](https://infiniteplanner.gabyu.com)
 
@@ -31,12 +31,12 @@
 ### Accounts (optional)
 Nothing requires an account. Signed out, Convert and Sketch work exactly as before and nothing is saved.
 
-- **Sign in with Discord** from the header; your Discord username is your public identity on the site.
+- **Sign in with Discord or Infinite Flight** from the header, and connect both to one account. Your Discord username, or else your Infinite Flight name, is your public identity on the site.
 - **Dashboard**: a graph of your plans over the last year and **My flights**, newest first, with source, flight number, airports and flight time.
 - **Yearly review** (`/review`, a third view next to Activity and Map): the plans you exported in the year, played in the order you created them as a vertical MP4 (1080 x 1920) and as ready-made images, with your name, your totals and your two busiest airports. Drawn and recorded in your browser; nothing is uploaded.
 - **Drafts**: your plan is autosaved while you edit (on closing the map in Convert, once the route has two points and both airports in Sketch, then every minute). Reopen a draft with **Edit**.
 - **Exported plans are final**: you can view, re-download, share, **Duplicate** (creates a new, unshared draft) or delete them. Only the generated plan is stored, never the imported KML.
-- **Share links**: one click creates a public link anyone can open. It always shows the plan as it is now, shows the author's Discord username, and **Stop sharing** switches it off immediately. Sharing again makes a brand new link.
+- **Share links**: one click creates a public link anyone can open. It always shows the plan as it is now, shows the author's name, and **Stop sharing** switches it off immediately. Sharing again makes a brand new link.
 - **Rich previews**: a shared link pasted in Discord, Slack or X shows a card with the route, the airports, the flight number and time, and an image of the route.
 - Optional **flight time** and a **"Made with Infinite Planner"** checkbox (names four waypoints before the destination) next to Export.
 
@@ -63,7 +63,7 @@ A small back office at `/admin-dashboard` (separate sign-in, not linked from the
 Workflow: feature branches merge into `staging`; `staging` is merged into `main` only once verified. Both deploy automatically on Vercel. The two Supabase projects are fully separate, so **every migration must be applied to each one**.
 
 ## Tech stack
-Next.js 14 (App Router), React, TypeScript, Tailwind CSS, Radix UI / shadcn, Leaflet, Supabase (Postgres + Auth with Discord), Vercel.
+Next.js 14 (App Router), React, TypeScript, Tailwind CSS, Radix UI / shadcn, Leaflet, Supabase (Postgres + Auth with Discord and Infinite Flight), Vercel.
 
 ## Running locally
 

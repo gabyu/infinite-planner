@@ -12,7 +12,7 @@ export default async function UsersPage({
 
   return (
     <>
-      <PageHeader title="Users" description="People who signed in with Discord, and what they've done with the planner." />
+      <PageHeader title="Users" description="People who signed in with Discord or Infinite Flight, and what they've done with the planner." />
       <UsersSection page={page} search={searchParams.q ?? ""} sort={searchParams.sort} dir={searchParams.dir} />
     </>
   )

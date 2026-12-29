@@ -11,7 +11,7 @@ const FACTS = [
   "Input: a KML flight track exported from FlightRadar24 or FlightAware (the source is detected automatically), or a route drawn on the map.",
   "Output: an FPL flight plan file that Infinite Flight can load.",
   "Infinite Flight allows 250 waypoints per flight plan. Longer tracks are simplified, keeping turns and altitude changes.",
-  "Free to use. Signing in with Discord is optional and is needed only to save, publish and like flight plans.",
+  "Free to use. Signing in with Discord or Infinite Flight is optional and is needed only to save, publish and like flight plans.",
   "Generated flight plans are for flight simulation only, never for real-world navigation.",
 ]
 

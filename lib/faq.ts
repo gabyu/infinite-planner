@@ -45,12 +45,12 @@ export const FAQ_TEXT = {
   explore: {
     question: "What is Explore, and who can see my flight plans?",
     answer:
-      "Explore is the library of flight plans published by the community. Plans converted from FlightRadar24 or FlightAware files stay private. Your plans are private until you make one public; a public plan is listed in Explore for signed-in users, with your Discord name and avatar. You can make it private again at any time.",
+      "Explore is the library of flight plans published by the community. Plans converted from FlightRadar24 or FlightAware files stay private. Your plans are private until you make one public; a public plan is listed in Explore for signed-in users, with your name and avatar. You can make it private again at any time.",
   },
   "download-import": {
     question: "Can I download or adapt someone else's flight plan?",
     answer:
-      "Yes, when signed in with Discord. Download gives you the .fpl file. Import adds a copy to your dashboard that you can edit and export as your own; the original never changes. You can also like a plan to find it under Favorites.",
+      "Yes, when signed in. Download gives you the .fpl file. Import adds a copy to your dashboard that you can edit and export as your own; the original never changes. You can also like a plan to find it under Favorites.",
   },
   report: {
     question: "How do I report a flight plan?",

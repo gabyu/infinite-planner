@@ -40,7 +40,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
   if (!user) {
     return (
       <PageShell noBack title="Dashboard" description="Your flight plans and your activity.">
-        <SignInPrompt message="Your flight plans are tied to your Discord account. Sign in to see them." />
+        <SignInPrompt message="Your flight plans are tied to your account. Sign in to see them." />
       </PageShell>
     )
   }
