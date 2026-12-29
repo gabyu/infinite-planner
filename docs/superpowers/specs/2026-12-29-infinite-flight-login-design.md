@@ -1,6 +1,6 @@
 # Continue with Infinite Flight: design
 
-Date: 2026-12-29. Status: awaiting Gab's approval.
+Date: 2026-12-29. Status: approved; provider revised after the staging probe (approved by Gab).
 
 ## Intent
 Offer Infinite Flight sign-in as an alternative to Discord. Both stay; neither replaces the other. A pilot can
@@ -55,12 +55,14 @@ If there is no stable user id, stop and redesign.
 
 ## Design
 
-### Userinfo endpoint
-`GET /api/auth/infinite-flight/userinfo`. Reads the Bearer token, decodes the JWT payload, checks issuer
-(`https://auth.infiniteflight.com/`), audience (`public-api-v3`) and expiry, returns `sub`, `name`, `picture`.
-No signature check, as no key set is published. That is acceptable because the endpoint only reflects back the
-caller's own token and grants nothing; Supabase calls it with a token it received directly from Infinite
-Flight. It never logs or stores the token. We do not request `offline_access` and keep no refresh token.
+### Provider (revised after Step 0)
+`custom:infinite-flight` is an **OpenID Connect** provider: issuer `https://auth.infiniteflight.com/`, discovery URL
+`<site>/api/auth/infinite-flight/openid-configuration`, scopes `openid profile`, email optional. Supabase verifies
+the signed ID token. We serve the discovery document because Infinite Flight's own lists the endpoints without
+their `/auth` prefix. No userinfo endpoint and no token handling of our own. No `offline_access`.
+
+**Step 0 results (2026-12-29, staging).** A confidential client signs in before approval. The access token has
+`sub` but no name or picture. The ID token has `sub`, `name`, `preferred_username`, `picture`; no email.
 
 ### Sign-in places
 - Every current Discord sign-in point offers both: header, sign-in prompts (dashboard, review, pilot pages),
@@ -101,7 +103,7 @@ README, CHANGELOG, `database-schema.md` and RESTORE.md (provider setup, client n
 the same change.
 
 ## Testing
-- Unit tests for the userinfo endpoint (good token, wrong issuer or audience, expired, not a JWT).
+- Unit tests for the discovery document and the provider choice.
 - On staging: Discord sign-in unchanged; new Infinite Flight account saves and publishes; Discord account
   connects Infinite Flight and both buttons open it, with name and avatar unchanged; the "already signed up"
   path; refusal to delete an account with data.
