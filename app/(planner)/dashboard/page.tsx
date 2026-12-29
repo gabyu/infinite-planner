@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { greetingName } from "@/lib/auth/names"
 import { PencilRuler, Upload } from "lucide-react"
 import { PageShell } from "@/components/ds/page-shell"
 import { Button } from "@/components/ui/button"
@@ -20,17 +21,6 @@ export const dynamic = "force-dynamic"
 
 // 53 weeks plus a day of slack either way for timezone offsets (same window as the admin heatmap).
 const GRAPH_WINDOW_DAYS = 380
-
-// The Discord display name (global name), else the account name.
-function displayNameOf(meta: Record<string, any> | undefined) {
-  return (
-    meta?.custom_claims?.global_name ??
-    meta?.full_name ??
-    meta?.user_name ??
-    (typeof meta?.name === "string" ? meta.name.replace(/#0$/, "") : null) ??
-    null
-  )
-}
 
 export default async function DashboardPage({ searchParams }: { searchParams: { view?: string } }) {
   const supabase = getServerSupabase()
@@ -59,7 +49,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
   const since = new Date(Date.now() - GRAPH_WINDOW_DAYS * 86_400_000).toISOString()
   const viewer = await getViewer()
   const libraryOpen = await isLibraryOpenFor(viewer)
-  const [plans, exported] = await Promise.all([
+  const [plans, exported, profile] = await Promise.all([
     supabase
       .from("flight_plans")
       .select(FLIGHT_PLAN_SUMMARY_COLUMNS, { count: "exact" })
@@ -72,13 +62,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
       .eq("status", "exported")
       .gte("created_at", since)
       .order("created_at", { ascending: true }),
+    supabase.from("profiles").select("discord_username").eq("id", user.id).maybeSingle(),
   ])
   if (plans.error) console.error("Loading the dashboard failed:", plans.error.message)
   if (exported.error) console.error("Loading the activity graph failed:", exported.error.message)
 
   // New on every render of this page: the list remounts with fresh data each time Dashboard is opened.
   const renderedAt = Date.now()
-  const name = displayNameOf(user.user_metadata)
+  const name = greetingName(user.identities, profile.data?.discord_username ?? null)
   const exportTimes = (exported.data ?? []).map((row) => Math.floor(Date.parse(row.created_at as string) / 1000))
 
   return (

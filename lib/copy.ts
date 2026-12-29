@@ -8,6 +8,12 @@
 import { LIBRARY_NAV_LABEL } from "@/lib/brand"
 
 export const copy = {
+  auth: {
+    signIn: "Sign in", // PROVISIONAL
+    signInTitle: "Sign in to Infinite Planner", // PROVISIONAL
+    withDiscord: "Continue with Discord", // PROVISIONAL
+    withInfiniteFlight: "Continue with Infinite Flight", // PROVISIONAL
+  },
   editor: {
     // Panel
     panelCollapse: "Hide panel",

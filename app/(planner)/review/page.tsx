@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { greetingName } from "@/lib/auth/names"
 import { notFound } from "next/navigation"
 import { DashboardTabs } from "@/components/dashboard/dashboard-tabs"
 import { PageShell } from "@/components/ds/page-shell"
@@ -14,17 +15,6 @@ export const metadata: Metadata = privatePageMetadata(fill(copy.review.title, { 
 
 // Per-user and cookie-dependent: never cached.
 export const dynamic = "force-dynamic"
-
-// The Discord display name (global name), else the account name. Same order as the dashboard.
-function displayNameOf(meta: Record<string, any> | undefined) {
-  return (
-    meta?.custom_claims?.global_name ??
-    meta?.full_name ??
-    meta?.user_name ??
-    (typeof meta?.name === "string" ? meta.name.replace(/#0$/, "") : null) ??
-    null
-  )
-}
 
 export default async function ReviewPage() {
   if (!reviewEnabled()) notFound()
@@ -44,10 +34,12 @@ export default async function ReviewPage() {
       </PageShell>
     )
 
+  const { data: profile } = await supabase!.from("profiles").select("discord_username").eq("id", user.id).maybeSingle()
+
   return (
     <PageShell noBack title={title} description={description}>
       <DashboardTabs current="review" review={{ year: REVIEW_YEAR, href: "/review" }} />
-      <ReviewExperience pilot={displayNameOf(user.user_metadata)} />
+      <ReviewExperience pilot={greetingName(user.identities, profile?.discord_username ?? null)} />
     </PageShell>
   )
 }

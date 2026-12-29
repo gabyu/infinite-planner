@@ -1,4 +1,5 @@
 import type { Provider } from "@supabase/supabase-js"
+import { safeNextPath } from "@/lib/safe-redirect"
 
 // The sign-in providers the site offers, and the names Supabase knows them by.
 export type ProviderKey = "discord" | "infinite-flight"
@@ -14,4 +15,9 @@ export function parseProvider(
   infiniteFlightEnabled = process.env.NEXT_PUBLIC_IF_LOGIN_ENABLED === "true",
 ): ProviderKey {
   return value === "infinite-flight" && infiniteFlightEnabled ? "infinite-flight" : "discord"
+}
+
+// The page with both buttons, for the places that can only redirect.
+export function signInPagePath(next: string | null) {
+  return `/signin?next=${encodeURIComponent(safeNextPath(next))}`
 }
