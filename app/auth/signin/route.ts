@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { getServerSupabase } from "@/lib/supabase/server"
 import { safeNextPath } from "@/lib/safe-redirect"
+import { parseProvider, supabaseProviderId } from "@/lib/auth/providers"
 
-// Server-side start of the Discord sign-in, for the places that send a visitor to sign in with a redirect (the
+// Server-side start of the sign-in (Discord, or `?provider=infinite-flight`), for the places that send a visitor to sign in with a redirect (the
 // members-only library). Same flow as the header's button: the provider returns to /auth/callback.
 export const dynamic = "force-dynamic"
 
@@ -15,7 +16,7 @@ export async function GET(request: NextRequest) {
   const supabase = getServerSupabase()
   if (supabase) {
     const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: "discord",
+      provider: supabaseProviderId(parseProvider(searchParams.get("provider"))),
       options: { redirectTo: `${base}/auth/callback?next=${encodeURIComponent(next)}`, skipBrowserRedirect: true },
     })
     if (data?.url) {
@@ -23,7 +24,7 @@ export async function GET(request: NextRequest) {
       redirect.headers.set("Cache-Control", "private, no-store")
       return redirect
     }
-    if (error) console.error("Starting the Discord sign-in failed:", error.message)
+    if (error) console.error("Starting the sign-in failed:", error.message)
   }
   return NextResponse.redirect(`${base}/?auth_error=1`)
 }
