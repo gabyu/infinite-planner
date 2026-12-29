@@ -1,7 +1,7 @@
 // Run with `pnpm test:if-login`. Plain asserts: the project has no test runner.
 import assert from "node:assert/strict"
 import { parseProvider, signInPagePath, supabaseProviderId } from "@/lib/auth/providers"
-import { greetingName } from "@/lib/auth/names"
+import { checkPublicName, greetingName, isDefaultPublicName } from "@/lib/auth/names"
 import { canDiscard } from "@/lib/auth/duplicate-account"
 import { safeNextPath } from "@/lib/safe-redirect"
 import { ifOpenIdConfiguration as oidc } from "@/lib/auth/if-discovery"
@@ -54,4 +54,14 @@ assert.equal(safeNextPath("/explore?q=a%20b#top"), "/explore?q=a%20b#top")
 // A failed sign-in bounced off a members-only page keeps its reason out of the destination.
 assert.equal(signInPagePath("/explore?auth_error=Not+invited&x=1"), "/signin?next=%2Fexplore%3Fx%3D1&auth_error=Not%20invited")
 assert.equal(signInPagePath("/explore?auth_error=1"), "/signin?next=%2Fexplore&auth_error=1")
+// Infinite Flight's data rules: we may keep the account link, not the pilot's name or picture. So only ask who they are.
+assert.deepEqual(oidc.scopes_supported, ["openid"])
+
+// An Infinite Flight pilot types their own public name.
+assert.deepEqual(checkPublicName("  Ana   B "), { name: "Ana B" })
+assert.deepEqual(checkPublicName("张伟_7"), { name: "张伟_7" })
+for (const bad of ["", " ", "A", "x".repeat(33), "Infinite Planner admin", "ADMIN", "Pilot 1a2b3c", "a\u202eb", "a\nb", "a\u200bb", 5, null])
+  assert.ok("error" in checkPublicName(bad), JSON.stringify(bad))
+assert.equal(isDefaultPublicName("Pilot 1a2b3c"), true)
+assert.equal(isDefaultPublicName("Ana B"), false)
 console.log("if-login: ok")

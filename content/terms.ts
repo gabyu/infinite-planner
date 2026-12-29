@@ -52,7 +52,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     blocks: [
       "The Service offers optional sign-in through Discord or Infinite Flight, which may be used to access features such as saving, re-exporting, or publishing flight plans. An account is never required to use the core features of the Service.",
       "If you sign in, you are responsible for the security of the Discord or Infinite Flight account you sign in with. Authentication is handled by that provider; we do not manage it and only receive confirmation of your sign-in from it.",
-      "Your public name (your Discord username, or else your Infinite Flight name) is the name by which you are identified on the Service, including to other users. When you make a flight plan public (Section 5), that name and your avatar are shown with it. Your email address is never shown to other users or visitors.",
+      "Your public name (your Discord username, or else the name you choose) is the name by which you are identified on the Service, including to other users. When you make a flight plan public (Section 5), that name and your avatar are shown with it. Your email address is never shown to other users or visitors.",
     ],
   },
   {

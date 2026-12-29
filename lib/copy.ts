@@ -10,6 +10,15 @@ import { LIBRARY_NAV_LABEL } from "@/lib/brand"
 export const copy = {
   auth: {
     signIn: "Sign in", // PROVISIONAL
+    nameLabel: "Your public name", // PROVISIONAL
+    nameHint: "2 to 32 characters. Shown as the author of the flight plans you publish.", // PROVISIONAL
+    nameSave: "Save name", // PROVISIONAL
+    nameSaved: "Name saved.", // PROVISIONAL
+    nameLength: "Use 2 to 32 characters.", // PROVISIONAL
+    nameCharacters: "Use letters, numbers, spaces and punctuation only.", // PROVISIONAL
+    nameReserved: "That name is reserved. Choose another.", // PROVISIONAL
+    nameTaken: "Someone already uses that name. Choose another.", // PROVISIONAL
+    nameFailed: "Couldn't save your name. Please try again.", // PROVISIONAL
     signInTitle: "Sign in to Infinite Planner", // PROVISIONAL
     withDiscord: "Continue with Discord", // PROVISIONAL
     withInfiniteFlight: "Continue with Infinite Flight", // PROVISIONAL

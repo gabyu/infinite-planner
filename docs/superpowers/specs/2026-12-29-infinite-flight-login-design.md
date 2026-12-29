@@ -120,3 +120,11 @@ deploy, migration and dashboard change waits for Gab's go-ahead.
 
 ## Left to the builder
 Component layout within DESIGN.md, the migration's SQL, and file organisation.
+
+## Revision 2026-12-29: keep only the link (approved by Gab)
+Infinite Flight's [API Usage and Data Rules](https://infiniteflight.com/guide/developer-reference/api-rules/usage-and-data-rules)
+allow keeping IDs, tokens, the user-to-account link, settings and what users type themselves; not other API data. They
+do not confirm designs by email. So the provider asks for `openid` only, an Infinite Flight-only account starts as
+`Pilot xxxxxx` with no avatar, and its pilot types a public name. This replaces the earlier rules for names and the
+questions about storing them. Migration `20261229000100_oauth_profiles_link_only.sql`.
+ASSUMPTION: with `openid` alone the ID token carries no name or picture; to be checked on staging.

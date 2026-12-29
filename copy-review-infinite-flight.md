@@ -23,6 +23,15 @@ Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie p
 | `copy.auth.keepAccount` | No, keep this account |
 | `copy.auth.discardFailed` | Couldn't remove this account. Sign out, sign in again and retry. |
 | `copy.auth.identityTaken` | That login already belongs to another account. If that account is new and empty, sign in with it and choose “I already use Discord”. Otherwise, contact us. |
+| `copy.auth.nameLabel` | Your public name |
+| `copy.auth.nameHint` | 2 to 32 characters. Shown as the author of the flight plans you publish. |
+| `copy.auth.nameSave` | Save name |
+| `copy.auth.nameSaved` | Name saved. |
+| `copy.auth.nameLength` | Use 2 to 32 characters. |
+| `copy.auth.nameCharacters` | Use letters, numbers, spaces and punctuation only. |
+| `copy.auth.nameReserved` | That name is reserved. Choose another. |
+| `copy.auth.nameTaken` | Someone already uses that name. Choose another. |
+| `copy.auth.nameFailed` | Couldn't save your name. Please try again. |
 
 ## Changed text
 
@@ -30,7 +39,7 @@ Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie p
 |---|---|---|
 | `app/privacy/page.tsx` | If you sign in with Discord (a feature we're currently rolling out), we store your Discord username and avatar to | If you sign in with Discord or Infinite Flight, we store your public name and avatar to |
 | `app/privacy/page.tsx` | <h2>3. Information we collect when you sign in with Discord</h2> | <h2>3. Information we collect when you sign in</h2> |
-| `app/privacy/page.tsx` | The Service offers optional sign-in through Discord. If you choose to sign in, Discord provides us with your Discord username, avatar, and email address. We use your username and avatar to identify and display your account. Your email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you. | The Service offers optional sign-in through Discord or Infinite Flight. If you sign in with Discord, Discord provides us with your Discord username, avatar, and email address. If you sign in with Infinite Flight, Infinite Flight provides us with your account identifier, name, username and picture, and no email address. We use your name and avatar to identify and display your account. If you connect both to one account, your Discord name and avatar are the ones shown. An email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you. |
+| `app/privacy/page.tsx` | The Service offers optional sign-in through Discord. If you choose to sign in, Discord provides us with your Discord username, avatar, and email address. We use your username and avatar to identify and display your account. Your email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you. | The Service offers optional sign-in through Discord or Infinite Flight. If you sign in with Discord, Discord provides us with your Discord username, avatar, and email address. If you sign in with Infinite Flight, we receive and keep only your Infinite Flight account identifier: no name, picture or email address. You choose the public name of such an account yourself. We use your public name and avatar to identify and display your account. If you connect both to one account, your Discord name and avatar are the ones shown. An email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you. |
 | `app/privacy/page.tsx` | We never receive or store your Discord password. | We never receive or store your Discord or Infinite Flight password. |
 | `app/privacy/page.tsx` | username, avatar, email address or any other information that identifies you. | name, avatar, email address or any other information that identifies you. |
 | `app/privacy/page.tsx` | Your Discord username is the name by which | Your public name is the name by which |
@@ -44,7 +53,7 @@ Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie p
 | `app/privacy/page.tsx` | Discord account data is kept until you delete your account. | Account data is kept until you delete your account. |
 | `app/privacy/page.tsx` | apply principally to Discord account data. | apply principally to account data. |
 | `app/cookies/page.tsx` | If you choose to sign in with Discord, we set | If you choose to sign in with Discord or Infinite Flight, we set |
-| `app/cookies/page.tsx` | Signing in shares your Discord username, avatar, and email address with us through our authentication provider, Supabase. We use your username and avatar to display your account, and we do not use your email address for any other purpose or to contact you. | Signing in with Discord shares your Discord username, avatar, and email address with us through our authentication provider, Supabase. Signing in with Infinite Flight shares your account identifier, name, username and picture. We use your name and avatar to display your account, and we do not use your email address for any other purpose or to contact you. |
+| `app/cookies/page.tsx` | Signing in shares your Discord username, avatar, and email address with us through our authentication provider, Supabase. We use your username and avatar to display your account, and we do not use your email address for any other purpose or to contact you. | Signing in with Discord shares your Discord username, avatar, and email address with us through our authentication provider, Supabase. Signing in with Infinite Flight shares only your account identifier. We use your public name and avatar to display your account, and we do not use your email address for any other purpose or to contact you. |
 | `components/faq-selector.tsx` | and your Discord name and avatar are shown with it. | and your name and avatar are shown with it. |
 | `components/faq-selector.tsx` | Yes, once you are signed in with Discord. | Yes, once you are signed in. |
 | `lib/faq.ts` | Yes, when signed in with Discord. | Yes, when signed in. |
@@ -73,7 +82,7 @@ Also to decide: `LEGAL_LAST_UPDATED` in `lib/legal.ts` (the privacy and cookie p
 | `app/admin-dashboard/(protected)/contributors/page.tsx` | <TableHead>Discord user</TableHead> | <TableHead>User</TableHead> |
 | `content/terms.ts` | optional sign-in through Discord, which | optional sign-in through Discord or Infinite Flight, which |
 | `content/terms.ts` | the security of your Discord account. Authentication is handled by Discord; we do not manage it and only receive confirmation of your sign-in from Discord. | the security of the Discord or Infinite Flight account you sign in with. Authentication is handled by that provider; we do not manage it and only receive confirmation of your sign-in from it. |
-| `content/terms.ts` | Your Discord username is the name by which | Your public name (your Discord username, or else your Infinite Flight name) is the name by which |
+| `content/terms.ts` | Your Discord username is the name by which | Your public name (your Discord username, or else the name you choose) is the name by which |
 | `content/terms.ts` | your Discord username and your avatar are shown with it. | that name and your avatar are shown with it. |
 | `content/terms.ts` | your Discord username and avatar are displayed with it as its author | your public name and avatar are displayed with it as its author |
 | `content/terms.ts` | requires signing in with Discord. | requires signing in. |

@@ -64,7 +64,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
 ## Status (2026-12-29, confirm with Gab before assuming anything is live)
-- Infinite Flight sign-in: on `feat/infinite-flight-login`; staging only, not released. Needs migration `20261229000000`, copy approval (`copy-review-infinite-flight.md`) and IF's review of a production client.
+- Infinite Flight sign-in: on `feat/infinite-flight-login`; staging only, not released. Stores only the account link (scope `openid`). Needs migrations `20261229000000`, `…000100`, copy approval (`copy-review-infinite-flight.md`) and IF's review of a production client.
 - Released 2026-12-27: publishing on export goes out before the download and is retried if unanswered (iPad showed "Couldn't change the visibility" though the plan was public). Awaiting Gab's check on the iPad.
 - Released 2026-12-13: export saves before the download and retries (PR 38); admins may publish FR24 / FlightAware plans (migration `20261213000000` on both).
 - 2026 review live since 2026-12-07 (`REVIEW_ENABLED`). Prod migration history is incomplete: check the objects, not `list_migrations`.

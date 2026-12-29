@@ -71,7 +71,9 @@ CREATE TABLE profiles (
 - **Who creates rows**: triggers on `auth.identities` and `auth.users` call `sync_oauth_profile`, which
   creates or refreshes the profile of every **Discord** and **Infinite Flight** account (role `user`;
   `20261229000000_oauth_profiles.sql`). Name and avatar come from `auth.identities`, never `user_metadata`;
-  a Discord identity wins over an Infinite Flight one. Admin accounts are created server-side (service role) by the "Create admin" action,
+  a Discord identity wins over an Infinite Flight one. An Infinite Flight-only account gets `Pilot xxxxxx` and no
+  avatar, and its pilot sets the name through `/api/account/public-name`; nothing but the account link is kept from
+  Infinite Flight. Admin accounts are created server-side (service role) by the "Create admin" action,
   or by hand for the first one (`supabase/bootstrap-first-admin.sql`).
 - **`is_admin()`** is true only for `role = 'admin'` **and** `must_change_password = false`, so an admin
   with a pending temporary password has no data access until they've chosen their own.

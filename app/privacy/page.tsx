@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       seo="privacy"
       icon={<ShieldCheck className="h-6 w-6" />}
       title="Privacy Policy"
-      intro="Short version: today, we don't collect anything tied to you personally — just anonymous flight plan stats. If you sign in with Discord or Infinite Flight, we store your public name and avatar to run your account, nothing more."
+      intro="Short version: today, we don't collect anything tied to you personally — just anonymous flight plan stats. If you sign in with Discord, we store your Discord name and avatar to run your account. If you sign in with Infinite Flight, we keep only the link to your Infinite Flight account."
     >
       <section>
         <h2>1. Who we are</h2>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
       <section>
         <h2>3. Information we collect when you sign in</h2>
         <p>
-          The Service offers optional sign-in through Discord or Infinite Flight. If you sign in with Discord, Discord provides us with your Discord username, avatar, and email address. If you sign in with Infinite Flight, Infinite Flight provides us with your account identifier, name, username and picture, and no email address. We use your name and avatar to identify and display your account. If you connect both to one account, your Discord name and avatar are the ones shown. An email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you.
+          The Service offers optional sign-in through Discord or Infinite Flight. If you sign in with Discord, Discord provides us with your Discord username, avatar, and email address. If you sign in with Infinite Flight, we receive and keep only your Infinite Flight account identifier: no name, picture or email address. You choose the public name of such an account yourself. We use your public name and avatar to identify and display your account. If you connect both to one account, your Discord name and avatar are the ones shown. An email address is held by our authentication provider only to operate sign-in, and we do not use it to contact you.
         </p>
         <p>
           We never receive or store your Discord or Infinite Flight password. Flight plans you generate while signed in are stored and

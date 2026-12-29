@@ -31,7 +31,7 @@
 ### Accounts (optional)
 Nothing requires an account. Signed out, Convert and Sketch work exactly as before and nothing is saved.
 
-- **Sign in with Discord or Infinite Flight** from the header, and connect both to one account. Your Discord username, or else your Infinite Flight name, is your public identity on the site.
+- **Sign in with Discord or Infinite Flight** from the header, and connect both to one account. Your Discord username is your public identity on the site; without Discord, you choose a public name. Only the link to your Infinite Flight account is kept.
 - **Dashboard**: a graph of your plans over the last year and **My flights**, newest first, with source, flight number, airports and flight time.
 - **Yearly review** (`/review`, a third view next to Activity and Map): the plans you exported in the year, played in the order you created them as a vertical MP4 (1080 x 1920) and as ready-made images, with your name, your totals and your two busiest airports. Drawn and recorded in your browser; nothing is uploaded.
 - **Drafts**: your plan is autosaved while you edit (on closing the map in Convert, once the route has two points and both airports in Sketch, then every minute). Reopen a draft with **Edit**.
