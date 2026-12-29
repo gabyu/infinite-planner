@@ -9,29 +9,29 @@ import { LIBRARY_NAV_LABEL } from "@/lib/brand"
 
 export const copy = {
   auth: {
-    signIn: "Sign in", // PROVISIONAL
-    nameLabel: "Your public name", // PROVISIONAL
-    nameHint: "2 to 32 characters. Shown as the author of the flight plans you publish.", // PROVISIONAL
-    nameSave: "Save name", // PROVISIONAL
-    nameLength: "Use 2 to 32 characters.", // PROVISIONAL
-    nameCharacters: "Use letters, numbers, spaces and punctuation only.", // PROVISIONAL
-    nameReserved: "That name is reserved. Choose another.", // PROVISIONAL
-    nameTaken: "Someone already uses that name. Choose another.", // PROVISIONAL
-    nameFailed: "Couldn't save your name. Please try again.", // PROVISIONAL
-    signInTitle: "Sign in to Infinite Planner", // PROVISIONAL
-    withDiscord: "Continue with Discord", // PROVISIONAL
-    withInfiniteFlight: "Continue with Infinite Flight", // PROVISIONAL
-    connectDiscord: "Connect Discord", // PROVISIONAL
-    connectInfiniteFlight: "Connect Infinite Flight", // PROVISIONAL
-    connectPrompt: "Connect Infinite Flight, so both buttons open this account.", // PROVISIONAL
-    connectFailed: "Couldn't start the connection. Please try again.", // PROVISIONAL
-    alreadyDiscord: "I already use Discord", // PROVISIONAL
-    alreadyDiscordTitle: "Already signed up with Discord?", // PROVISIONAL
-    alreadyDiscordBody: "This is a new, empty account. We can remove it and sign you in with Discord, then connect Infinite Flight to the account you already have.", // PROVISIONAL
-    alreadyDiscordConfirm: "Remove it and continue with Discord", // PROVISIONAL
-    keepAccount: "No, keep this account", // PROVISIONAL
-    discardFailed: "Couldn't remove this account. Sign out, sign in again and retry.", // PROVISIONAL
-    identityTaken: "That login already belongs to another account. If that account is new and empty, sign in with it and choose “I already use Discord”. Otherwise, contact us.", // PROVISIONAL
+    signIn: "Sign in",
+    nameLabel: "Your public name",
+    nameHint: "2 to 32 characters. Shown as the author of the flight plans you publish.",
+    nameSave: "Save name",
+    nameLength: "Use 2 to 32 characters.",
+    nameCharacters: "Use letters, numbers, spaces and punctuation only.",
+    nameReserved: "That name is reserved. Choose another.",
+    nameTaken: "Someone already uses that name. Choose another.",
+    nameFailed: "Couldn't save your name. Please try again.",
+    signInTitle: "Sign in to Infinite Planner",
+    withDiscord: "Continue with Discord",
+    withInfiniteFlight: "Continue with Infinite Flight",
+    connectDiscord: "Connect Discord",
+    connectInfiniteFlight: "Connect Infinite Flight",
+    connectPrompt: "Connect Infinite Flight, so both buttons open this account.",
+    connectFailed: "Couldn't start the connection. Please try again.",
+    alreadyDiscord: "I already use Discord",
+    alreadyDiscordTitle: "Already signed up with Discord?",
+    alreadyDiscordBody: "This is a new, empty account. We can remove it and sign you in with Discord, then connect Infinite Flight to the account you already have.",
+    alreadyDiscordConfirm: "Remove it and continue with Discord",
+    keepAccount: "No, keep this account",
+    discardFailed: "Couldn't remove this account. Sign out, sign in again and retry.",
+    identityTaken: "That login already belongs to another account. If that account is new and empty, sign in with it and choose “I already use Discord”. Otherwise, contact us.",
   },
   editor: {
     // Panel
