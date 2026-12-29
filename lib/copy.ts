@@ -13,6 +13,17 @@ export const copy = {
     signInTitle: "Sign in to Infinite Planner", // PROVISIONAL
     withDiscord: "Continue with Discord", // PROVISIONAL
     withInfiniteFlight: "Continue with Infinite Flight", // PROVISIONAL
+    connectDiscord: "Connect Discord", // PROVISIONAL
+    connectInfiniteFlight: "Connect Infinite Flight", // PROVISIONAL
+    connectPrompt: "Connect Infinite Flight, so both buttons open this account.", // PROVISIONAL
+    connectFailed: "Couldn't start the connection. Please try again.", // PROVISIONAL
+    alreadyDiscord: "I already use Discord", // PROVISIONAL
+    alreadyDiscordTitle: "Already signed up with Discord?", // PROVISIONAL
+    alreadyDiscordBody: "This is a new, empty account. We can remove it and sign you in with Discord, then connect Infinite Flight to the account you already have.", // PROVISIONAL
+    alreadyDiscordConfirm: "Remove it and continue with Discord", // PROVISIONAL
+    keepAccount: "No, keep this account", // PROVISIONAL
+    discardFailed: "Couldn't remove this account. Sign out, sign in again and retry.", // PROVISIONAL
+    identityTaken: "That login already belongs to another account. If that account is new and empty, sign in with it and choose “I already use Discord”. Otherwise, contact us.", // PROVISIONAL
   },
   editor: {
     // Panel

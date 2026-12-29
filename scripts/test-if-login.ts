@@ -2,6 +2,7 @@
 import assert from "node:assert/strict"
 import { parseProvider, signInPagePath, supabaseProviderId } from "@/lib/auth/providers"
 import { greetingName } from "@/lib/auth/names"
+import { canDiscard } from "@/lib/auth/duplicate-account"
 import { ifOpenIdConfiguration as oidc } from "@/lib/auth/if-discovery"
 
 assert.equal(parseProvider("infinite-flight", true), "infinite-flight")
@@ -27,4 +28,18 @@ assert.equal(greetingName([flight, discord], "ana_b"), "Ana B")
 assert.equal(greetingName([flight], "IFAna"), "IFAna")
 assert.equal(greetingName([{ provider: "discord", identity_data: {} }], "ana_b"), "ana_b")
 assert.equal(greetingName(undefined, null), null)
+// Only a brand-new, empty, Infinite Flight-only account may delete itself.
+const fresh = { providers: ["custom:infinite-flight"], role: "user", plans: 0, likes: 0 }
+assert.equal(canDiscard(fresh), true)
+for (const change of [
+  { plans: 1 },
+  { likes: 1 },
+  { role: "admin" },
+  { role: "contributor" },
+  { role: null },
+  { providers: ["discord"] },
+  { providers: ["custom:infinite-flight", "discord"] },
+  { providers: [] },
+])
+  assert.equal(canDiscard({ ...fresh, ...change }), false, JSON.stringify(change))
 console.log("if-login: ok")

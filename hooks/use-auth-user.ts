@@ -51,3 +51,14 @@ export async function signInWith(provider: ProviderKey, next: string = loginDest
     options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
   })
 }
+
+// Attaches a second provider to the signed-in account. Returns the reason when it couldn't even start.
+export async function connectProvider(provider: ProviderKey, next: string = loginDestination()) {
+  const supabase = getBrowserSupabase()
+  if (!supabase) return null
+  const { error } = await supabase.auth.linkIdentity({
+    provider: supabaseProviderId(provider),
+    options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+  })
+  return error?.message ?? null
+}

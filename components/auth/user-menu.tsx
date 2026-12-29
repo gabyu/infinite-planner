@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
 import { setThemeWithFade } from "@/lib/theme-transition"
-import { LogOut, Moon, ShieldCheck, Sun, UserRound } from "lucide-react"
+import { Infinity as InfinityIcon, LogOut, Moon, ShieldCheck, Sun, UserRound } from "lucide-react"
 import type { User } from "@supabase/supabase-js"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -18,7 +18,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { DiscordIcon } from "@/components/discord-icon"
 import { getBrowserSupabase } from "@/lib/supabase/client"
-import { signInWith } from "@/hooks/use-auth-user"
+import { connectProvider, signInWith } from "@/hooks/use-auth-user"
+import { AlreadyDiscordNotice } from "@/components/auth/already-discord-notice"
 import { INFINITE_FLIGHT_LOGIN, ProviderButtons } from "@/components/auth/provider-buttons"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { copy } from "@/lib/copy"
@@ -84,6 +85,44 @@ export function UserMenu() {
     }
   }, [supabase, user?.id, user?.updated_at])
 
+  // Which providers the account has. A new, empty Infinite Flight-only account is offered the way back to Discord:
+  // once by itself, then from the menu for as long as it stays empty.
+  const providers = user?.identities?.map((identity) => identity.provider) ?? []
+  const onlyInfiniteFlight = providers.length === 1 && providers[0] === "custom:infinite-flight"
+  const [canDiscard, setCanDiscard] = useState(false)
+  const [noticeOpen, setNoticeOpen] = useState(false)
+
+  useEffect(() => {
+    setCanDiscard(false)
+    setNoticeOpen(false)
+    if (!INFINITE_FLIGHT_LOGIN || !user || !onlyInfiniteFlight) return
+    let current = true
+    fetch("/api/account/discard-duplicate", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => {
+        if (!current || !body?.eligible) return
+        setCanDiscard(true)
+        const seen = `ip.duplicate-notice.${user.id}`
+        try {
+          if (window.localStorage.getItem(seen)) return
+          window.localStorage.setItem(seen, "1")
+        } catch {
+          // No storage (private mode): the menu item is still there.
+          return
+        }
+        setNoticeOpen(true)
+      })
+      .catch(() => {})
+    return () => {
+      current = false
+    }
+  }, [user?.id, onlyInfiniteFlight])
+
+  async function connect(provider: "discord" | "infinite-flight") {
+    const reason = await connectProvider(provider)
+    if (reason !== null) setAuthError(copy.auth.connectFailed)
+  }
+
   // Not configured (e.g. missing env vars): the rest of the site works without accounts.
   if (!supabase || !ready) return null
 
@@ -129,6 +168,21 @@ export function UserMenu() {
                 </DropdownMenuItem>
               </>
             )}
+            {INFINITE_FLIGHT_LOGIN && !providers.includes("custom:infinite-flight") && (
+              <DropdownMenuItem onSelect={() => connect("infinite-flight")}>
+                <InfinityIcon /> {copy.auth.connectInfiniteFlight}
+              </DropdownMenuItem>
+            )}
+            {INFINITE_FLIGHT_LOGIN && !providers.includes("discord") && !canDiscard && (
+              <DropdownMenuItem onSelect={() => connect("discord")}>
+                <DiscordIcon /> {copy.auth.connectDiscord}
+              </DropdownMenuItem>
+            )}
+            {canDiscard && (
+              <DropdownMenuItem onSelect={() => setNoticeOpen(true)}>
+                <DiscordIcon /> {copy.auth.alreadyDiscord}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onSelect={() => setThemeWithFade(isDark ? "light" : "dark", setTheme)}>
               {isDark ? <Sun /> : <Moon />}
               {isDark ? "Light mode" : "Dark mode"}
@@ -165,6 +219,8 @@ export function UserMenu() {
           <span className="hidden sm:inline">Sign in</span>
         </Button>
       )}
+
+      <AlreadyDiscordNotice open={noticeOpen} onOpenChange={setNoticeOpen} />
 
       {authError !== null && (
         <div

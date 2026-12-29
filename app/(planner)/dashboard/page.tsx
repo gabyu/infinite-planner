@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { greetingName } from "@/lib/auth/names"
+import { ConnectPrompt } from "@/components/auth/connect-prompt"
 import { PencilRuler, Upload } from "lucide-react"
 import { PageShell } from "@/components/ds/page-shell"
 import { Button } from "@/components/ui/button"
@@ -22,7 +23,7 @@ export const dynamic = "force-dynamic"
 // 53 weeks plus a day of slack either way for timezone offsets (same window as the admin heatmap).
 const GRAPH_WINDOW_DAYS = 380
 
-export default async function DashboardPage({ searchParams }: { searchParams: { view?: string } }) {
+export default async function DashboardPage({ searchParams }: { searchParams: { view?: string; connect?: string } }) {
   const supabase = getServerSupabase()
   const {
     data: { user },
@@ -92,6 +93,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
         </div>
       }
     >
+      {searchParams.connect === "infinite-flight" && <ConnectPrompt />}
       <RefreshIfStale renderedAt={renderedAt} />
       <ActivityOverview
         exportTimes={exportTimes}
