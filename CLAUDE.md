@@ -64,7 +64,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
 ## Status (2026-12-30, confirm with Gab before assuming anything is live)
-- Help manual: on `feat/help-manual`, local only, texts approved by Gab (`copy-review-help.md`), not yet merged into `staging`; account/dashboard/Infinite Flight app screenshots still to take.
+- Help manual: on `feat/help-manual`, texts approved by Gab (`copy-review-help.md`), merged into `staging` on 2026-12-30, not on `main`; account/dashboard/Infinite Flight app screenshots still to take.
 - Infinite Flight sign-in live since 2026-12-29 (`NEXT_PUBLIC_IF_LOGIN_ENABLED`, migrations on both). Stores only the account link (scope `openid`). The public-name box for Infinite Flight-only pilots was never seen live.
 - Released 2026-12-27: publishing on export goes out before the download (iPad check by Gab pending).
 - 2026 review live since 2026-12-07 (`REVIEW_ENABLED`). Prod migration history is incomplete: check the objects, not `list_migrations`.
