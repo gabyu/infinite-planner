@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { HelpShell } from "@/components/help/help-shell"
+import { Shot } from "@/components/help/shot"
 import { Step, Steps } from "@/components/help/steps"
 import { getLibraryLaunched } from "@/lib/library"
 import { pageMetadata } from "@/lib/seo"
@@ -13,11 +14,17 @@ export default async function EditorHelpPage() {
   return (
     <HelpShell slug="editor" intro="Check the route, tidy the waypoints and download the file for Infinite Flight.">
       <p>
-        After an import, the map fills the screen. The panel beside it (at the bottom on a phone) has the waypoints by
-        part of the flight, <strong>Departure</strong>, <strong>Cruise</strong> and <strong>Arrival</strong>, and an{" "}
+        After an import, the map fills the screen. The panel beside it (at the bottom on a phone: drag it up) has the
+        waypoints by part of the flight, <strong>Departure</strong>, <strong>Cruise</strong> and <strong>Arrival</strong>, and an{" "}
         <strong>Options</strong> tab. A route drawn with Route Sketch shows the same waypoints in a table under the map.
       </p>
 
+      <Shot
+        src="/images/help/editor/editor.webp"
+        alt="The editor: the route from Paris to London on the map, with the list of departure waypoints and the Export FPL button"
+        width={1280}
+        height={800}
+      />
       <h2>Change the route</h2>
       <Steps>
         <Step title="Choose Edit waypoints on the map">
@@ -56,6 +63,12 @@ export default async function EditorHelpPage() {
         </li>
       </ul>
 
+      <Shot
+        src="/images/help/editor/options.webp"
+        alt="The Options tab: departure and arrival taxi, TXT import, waypoint prefix and Made with Infinite Planner"
+        width={1280}
+        height={800}
+      />
       <h2>Without arrival</h2>
       <p>
         When ATC in Infinite Flight wants a published approach, switch on <strong>Without arrival</strong> above the

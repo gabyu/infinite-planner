@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { HelpShell } from "@/components/help/help-shell"
 import { OpenInInfiniteFlight } from "@/components/help/open-in-infinite-flight"
+import { Shot, ShotRow } from "@/components/help/shot"
 import { Step, Steps } from "@/components/help/steps"
 import { DeviceVideo } from "@/components/video-selector"
 import { pageMetadata } from "@/lib/seo"
@@ -34,11 +35,25 @@ export default function AndroidGuidePage() {
         </Step>
         <Step title="Adjust the route">
           <p>
-            The waypoints are in the panel under the map: <Link href="/help/editor">Adjust and export</Link> shows how.
+            Drag the panel under the map up to see the waypoints: <Link href="/help/editor">Adjust and export</Link> shows how.
           </p>
         </Step>
       </Steps>
 
+      <ShotRow>
+        <Shot
+          src="/images/help/devices/android-convert.webp"
+          alt="The Convert page on an Android phone, with the From and To fields and the Import KML file button"
+          width={600}
+          height={1333}
+        />
+        <Shot
+          src="/images/help/devices/android-editor.webp"
+          alt="The editor on an Android phone: the route on the map and the Export FPL button at the bottom"
+          width={600}
+          height={1333}
+        />
+      </ShotRow>
       <h2>Export the FPL</h2>
       <Steps>
         <Step title="Choose Export FPL">

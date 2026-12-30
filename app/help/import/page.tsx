@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { HelpShell } from "@/components/help/help-shell"
+import { Shot } from "@/components/help/shot"
 import { Step, Steps } from "@/components/help/steps"
 import { pageMetadata } from "@/lib/seo"
 
@@ -50,6 +51,12 @@ export default function ImportHelpPage() {
         </Step>
       </Steps>
 
+      <Shot
+        src="/images/help/import/convert.webp"
+        alt="The Convert page with LFPG and EGLL filled in and the Import KML file button active"
+        width={1280}
+        height={800}
+      />
       <h2>Long flights</h2>
       <p>
         Infinite Flight accepts 250 waypoints at most. A longer track is reduced to 250 automatically: the site keeps the

@@ -11,3 +11,8 @@ export function Shot({ src, alt, width, height }: { src: string; alt: string; wi
     />
   )
 }
+
+// Phone screenshots side by side on a wide screen, one under the other on a phone.
+export function ShotRow({ children }: { children: React.ReactNode }) {
+  return <div className="grid items-start gap-3 sm:grid-cols-3">{children}</div>
+}

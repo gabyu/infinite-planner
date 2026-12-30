@@ -1,5 +1,7 @@
 // pnpm test:help: the help manual's chapter list and what follows the Explore launch switch.
 import assert from "node:assert/strict"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
+import { join } from "node:path"
 import { faqIds, helpChapters, helpNeighbours, helpPath } from "../lib/help"
 import { PAGES, pageJsonLd } from "../lib/seo"
 
@@ -23,5 +25,13 @@ assert.equal(PAGES["help/explore"].indexable, false)
 // Search engines must not be handed an Explore answer before the library opens.
 assert.ok(!JSON.stringify(pageJsonLd("help/faq")).includes("What is Explore"))
 assert.ok(JSON.stringify(pageJsonLd("help/faq", true)).includes("What is Explore"))
+
+// Every screenshot a chapter shows is really in public/.
+const pages = readdirSync("app/help", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx"))
+for (const page of pages) {
+  for (const [, src] of readFileSync(join("app/help", page), "utf8").matchAll(/src="(\/images\/help\/[^"]+)"/g)) {
+    assert.ok(existsSync(join("public", src)), `${page}: missing ${src}`)
+  }
+}
 
 console.log("help: all checks passed")

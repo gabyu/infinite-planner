@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { HelpShell } from "@/components/help/help-shell"
+import { Shot } from "@/components/help/shot"
 import { Step, Steps } from "@/components/help/steps"
 import { pageMetadata } from "@/lib/seo"
 
@@ -35,6 +36,12 @@ export default function SketchHelpPage() {
         </Step>
       </Steps>
 
+      <Shot
+        src="/images/help/sketch/sketch.webp"
+        alt="Route Sketch with the Line tool selected and a route drawn from Paris to London"
+        width={1280}
+        height={800}
+      />
       <h2>Fix a mistake</h2>
       <ul>
         <li>

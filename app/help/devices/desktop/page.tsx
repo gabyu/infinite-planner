@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { HelpShell } from "@/components/help/help-shell"
 import { OpenInInfiniteFlight } from "@/components/help/open-in-infinite-flight"
+import { Shot } from "@/components/help/shot"
 import { Step, Steps } from "@/components/help/steps"
 import { DeviceVideo } from "@/components/video-selector"
 import { pageMetadata } from "@/lib/seo"
@@ -41,6 +42,12 @@ export default function DesktopGuidePage() {
         </Step>
       </Steps>
 
+      <Shot
+        src="/images/help/editor/editor.webp"
+        alt="The editor on a computer, with the route on the map and the Export FPL button"
+        width={1280}
+        height={800}
+      />
       <h2>Export the FPL</h2>
       <Steps>
         <Step title="Choose Export FPL">
