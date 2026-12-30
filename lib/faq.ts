@@ -15,7 +15,7 @@ export const FAQ_TEXT = {
   accuracy: {
     question: "How accurate are the converted flight plans?",
     answer:
-      "Plans follow the real flight data from FlightRadar24 or FlightAware: GPS coordinates are preserved, altitudes are converted from meters to feet, redundant waypoints are removed and FlightAware files also give the origin and destination airports.",
+      "Plans follow the real flight data from FlightRadar24 or FlightAware: GPS coordinates are preserved, altitudes are converted from meters to feet, and redundant waypoints are removed.",
   },
   "import-issue": {
     question: "My KML file won't import. What should I do?",
@@ -40,7 +40,7 @@ export const FAQ_TEXT = {
   "atc-compatible": {
     question: "Will ATC accept our custom flight plan?",
     answer:
-      "Yes, you can land with ATC. Infinite Planner does not pick runways or approaches, so you always follow ATC instructions and the ATIS. A plan from a recent real flight usually stays valid; if approach is active, replace the final waypoints with the arrival route ATC gives you.",
+      "Yes, you can land with ATC. Always follow ATC instructions and the ATIS. A plan from a recent real flight usually stays valid; if approach is active, replace the final waypoints with the arrival route ATC gives you.",
   },
   explore: {
     question: "What is Explore, and who can see my flight plans?",
@@ -55,7 +55,7 @@ export const FAQ_TEXT = {
   report: {
     question: "How do I report a flight plan?",
     answer:
-      "Open the flight plan while signed in and choose Report this flight plan, then pick a reason. Admins review reports and can hide a plan. For rights infringement, write to the address in the Terms of Service.",
+      "Open the flight plan while signed in and choose Report, then pick a reason. Admins review reports and can hide a plan. For rights infringement, write to the address in the Terms of Service.",
   },
 } as const
 

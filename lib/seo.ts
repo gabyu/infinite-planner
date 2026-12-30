@@ -5,6 +5,7 @@
 import type { Metadata } from "next"
 import { BRAND_NAME, LIBRARY_PATH } from "@/lib/brand"
 import { FAQ_TEXT } from "@/lib/faq"
+import { faqIds } from "@/lib/help"
 import { IS_STAGING, SITE_URL } from "@/lib/site-url"
 
 export const SITE_TAGLINE = "The Flight Plan Hub for Infinite Flight"
@@ -75,12 +76,122 @@ export const PAGES = {
   },
   help: {
     path: "/help",
-    title: "Help and FAQ",
+    title: "Help: how to use Infinite Planner",
     description:
-      "New here? See how Infinite Planner works step by step, with answers to common questions on file formats, waypoints, ATC, Explore and sharing.",
+      "The illustrated manual of Infinite Planner: importing a real flight, drawing a route, your account, and what to do on a computer, iOS or Android.",
     summary:
-      "Help: a step-by-step guide to turning a KML flight track into an Infinite Flight flight plan, plus frequently asked questions about supported file formats, the 250 waypoint limit, accuracy, ATC, sharing and the library.",
+      "Help: the manual's contents page, with one chapter per function and one guide per device (computer, iOS, Android).",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/getting-started": {
+    path: "/help/getting-started",
+    title: "Getting started",
+    description:
+      "What Infinite Planner does and the two ways to make an Infinite Flight flight plan: import a real flight or draw your own route.",
+    summary:
+      "Getting started: what Infinite Planner is and the two ways to build a flight plan.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/account": {
+    path: "/help/account",
+    title: "Your account: what signing in adds",
+    description:
+      "Use Infinite Planner without an account, or sign in with Discord or Infinite Flight to keep your drafts and flight plans.",
+    summary:
+      "Account: what works signed out, what signing in adds, Discord and Infinite Flight sign-in, and what is stored.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/import": {
+    path: "/help/import",
+    title: "Import a real flight from a KML file",
+    description:
+      "Download a KML file from FlightRadar24 or FlightAware and turn it into an Infinite Flight flight plan, step by step.",
+    summary:
+      "Import: getting a KML flight track and converting it into a flight plan.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/sketch": {
+    path: "/help/sketch",
+    title: "Draw a route with Route Sketch",
+    description:
+      "Draw your own Infinite Flight route on a computer with the Line, Pen and Selection tools of Route Sketch.",
+    summary:
+      "Route Sketch: drawing a route by hand on a computer.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/editor": {
+    path: "/help/editor",
+    title: "Adjust and export your flight plan",
+    description:
+      "Delete and rename waypoints, leave out the arrival when ATC assigns one, and export the FPL file.",
+    summary:
+      "Editor: waypoints, naming, export without arrival, the 250 waypoint limit and the FPL export.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/explore": {
+    path: "/help/explore",
+    title: "Explore community flight plans",
+    description:
+      "Search, download, copy and publish flight plans in Explore, the community library of Infinite Planner.",
+    summary:
+      "Explore: using the community library of flight plans.",
+    schema: "WebPage",
+    indexable: false,
+  },
+  "help/dashboard": {
+    path: "/help/dashboard",
+    title: "Your dashboard",
+    description:
+      "Find your drafts and exported flight plans, duplicate one, edit its details and make your year in review.",
+    summary:
+      "Dashboard: drafts, exported flight plans, duplicates and the yearly review.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/faq": {
+    path: "/help/faq",
+    title: "FAQ and troubleshooting",
+    description:
+      "Answers on KML and FPL files, the 250 waypoint limit, ATC, and what to do when a flight plan does not import.",
+    summary:
+      "FAQ: frequently asked questions about file formats, limits, accuracy, ATC and troubleshooting.",
     schema: "FAQPage",
+    indexable: true,
+  },
+  "help/devices/desktop": {
+    path: "/help/devices/desktop",
+    title: "Infinite Planner on a computer",
+    description:
+      "Windows, macOS or Linux: from the KML file to the flight plan, then onto your phone or tablet and into Infinite Flight.",
+    summary:
+      "Device guide for computers, including moving the FPL file to the device that runs Infinite Flight.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/devices/ios": {
+    path: "/help/devices/ios",
+    title: "Infinite Planner on iPhone and iPad",
+    description:
+      "Make a flight plan on iPhone or iPad and open the FPL file in Infinite Flight, step by step.",
+    summary:
+      "Device guide for iOS and iPadOS.",
+    schema: "WebPage",
+    indexable: true,
+  },
+  "help/devices/android": {
+    path: "/help/devices/android",
+    title: "Infinite Planner on Android",
+    description:
+      "Make a flight plan on an Android phone or tablet and open the FPL file in Infinite Flight, step by step.",
+    summary:
+      "Device guide for Android.",
+    schema: "WebPage",
     indexable: true,
   },
   terms: {
@@ -194,7 +305,8 @@ export function organizationJsonLd(): Json {
 }
 
 // The JSON-LD of a registry page. Home carries the site-wide WebSite and Organization nodes.
-export function pageJsonLd(key: PageKey): Json {
+// `launched` is the Explore launch switch: it decides which FAQ answers search engines are given.
+export function pageJsonLd(key: PageKey, launched = false): Json {
   const entry: PageEntry = PAGES[key]
   const url = absoluteUrl(entry.path)
   const base = { name: pageTitle(entry), description: entry.description, url, inLanguage: "en" }
@@ -240,7 +352,9 @@ export function pageJsonLd(key: PageKey): Json {
       isPartOf: { "@id": `${SITE_URL}/#website` },
       ...(entry.schema === "FAQPage"
         ? {
-            mainEntity: Object.values(FAQ_TEXT).map((faq) => ({
+            mainEntity: faqIds(launched)
+              .map((id) => FAQ_TEXT[id])
+              .map((faq) => ({
               "@type": "Question",
               name: faq.question,
               acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -255,7 +369,10 @@ export function pageJsonLd(key: PageKey): Json {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: BRAND_NAME, item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: entry.title, item: url },
+        ...(key.startsWith("help/")
+          ? [{ "@type": "ListItem", position: 2, name: "Help", item: absoluteUrl("/help") }]
+          : []),
+        { "@type": "ListItem", position: key.startsWith("help/") ? 3 : 2, name: entry.title, item: url },
       ],
     })
   }

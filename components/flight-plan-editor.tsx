@@ -2525,6 +2525,8 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
                   valid={icaoValidation.origin}
                   onChange={(value) => handleICAOChange("origin", value)}
                   placeholder="Paris or LFPG"
+                  // On phones the list is wider than the field: keep it inside the panel.
+                  listClassName="max-md:max-w-[calc(100vw-4.5rem)]"
                 />
               }
               to={
@@ -2535,6 +2537,8 @@ export function FlightPlanEditor({ initialMode, preloaded }: FlightPlanEditorPro
                   valid={icaoValidation.destination}
                   onChange={(value) => handleICAOChange("destination", value)}
                   placeholder="San Francisco or KSFO"
+                  // Right-hand field: on phones the list opens leftwards.
+                  listClassName="max-md:left-auto max-md:right-0 max-md:max-w-[calc(100vw-4.5rem)]"
                 />
               }
               importButton={

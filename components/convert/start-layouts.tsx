@@ -14,7 +14,7 @@ export function StartLayout({ from, to, importButton, hint }: StartLayoutProps) 
     <div className="grid gap-8 lg:grid-cols-[3fr_1fr] lg:gap-12">
       <div>
         <div className="rounded-2xl bg-muted/50 p-5 sm:p-6">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-3">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3">
             {from}
             <RouteArrow className="mx-0 mt-[2.9rem] h-5 w-5 text-muted-foreground" />
             {to}

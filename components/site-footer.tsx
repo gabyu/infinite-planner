@@ -21,6 +21,8 @@ export function SiteFooter({ variant = "full" }: { variant?: "full" | "compact" 
         >
           <span>© {year} Infinite Planner</span>
           {dot}
+          <Link href="/help" className={linkClass}>Help</Link>
+          {dot}
           <Link href="/terms" className={linkClass}>Terms</Link>
           {dot}
           <Link href="/privacy" className={linkClass}>Privacy</Link>
@@ -39,7 +41,7 @@ export function SiteFooter({ variant = "full" }: { variant?: "full" | "compact" 
         <p className="font-medium text-gray-700 dark:text-gray-300">
           <CounterDisplay initialCount={0} /> flight plans generated so far! {dot} <SupportLink className={linkClass} />
         </p>
-        <LegalLinks showCookiePreferences />
+        <LegalLinks showHelp showCookiePreferences />
         <p className="text-xs text-gray-500">
           © {year} Infinite Planner. Not affiliated with FlightRadar24, FlightAware, or Infinite Flight. {SIMULATION_DISCLAIMER}
         </p>

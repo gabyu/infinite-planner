@@ -22,6 +22,9 @@ left-aligned in a narrower column, never floated to the middle.
 
 Pages: Convert, Sketch, Dashboard and shared plans all render through `PageShell`. Only the content differs.
 
+Help chapters (`components/help/help-shell.tsx`) follow the same left edge: the chapter menu sits on the logo's x,
+the chapter beside it. Text stays at 48rem; screenshots may be wider.
+
 ## Principles
 
 - **Operate first.** These pages are tools. Clarity and scanability beat decoration; brand lives in details (the blue, the square route arrow). The logo lives in the header only.
