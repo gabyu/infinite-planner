@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { GetKml } from "@/components/help/get-kml"
 import { HelpShell } from "@/components/help/help-shell"
 import { OpenInInfiniteFlight } from "@/components/help/open-in-infinite-flight"
 import { Shot } from "@/components/help/shot"
@@ -16,11 +17,7 @@ export default function DesktopGuidePage() {
       intro="Windows, macOS and Linux: prepare the plan on your computer, then send the file to the device you fly on."
     >
       <h2>Get the KML</h2>
-      <p>
-        To fly a real flight, open it once it has landed and download its KML file from <strong>FlightAware</strong>{" "}
-        (free for completed flights) or <strong>FlightRadar24</strong> (paid plan). Leave the file name as it is: the
-        flight number is read from it.
-      </p>
+      <GetKml />
       <p>
         To draw your own route instead, skip this and use <Link href="/help/sketch">Route Sketch</Link>.
       </p>

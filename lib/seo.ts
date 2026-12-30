@@ -128,9 +128,9 @@ export const PAGES = {
     path: "/help/editor",
     title: "Adjust and export your flight plan",
     description:
-      "Delete and rename waypoints, choose runways, keep the arrival for ATC and export the FPL file for Infinite Flight.",
+      "Delete and rename waypoints, leave out the arrival when ATC assigns one, and export the FPL file.",
     summary:
-      "Editor: waypoints, naming, runways, export without arrival, the 250 waypoint limit and the FPL export.",
+      "Editor: waypoints, naming, export without arrival, the 250 waypoint limit and the FPL export.",
     schema: "WebPage",
     indexable: true,
   },

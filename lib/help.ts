@@ -28,7 +28,7 @@ const CHAPTERS: HelpChapter[] = [
   { slug: "account", title: "Your account", blurb: "What signing in adds, with Discord or Infinite Flight.", group: "manual" },
   { slug: "import", title: "Import a real flight", blurb: "Turn a FlightRadar24 or FlightAware file into a flight plan.", group: "manual" },
   { slug: "sketch", title: "Draw a route", blurb: "Route Sketch: lines, curves and editing, on a computer.", group: "manual" },
-  { slug: "editor", title: "Adjust and export", blurb: "Waypoints, names, runways and the FPL file.", group: "manual" },
+  { slug: "editor", title: "Adjust and export", blurb: "Waypoints, names and the FPL file.", group: "manual" },
   { slug: "explore", title: "Explore", blurb: "Find, copy and publish community flight plans.", group: "manual", libraryOnly: true },
   { slug: "dashboard", title: "Your dashboard", blurb: "Drafts, exported flights and your year in review.", group: "manual" },
   { slug: "faq", title: "FAQ and troubleshooting", blurb: "Quick answers when something does not work.", group: "manual" },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { GetKml } from "@/components/help/get-kml"
 import { HelpShell } from "@/components/help/help-shell"
 import { OpenInInfiniteFlight } from "@/components/help/open-in-infinite-flight"
 import { Shot, ShotRow } from "@/components/help/shot"
@@ -13,10 +14,9 @@ export default function AndroidGuidePage() {
   return (
     <HelpShell slug="devices/android" intro="Android phones and tablets: everything happens on the device you fly on.">
       <h2>Get the KML</h2>
+      <GetKml />
       <p>
-        Open a flight that has landed and download its KML file from <strong>FlightAware</strong> (free for completed
-        flights) or <strong>FlightRadar24</strong> (paid plan). It goes to your <strong>Downloads</strong> folder. Leave
-        the file name as it is: the flight number is read from it.
+        The file goes to your <strong>Downloads</strong> folder.
       </p>
       <p>Drawing your own route needs a computer: see the guide for a computer.</p>
 

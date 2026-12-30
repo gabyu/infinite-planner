@@ -12,7 +12,7 @@ export default async function AccountHelpPage() {
   const rows: [string, boolean, boolean][] = [
     ["Import a KML file and draw a route", true, true],
     ["Export the FPL file", true, true],
-    ["Drafts saved while you edit", false, true],
+    ["Drafts saved to your account while you edit", false, true],
     ["A dashboard with your flight plans, to download again or duplicate", false, true],
     ["Flight number, aircraft and flight time kept with a plan", false, true],
     ["Your year in review, as a video and images", false, true],
@@ -39,7 +39,10 @@ export default async function AccountHelpPage() {
           ))}
         </tbody>
       </table>
-      <p>Signed out, nothing you export is saved: keep the downloaded file.</p>
+      <p>
+        Signed out, nothing you export is saved: keep the downloaded file. Route Sketch keeps the drawing you are working
+        on in your browser.
+      </p>
 
       <h2>Sign in</h2>
       <Steps>

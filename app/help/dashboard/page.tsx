@@ -32,7 +32,7 @@ export default async function DashboardHelpPage() {
       <Steps>
         <Step title="Find a plan">
           <p>
-            Filter with All, Drafts or Exported{launched ? ", or Published, Favorites and Imported" : ""}, or search an
+            {launched ? "Filter with All, Drafts, Exported, Published, Favorites or Imported, or search" : "Search"} an
             airport or a flight number.
           </p>
         </Step>
@@ -56,7 +56,7 @@ export default async function DashboardHelpPage() {
 
       <h2>Your year in review</h2>
       <p>
-        <Link href="/review">The review</Link> turns the plans you exported this year into a vertical video and images to
+        <Link href="/review">The review</Link> turns the plans you exported in 2026 into a vertical video and images to
         share. They are made in your browser and never uploaded. Keep the tab open while the video is recorded.
       </p>
     </HelpShell>

@@ -55,7 +55,7 @@ export const FAQ_TEXT = {
   report: {
     question: "How do I report a flight plan?",
     answer:
-      "Open the flight plan while signed in and choose Report this flight plan, then pick a reason. Admins review reports and can hide a plan. For rights infringement, write to the address in the Terms of Service.",
+      "Open the flight plan while signed in and choose Report, then pick a reason. Admins review reports and can hide a plan. For rights infringement, write to the address in the Terms of Service.",
   },
 } as const
 

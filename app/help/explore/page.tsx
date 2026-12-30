@@ -56,7 +56,8 @@ export default async function ExploreHelpPage() {
 
       <h2>Publish yours</h2>
       <p>
-        Every plan is private until you switch <strong>Publish on Explore</strong> on, in the editor or in your dashboard.
+        Every plan is private until you switch <strong>Publish on Explore</strong> on in the editor, or <strong>Public</strong> in your
+        dashboard.
         You are asked to confirm that you have the right to share it. Your name and avatar are shown with it, and you can
         make it private again at any time.
       </p>

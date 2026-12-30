@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { GetKml } from "@/components/help/get-kml"
 import { HelpShell } from "@/components/help/help-shell"
 import { Shot } from "@/components/help/shot"
 import { Step, Steps } from "@/components/help/steps"
@@ -11,20 +12,7 @@ export default function ImportHelpPage() {
   return (
     <HelpShell slug="import" intro="From a flight you watched to a plan you can fly.">
       <h2>1. Get the KML file</h2>
-      <p>A KML file is the recorded track of one flight. Choose a flight that has already landed, so the track is complete.</p>
-      <ul>
-        <li>
-          <strong>FlightAware</strong>: open the flight and download its KML file. This is free for completed flights.
-        </li>
-        <li>
-          <strong>FlightRadar24</strong>: open the flight in its history and download the KML file. This needs a paid
-          FlightRadar24 plan.
-        </li>
-      </ul>
-      <p>
-        <strong>Keep the file name as it is.</strong> The flight number is read from it, and it is never guessed from a
-        renamed file.
-      </p>
+      <GetKml />
 
       <h2>2. Import it</h2>
       <Steps>

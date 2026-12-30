@@ -315,7 +315,7 @@ export const faqData = [
     answer: (
       <div className="space-y-4">
         <p>
-          Open the flight plan's page while signed in and use <strong>Report this flight plan</strong>. Choose a reason
+          Open the flight plan's page while signed in and use <strong>Report</strong>. Choose a reason
           and, if you like, add a few words. Admins review reports and can hide a flight plan. To ask for the removal of
           something you believe infringes your rights, write to the address in our{" "}
           <a href="/terms">Terms of Service</a>.

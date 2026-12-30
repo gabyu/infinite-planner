@@ -34,4 +34,25 @@ for (const page of pages) {
   }
 }
 
+// What the manual says about the app, pinned after the final review found it wrong.
+const text = (file: string) => readFileSync(file, "utf8")
+const page = (slug: string) => text(join("app/help", slug, "page.tsx"))
+// Before the library opens a member has no filter tabs.
+assert.match(page("dashboard"), /launched \? [\s\S]{0,40}Filter with All/)
+// Sketch has no map editing, taxi, prefix or TXT tools; Done editing renames; dragging clears the altitude.
+for (const words of ["Done editing", "After an import", "altitude is cleared", "Apply prefix", "<strong>Apply</strong>", "departure airport"]) {
+  assert.ok(page("editor").includes(words), `editor chapter: ${words}`)
+}
+for (const words of [PAGES["help/editor"].description, helpChapters(true).find((c) => c.slug === "editor")!.summary]) {
+  assert.ok(!/runway|keep the arrival/i.test(words), `editor summary: ${words}`)
+}
+// Each device guide says by itself how to get the KML.
+for (const device of ["desktop", "ios", "android"]) assert.ok(page(`devices/${device}`).includes("<GetKml"), device)
+assert.ok(page("import").includes("<GetKml"))
+assert.ok(!page("account").includes('["Drafts saved while you work"'))
+assert.ok(!page("dashboard").includes("exported this year"))
+assert.ok(!text("lib/faq.ts").includes("Report this flight plan"))
+assert.ok(!text("components/faq-selector.tsx").includes("Report this flight plan"))
+assert.ok(page("explore").includes("<strong>Public</strong>"))
+
 console.log("help: all checks passed")

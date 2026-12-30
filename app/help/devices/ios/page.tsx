@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { GetKml } from "@/components/help/get-kml"
 import { HelpShell } from "@/components/help/help-shell"
 import { OpenInInfiniteFlight } from "@/components/help/open-in-infinite-flight"
 import { Shot, ShotRow } from "@/components/help/shot"
@@ -13,10 +14,9 @@ export default function IosGuidePage() {
   return (
     <HelpShell slug="devices/ios" intro="iPhone and iPad: everything happens on the device you fly on.">
       <h2>Get the KML</h2>
+      <GetKml />
       <p>
-        Open a flight that has landed and download its KML file from <strong>FlightAware</strong> (free for completed
-        flights) or <strong>FlightRadar24</strong> (paid plan). Safari saves it in the <strong>Files</strong> app, under
-        Downloads. Leave the file name as it is: the flight number is read from it.
+        Safari saves it in the <strong>Files</strong> app, under Downloads.
       </p>
       <p>Drawing your own route needs a computer: see the guide for a computer.</p>
 

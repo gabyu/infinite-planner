@@ -13,6 +13,7 @@ All the text of the new `/help` pages, as rendered. Reply with your changes page
 | 5 | A .fpl.xml file can be renamed in the Files app once "Show All Filename Extensions" is on. | iPhone and iPad guide, FAQ |
 | 6 | On a touch screen, a waypoint is added by pointing at the route and tapping the marker. | Adjust and export |
 | 7 | The three videos still match what they are titled (FlightAware on a computer, FlightRadar24 on iPad and Android). | Device guides |
+| 8 | The download steps on flightaware.com (track log, Google Earth KML) and flightradar24.com (flight history, KML). | Import a flight, the three device guides |
 
 ## Contents (`/help`)
 
@@ -32,7 +33,7 @@ What each part of the site does.
 
 - Draw a route Route Sketch: lines, curves and editing, on a computer.
 
-- Adjust and export Waypoints, names, runways and the FPL file.
+- Adjust and export Waypoints, names and the FPL file.
 
 - Your dashboard Drafts, exported flights and your year in review.
 
@@ -90,9 +91,9 @@ Help
 
 An account is optional. It is what lets the site remember your work.
 
-What you can doSigned outSigned inImport a KML file and draw a routeYesYesExport the FPL fileYesYesDrafts saved while you editNoYesA dashboard with your flight plans, to download again or duplicateNoYesFlight number, aircraft and flight time kept with a planNoYesYour year in review, as a video and imagesNoYes
+What you can doSigned outSigned inImport a KML file and draw a routeYesYesExport the FPL fileYesYesDrafts saved to your account while you editNoYesA dashboard with your flight plans, to download again or duplicateNoYesFlight number, aircraft and flight time kept with a planNoYesYour year in review, as a video and imagesNoYes
 
-Signed out, nothing you export is saved: keep the downloaded file.
+Signed out, nothing you export is saved: keep the downloaded file. Route Sketch keeps the drawing you are working on in your browser.
 
 #### Sign in
 
@@ -126,13 +127,29 @@ From a flight you watched to a plan you can fly.
 
 #### 1. Get the KML file
 
-A KML file is the recorded track of one flight. Choose a flight that has already landed, so the track is complete.
+A KML file is the recorded track of one flight. Choose a flight that has landed, so the track is complete.
 
-- FlightAware : open the flight and download its KML file. This is free for completed flights.
+FlightAware (free for completed flights)
 
-- FlightRadar24 : open the flight in its history and download the KML file. This needs a paid FlightRadar24 plan.
+- Find your flight
 
-Keep the file name as it is. The flight number is read from it, and it is never guessed from a renamed file.
+Go to flightaware.com, search the flight number and open a flight that has landed.
+
+- Download the track
+
+Open its track log and choose the Google Earth (KML) download.
+
+FlightRadar24 (paid plan)
+
+- Find your flight
+
+Sign in on flightradar24.com, search the flight number and open its history.
+
+- Download the track
+
+Pick a date that has landed and choose the KML download.
+
+Keep the file name as it is. The flight number is read from it.
 
 #### 2. Import it
 
@@ -216,37 +233,45 @@ Help
 
 Check the route, tidy the waypoints and download the file for Infinite Flight.
 
-After an import, the map fills the screen. The panel beside it (at the bottom on a phone: drag it up) has the waypoints by part of the flight, Departure , Cruise and Arrival , and an Options tab. A route drawn with Route Sketch shows the same waypoints in a table under the map.
+After an import, the map fills the screen. The panel beside it (at the bottom on a phone: drag it up) has the waypoints by part of the flight, Departure , Cruise and Arrival , and an Options tab. A route drawn with Route Sketch has its waypoints in a table under the map instead: see With Route Sketch.
 
 *[Screenshot: The editor: the route from Paris to London on the map, with the list of departure waypoints and the Export FPL button]*
 
-#### Change the route
+#### After an import: change the route
 
 - Choose Edit waypoints on the map
 
-Drag a point to move it. To add one, point at the route and click the marker that appears.
+Drag a point to move it: its altitude is cleared, so set it again in the list. To add a point, point at the route and click the marker that appears.
 
 - Remove several points at once
 
 Choose Select points , drag a box around them, then choose Delete . Hold Shift to add to the selection.
 
-- Or work in the list
+- Choose Done editing
 
-Change a name or an altitude directly, tick points to delete them or to clear their altitudes.
+The waypoints are numbered again: 001, 002 and so on.
 
-#### Options
+- Then work in the list
 
-- Departure taxi and Arrival taxi : turn one off to remove the points on the ground before take-off or after landing.
+Change an altitude or a name, tick points to delete them or to clear their altitudes. Name your points last: Done editing and the taxi switches number them again.
 
-- Waypoint prefix : the same start for every name, for example WP.
+#### After an import: options
 
-- Import TXT to waypoints : a text file with one name per line, applied in order.
+- Departure taxi and Arrival taxi : turn one off to preview the removal of the points on the ground before take-off or after landing, then choose Apply .
+
+- Waypoint prefix : type the start of the names, for example WP, then choose Apply prefix .
+
+- Import TXT to waypoints : a text file with one name per line, one line for each waypoint. The first line stands for the departure airport and the last for the destination: the airports keep their codes.
 
 - Made with Infinite Planner : ticked by default, it names the last four waypoints before the destination MADE, WITH, INFINITE and PLANNER. Untick it to leave them out.
 
 - Signed in: flight numbers , aircraft and flight time are kept with your plan. They are not written into the FPL file.
 
 *[Screenshot: The Options tab: departure and arrival taxi, TXT import, waypoint prefix and Made with Infinite Planner]*
+
+#### With Route Sketch
+
+In the table under the map, change names and altitudes, or delete points. Below it you find Made with , Without arrival and Export FPL and, signed in, the flight numbers, aircraft and flight time. The taxi, prefix and TXT tools are for imported flights only.
 
 #### Without arrival
 
@@ -288,7 +313,7 @@ Open Dashboard in the menu. It shows your activity over the year, your routes on
 
 - Find a plan
 
-Filter with All, Drafts or Exported, or search an airport or a flight number.
+Search an airport or a flight number.
 
 - Download it again
 
@@ -304,7 +329,7 @@ Edit details in the same menu: flight number, aircraft, runways and flight time.
 
 #### Your year in review
 
-The review turns the plans you exported this year into a vertical video and images to share. They are made in your browser and never uploaded. Keep the tab open while the video is recorded.
+The review turns the plans you exported in 2026 into a vertical video and images to share. They are made in your browser and never uploaded. Keep the tab open while the video is recorded.
 
 Previous Adjust and exportNext FAQ and troubleshooting
 
@@ -370,7 +395,29 @@ Windows, macOS and Linux: prepare the plan on your computer, then send the file 
 
 #### Get the KML
 
-To fly a real flight, open it once it has landed and download its KML file from FlightAware (free for completed flights) or FlightRadar24 (paid plan). Leave the file name as it is: the flight number is read from it.
+A KML file is the recorded track of one flight. Choose a flight that has landed, so the track is complete.
+
+FlightAware (free for completed flights)
+
+- Find your flight
+
+Go to flightaware.com, search the flight number and open a flight that has landed.
+
+- Download the track
+
+Open its track log and choose the Google Earth (KML) download.
+
+FlightRadar24 (paid plan)
+
+- Find your flight
+
+Sign in on flightradar24.com, search the flight number and open its history.
+
+- Download the track
+
+Pick a date that has landed and choose the KML download.
+
+Keep the file name as it is. The flight number is read from it.
 
 To draw your own route instead, skip this and use Route Sketch.
 
@@ -442,7 +489,31 @@ iPhone and iPad: everything happens on the device you fly on.
 
 #### Get the KML
 
-Open a flight that has landed and download its KML file from FlightAware (free for completed flights) or FlightRadar24 (paid plan). Safari saves it in the Files app, under Downloads. Leave the file name as it is: the flight number is read from it.
+A KML file is the recorded track of one flight. Choose a flight that has landed, so the track is complete.
+
+FlightAware (free for completed flights)
+
+- Find your flight
+
+Go to flightaware.com, search the flight number and open a flight that has landed.
+
+- Download the track
+
+Open its track log and choose the Google Earth (KML) download.
+
+FlightRadar24 (paid plan)
+
+- Find your flight
+
+Sign in on flightradar24.com, search the flight number and open its history.
+
+- Download the track
+
+Pick a date that has landed and choose the KML download.
+
+Keep the file name as it is. The flight number is read from it.
+
+Safari saves it in the Files app, under Downloads.
 
 Drawing your own route needs a computer: see the guide for a computer.
 
@@ -522,7 +593,31 @@ Android phones and tablets: everything happens on the device you fly on.
 
 #### Get the KML
 
-Open a flight that has landed and download its KML file from FlightAware (free for completed flights) or FlightRadar24 (paid plan). It goes to your Downloads folder. Leave the file name as it is: the flight number is read from it.
+A KML file is the recorded track of one flight. Choose a flight that has landed, so the track is complete.
+
+FlightAware (free for completed flights)
+
+- Find your flight
+
+Go to flightaware.com, search the flight number and open a flight that has landed.
+
+- Download the track
+
+Open its track log and choose the Google Earth (KML) download.
+
+FlightRadar24 (paid plan)
+
+- Find your flight
+
+Sign in on flightradar24.com, search the flight number and open its history.
+
+- Download the track
+
+Pick a date that has landed and choose the KML download.
+
+Keep the file name as it is. The flight number is read from it.
+
+The file goes to your Downloads folder.
 
 Drawing your own route needs a computer: see the guide for a computer.
 
@@ -622,7 +717,7 @@ Its page shows the route on a map, the altitude profile and the distance.
 
 #### Publish yours
 
-Every plan is private until you switch Publish on Explore on, in the editor or in your dashboard. You are asked to confirm that you have the right to share it. Your name and avatar are shown with it, and you can make it private again at any time.
+Every plan is private until you switch Publish on Explore on in the editor, or Public in your dashboard. You are asked to confirm that you have the right to share it. Your name and avatar are shown with it, and you can make it private again at any time.
 
 Plans converted from FlightRadar24 or FlightAware files cannot be published. A copy of someone else's plan can be published once you have changed its route.
 
@@ -676,4 +771,4 @@ Yes, when signed in. Download gives you the .fpl file. Import adds a copy to you
 
 **How do I report a flight plan?**
 
-Open the flight plan while signed in and choose Report this flight plan, then pick a reason. Admins review reports and can hide a plan. For rights infringement, write to the address in the Terms of Service.
+Open the flight plan while signed in and choose Report, then pick a reason. Admins review reports and can hide a plan. For rights infringement, write to the address in the Terms of Service.
