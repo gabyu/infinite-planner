@@ -19,7 +19,7 @@ export function ChapterMenu({ current, launched }: { current: HelpSlug; launched
   const chapters = helpChapters(launched)
 
   return (
-    <nav aria-label="Help chapters" className="text-sm lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
+    <nav aria-label="Help chapters" className="text-sm lg:sticky lg:-ml-3 lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
       <button
         type="button"
         {...trigger}
@@ -31,7 +31,7 @@ export function ChapterMenu({ current, launched }: { current: HelpSlug; launched
       <div
         id="help-chapters"
         {...popover}
-        className="fixed inset-x-4 bottom-auto top-20 m-0 max-h-[calc(100dvh-6rem)] w-auto overflow-y-auto rounded-xl border bg-popover p-3 text-popover-foreground shadow-md lg:static lg:-ml-3 lg:block lg:max-h-none lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+        className="fixed inset-x-4 bottom-auto top-20 m-0 max-h-[calc(100dvh-6rem)] w-auto overflow-y-auto rounded-xl border bg-popover p-3 text-popover-foreground shadow-md lg:static lg:block lg:max-h-none lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
       >
         <Link href="/help" className={`${linkClass} mb-2`}>
           All help
