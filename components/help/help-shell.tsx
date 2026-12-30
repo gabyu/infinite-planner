@@ -18,7 +18,8 @@ const prose = [
 const pagerClass = "rounded-xl border px-4 py-3 no-underline hover:bg-muted"
 
 // The frame of every chapter: header, title, the text, previous / next within the same group, footer.
-export async function HelpShell({ slug, intro, children }: { slug: HelpSlug; intro: string; children: React.ReactNode }) {
+// `wide` leaves the chapter's content unstyled and full width, for a component with its own layout (the FAQ).
+export async function HelpShell({ slug, intro, wide = false, children }: { slug: HelpSlug; intro: string; wide?: boolean; children: React.ReactNode }) {
   const launched = await getLibraryLaunched().catch(() => false)
   const chapter = helpChapters(true).find((item) => item.slug === slug)!
   const { previous, next } = helpNeighbours(slug, launched)
@@ -33,7 +34,7 @@ export async function HelpShell({ slug, intro, children }: { slug: HelpSlug; int
         </Link>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em]">{chapter.title}</h1>
         <p className="mt-3 max-w-3xl text-lg text-muted-foreground">{intro}</p>
-        <div className={`mt-6 ${prose}`}>{children}</div>
+        <div className={wide ? "mt-8" : `mt-6 ${prose}`}>{children}</div>
         {(previous || next) && (
           <nav aria-label="Chapters" className="mt-12 flex max-w-3xl flex-wrap justify-between gap-3 text-sm">
             {previous && (
