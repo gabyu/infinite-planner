@@ -18,7 +18,6 @@ function NavLink({
   href,
   icon,
   children,
-  hideOnMobile,
   matchPrefix,
   alwaysLink,
   noPrefetch,
@@ -26,7 +25,6 @@ function NavLink({
   href: string
   icon?: React.ReactNode
   children: React.ReactNode
-  hideOnMobile?: boolean
   // Active on every page under the link, not just on it (Explore and its plan pages).
   matchPrefix?: boolean
   // Stays a link on its own page too (Explore: the way back to the Explore home).
@@ -36,12 +34,11 @@ function NavLink({
 }) {
   const pathname = usePathname()
   const isActive = matchPrefix ? pathname === href || pathname.startsWith(`${href}/`) : pathname === href
-  const responsiveClass = hideOnMobile ? "hidden sm:flex" : "flex"
 
   // Exactly on the page: nothing to click (unless it is meant to stay a link). Somewhere below it (Explore and its plan pages): still a link back.
   if (isActive && pathname === href && !alwaysLink) {
     return (
-      <span className={`${activeNavLinkClass} ${responsiveClass}`}>
+      <span className={`${activeNavLinkClass} flex`}>
         {icon}
         {children}
       </span>
@@ -53,7 +50,7 @@ function NavLink({
       href={href}
       prefetch={noPrefetch ? false : undefined}
       aria-current={isActive ? "true" : undefined}
-      className={`${isActive ? `${activeNavLinkClass} no-underline` : navLinkClass} ${responsiveClass}`}
+      className={`${isActive ? `${activeNavLinkClass} no-underline` : navLinkClass} flex`}
     >
       {icon}
       {children}
@@ -73,9 +70,6 @@ export function SiteHeaderClient({ showExplore }: { showExplore: boolean }) {
       <div className="container mx-auto flex items-center justify-between px-4 py-2 sm:py-4">
         <BrandLogo href="/" />
         <nav className="flex items-center gap-1 sm:gap-2 md:gap-4">
-          <NavLink href="/help" hideOnMobile matchPrefix alwaysLink>
-            Help
-          </NavLink>
           <NavLink href="/convert" icon={<Upload size={16} />} alwaysLink>
             <span className="hidden sm:inline">Convert</span>
           </NavLink>

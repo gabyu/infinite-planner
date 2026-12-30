@@ -39,9 +39,9 @@ export function SiteFooter({ variant = "full" }: { variant?: "full" | "compact" 
     <footer className="border-t py-5">
       <div className="container mx-auto space-y-2 px-4 text-center text-sm">
         <p className="font-medium text-gray-700 dark:text-gray-300">
-          <CounterDisplay initialCount={0} /> flight plans generated so far! {dot} <Link href="/help" className={linkClass}>Help</Link> {dot} <SupportLink className={linkClass} />
+          <CounterDisplay initialCount={0} /> flight plans generated so far! {dot} <SupportLink className={linkClass} />
         </p>
-        <LegalLinks showCookiePreferences />
+        <LegalLinks showHelp showCookiePreferences />
         <p className="text-xs text-gray-500">
           © {year} Infinite Planner. Not affiliated with FlightRadar24, FlightAware, or Infinite Flight. {SIMULATION_DISCLAIMER}
         </p>
