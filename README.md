@@ -23,6 +23,9 @@
 - Exports a ready-to-use **FPL** file.
 - **Without arrival** (Convert and Sketch): leaves the airborne arrival out of the download so the STAR and approach can be added in Infinite Flight. The saved plan stays whole.
 
+### Help manual
+`/help` is a contents page, then one page per subject and one guide per device family. The chapter list is `lib/help.ts`; each chapter's text is in its own `app/help/<chapter>/page.tsx`; screenshots are in `public/images/help/`. The Explore chapter appears only once the library is open.
+
 ### Route Sketch
 - **Line** tool for straight legs, **Pen** tool (Illustrator-style: click for a corner, click-and-drag for a curve) for sweeping turns.
 - **Selection** tool to move anchors and curve handles afterward, with full undo/redo.

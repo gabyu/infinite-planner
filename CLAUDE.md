@@ -24,7 +24,7 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 - `components/` (`ds/` design-system primitives, `dashboard/`, `home/`), `hooks/`, `lib/`
 - `supabase/migrations/` 26 SQL files, applied in order; `supabase/bootstrap-first-admin.sql`
 - `scripts/` tests and data builders (`build-airport-data.mjs`, `build-airports.mjs`, `build-globe-land.mjs`)
-- `content/` guides and FAQ text
+- `content/` guides and FAQ text; `app/help/` the manual (chapter list in `lib/help.ts`, `pnpm test:help`)
 - 2026 review: released 2026-12-07 behind `REVIEW_ENABLED`; `app/(planner)/review`, `app/api/review`, `components/review/`, and a dashboard view.
 - `config/partners.ts` partner allowlist; `lib/partners/` (URL validation, server fetch, AeroHub parser, import log); `app/(planner)/import/` the partner link route
 - Design rules: [DESIGN.md](DESIGN.md) and [design-system.md](design-system.md). Follow them for any UI change.
@@ -63,10 +63,10 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 `PROD_ROLLOUT.local.md`, `PROD_MIGRATIONS*.local.sql`, `RELEASE_*.local.md` (per-feature release notes,
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
-## Status (2026-12-29, confirm with Gab before assuming anything is live)
-- Infinite Flight sign-in: on `feat/infinite-flight-login`; staging only, not released. Stores only the account link (scope `openid`). IF approved the production client 2026-12-29. To release: `RELEASE_infinite-flight.local.md` (prod needs migrations `20261229000000`, `…000100`).
-- Released 2026-12-27: publishing on export goes out before the download and is retried if unanswered (iPad showed "Couldn't change the visibility" though the plan was public). Awaiting Gab's check on the iPad.
-- Released 2026-12-13: export saves before the download and retries (PR 38); admins may publish FR24 / FlightAware plans (migration `20261213000000` on both).
+## Status (2026-12-30, confirm with Gab before assuming anything is live)
+- Help manual: on `feat/help-manual`, local only, waiting for Gab's review of `copy-review-help.md`; account/dashboard/Infinite Flight app screenshots still to take.
+- Infinite Flight sign-in live since 2026-12-29 (`NEXT_PUBLIC_IF_LOGIN_ENABLED`, migrations on both). Stores only the account link (scope `openid`). The public-name box for Infinite Flight-only pilots was never seen live.
+- Released 2026-12-27: publishing on export goes out before the download (iPad check by Gab pending).
 - 2026 review live since 2026-12-07 (`REVIEW_ENABLED`). Prod migration history is incomplete: check the objects, not `list_migrations`.
 
 Older status notes: `STATUS_HISTORY.local.md`.
