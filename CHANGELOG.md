@@ -8,6 +8,11 @@ All notable changes to Infinite Planner are documented here.
 - **The help page is now a manual**: a contents page, one page per subject (import, Route Sketch, editor, dashboard, account, FAQ) with screenshots, and one guide each for computers, iPhone and iPad, and Android. An Explore chapter appears when the library opens.
 - `/faq` and `/how-it-works` lead to the new pages, and Help is also in the footer, so it can be reached on a phone.
 
+## 2026-12-30 (Convert on phones)
+
+### Fixed
+- **Convert no longer scrolls sideways on a phone**: a long airport name now truncates under its field, and the airport suggestions stay on screen.
+
 ## 2026-12-29 (Continue with Infinite Flight)
 
 ### Added
