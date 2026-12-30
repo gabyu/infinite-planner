@@ -2,6 +2,11 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2026-12-30 (Convert on phones)
+
+### Fixed
+- **Convert no longer scrolls sideways on a phone**: a long airport name now truncates under its field, and the airport suggestions stay on screen.
+
 ## 2026-12-29 (Continue with Infinite Flight)
 
 ### Added

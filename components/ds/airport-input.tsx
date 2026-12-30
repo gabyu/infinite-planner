@@ -27,6 +27,8 @@ interface AirportInputProps {
   compact?: boolean
   /** Just the field: the label is kept for screen readers only and the airport's name is not written under it. */
   bare?: boolean
+  /** Extra classes for the suggestion list, to keep it on screen where the field sits near an edge. */
+  listClassName?: string
 }
 
 const CODE = /^[A-Za-z]{4}$/
@@ -47,7 +49,7 @@ async function search(query: string): Promise<Match[]> {
 // "CDG") and suggests matching airports. The form still only ever receives an ICAO code: typing a
 // complete 4-letter code is accepted as is (even one we don't know, scenery can be custom), picking a
 // suggestion fills the code in. Suggestions come from /api/airports, so the dataset stays on the server.
-export function AirportInput({ id, label, value, valid, onChange, placeholder, className, compact, bare }: AirportInputProps) {
+export function AirportInput({ id, label, value, valid, onChange, placeholder, className, compact, bare, listClassName }: AirportInputProps) {
   const listId = useId()
   const [text, setText] = useState(value)
   const [results, setResults] = useState<Match[]>([])
@@ -152,7 +154,7 @@ export function AirportInput({ id, label, value, valid, onChange, placeholder, c
             compact
               ? "h-[var(--control-h,2.25rem)] border-input bg-background px-3 pr-9 text-sm md:text-sm placeholder:text-muted-foreground/60 focus-visible:ring-offset-0"
               : "h-14 border-transparent bg-background px-4 pr-9 text-lg md:text-lg shadow-sm placeholder:text-muted-foreground/40 focus-visible:ring-offset-0",
-            isCode && (compact ? "font-mono uppercase tracking-[0.12em]" : "font-mono text-2xl md:text-2xl uppercase tracking-[0.18em]"),
+            isCode && (compact ? "font-mono uppercase tracking-[0.12em]" : "font-mono text-2xl md:text-2xl uppercase tracking-[0.18em] max-[399px]:tracking-[0.08em]"),
           )}
         />
         {valid && (
@@ -166,7 +168,10 @@ export function AirportInput({ id, label, value, valid, onChange, placeholder, c
           <ul
             id={listId}
             role="listbox"
-            className="absolute left-0 top-full z-50 mt-1.5 max-h-72 w-[max(100%,22rem)] overflow-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+            className={cn(
+              "absolute left-0 top-full z-50 mt-1.5 max-h-72 w-[max(100%,22rem)] overflow-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              listClassName,
+            )}
           >
             {results.map((match, index) => (
               <li
