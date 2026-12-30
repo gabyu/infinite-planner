@@ -1,53 +1,55 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import FAQSelector from "@/components/faq-selector"
-import { HowItWorksContent } from "@/components/help/how-it-works-content"
 import { JsonLd } from "@/components/seo/json-ld"
+import { helpChapters, helpPath } from "@/lib/help"
+import { getLibraryLaunched } from "@/lib/library"
 import { pageJsonLd, pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata("help")
 
-// One page for the guide and the FAQ (they used to be /how-it-works and /faq, which now redirect here).
-export default function HelpPage() {
+const GROUPS = [
+  { id: "manual", title: "Manual", text: "What each part of the site does." },
+  { id: "devices", title: "On your device", text: "The whole journey, from a real flight to Infinite Flight." },
+] as const
+
+export default async function HelpPage() {
+  const launched = await getLibraryLaunched().catch(() => false)
+  const chapters = helpChapters(launched)
+
   return (
     <div className="flex min-h-screen flex-col">
       <JsonLd data={pageJsonLd("help")} />
       <SiteHeader />
 
-      <main className="flex-grow">
-        <section className="bg-gradient-to-b from-primary/10 to-background py-12">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="mb-6 font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Help</h1>
-            <p className="mx-auto mb-8 max-w-3xl text-xl text-gray-600 dark:text-gray-300">
-              How Infinite Planner works, and answers to the questions people ask most.
-            </p>
-            <nav aria-label="On this page" className="flex justify-center gap-3 text-sm">
-              <a href="#how-it-works" className="rounded-full border px-4 py-1.5 no-underline hover:bg-muted">
-                How it works
-              </a>
-              <a href="#faq" className="rounded-full border px-4 py-1.5 no-underline hover:bg-muted">
-                FAQ
-              </a>
-            </nav>
-          </div>
-        </section>
+      <main className="container mx-auto flex-grow px-4 py-10">
+        <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Help</h1>
+        <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
+          How Infinite Planner works, chapter by chapter, and what to do on your device.
+        </p>
 
-        <section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-20">
-          <h2 id="how-it-works-title" className="sr-only">
-            How it works
-          </h2>
-          <HowItWorksContent />
-        </section>
-
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-t bg-gray-50 py-12 dark:bg-gray-900/40">
-          <div className="container mx-auto px-4">
-            <h2 id="faq-title" className="mb-8 font-display text-3xl font-semibold tracking-[-0.02em]">
-              Frequently asked questions
+        {GROUPS.map((group) => (
+          <section key={group.id} aria-labelledby={`${group.id}-title`} className="mt-10">
+            <h2 id={`${group.id}-title`} className="font-display text-2xl font-semibold tracking-[-0.02em]">
+              {group.title}
             </h2>
-            <FAQSelector />
-          </div>
-        </section>
+            <p className="mt-1 text-sm text-muted-foreground">{group.text}</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {chapters
+                .filter((chapter) => chapter.group === group.id)
+                .map((chapter) => (
+                  // The FAQ card carries the old /help#faq anchor.
+                  <li key={chapter.slug} id={chapter.slug === "faq" ? "faq" : undefined} className="scroll-mt-20">
+                    <Link href={helpPath(chapter.slug)} className="block h-full rounded-2xl border p-5 no-underline hover:bg-muted">
+                      <span className="block font-medium">{chapter.title}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{chapter.blurb}</span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
       </main>
 
       <SiteFooter />

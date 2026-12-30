@@ -73,7 +73,7 @@ export function SiteHeaderClient({ showExplore }: { showExplore: boolean }) {
       <div className="container mx-auto flex items-center justify-between px-4 py-2 sm:py-4">
         <BrandLogo href="/" />
         <nav className="flex items-center gap-1 sm:gap-2 md:gap-4">
-          <NavLink href="/help" hideOnMobile>
+          <NavLink href="/help" hideOnMobile matchPrefix alwaysLink>
             Help
           </NavLink>
           <NavLink href="/convert" icon={<Upload size={16} />} alwaysLink>

@@ -14,11 +14,11 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
 
-  // The guide and the FAQ are one page now.
+  // The former guide and FAQ pages live in the help manual.
   async redirects() {
     return [
-      { source: "/how-it-works", destination: "/help#how-it-works", permanent: true },
-      { source: "/faq", destination: "/help#faq", permanent: true },
+      { source: "/how-it-works", destination: "/help", permanent: true },
+      { source: "/faq", destination: "/help/faq", permanent: true },
     ]
   },
 }

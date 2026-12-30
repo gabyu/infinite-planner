@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { FAQ_TEXT } from "@/lib/faq"
+import { FAQ_TEXT, type FaqId } from "@/lib/faq"
 
 // FAQ data with consistent structure
 export const faqData = [
@@ -13,11 +13,10 @@ export const faqData = [
         <p>Infinite Planner currently supports KML files from two major flight tracking services:</p>
         <ul className="list-disc list-inside space-y-2">
           <li>
-            <strong>FlightRadar24 KML files</strong> - These typically contain flight path data with coordinates
+            <strong>FlightRadar24 KML files</strong> - The recorded track of one flight
           </li>
           <li>
-            <strong>FlightAware KML files</strong> - These include more detailed flight information including airports
-            and timestamps
+            <strong>FlightAware KML files</strong> - The recorded track of one flight
           </li>
         </ul>
         <p>
@@ -66,10 +65,6 @@ export const faqData = [
           <li>
             <strong>Route Optimization:</strong> Our algorithm removes redundant waypoints while preserving the flight
             path shape
-          </li>
-          <li>
-            <strong>Airport Integration:</strong> We can automatically detect origin and destination airports from
-            FlightAware files
           </li>
         </ul>
         <p>
@@ -245,10 +240,13 @@ export const faqData = [
       <div className="space-y-4">
         <p>Yes, landing with ATC is absolutely fine — but it's important to know how Infinite Planner works.</p>
         <p>
-          Infinite Planner doesn't decide which runway or approach you'll use. The flight plan you import and edit is
-          what matters, and it's{" "}
+          The flight plan you import and edit is what matters, and it's{" "}
           <strong>always your responsibility to follow ATC instruction and ATIS information</strong> in Infinite Flight,
           especially in Expert and Training servers.
+        </p>
+        <p>
+          If ATC wants a published approach, export <strong>Without arrival</strong> and add the STAR and approach in
+          Infinite Flight.
         </p>
         <ul className="list-disc list-inside space-y-2">
           <li>
@@ -317,7 +315,7 @@ export const faqData = [
     answer: (
       <div className="space-y-4">
         <p>
-          Open the flight plan's page while signed in and use <strong>Report this flight plan</strong>. Choose a reason
+          Open the flight plan's page while signed in and use <strong>Report</strong>. Choose a reason
           and, if you like, add a few words. Admins review reports and can hide a flight plan. To ask for the removal of
           something you believe infringes your rights, write to the address in our{" "}
           <a href="/terms">Terms of Service</a>.
@@ -327,10 +325,12 @@ export const faqData = [
   },
 ]
 
-export default function FAQSelector() {
-  const [selectedId, setSelectedId] = useState<string>(faqData[0].id)
+// `ids` is the list of questions to show (faqIds() in lib/help.ts leaves out Explore before it opens).
+export default function FAQSelector({ ids }: { ids: FaqId[] }) {
+  const faqs = faqData.filter((faq) => (ids as string[]).includes(faq.id))
+  const [selectedId, setSelectedId] = useState<string>(faqs[0]?.id ?? "")
 
-  const selectedFaq = faqData.find((faq) => faq.id === selectedId)
+  const selectedFaq = faqs.find((faq) => faq.id === selectedId)
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
@@ -338,7 +338,7 @@ export default function FAQSelector() {
       <div className="lg:w-1/3 flex flex-col gap-3">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">All Questions</h3>
         <div className="flex flex-col gap-2">
-          {faqData.map((faq) => (
+          {faqs.map((faq) => (
             <button
               key={faq.id}
               onClick={() => setSelectedId(faq.id)}
