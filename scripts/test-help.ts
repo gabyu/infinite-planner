@@ -65,4 +65,9 @@ assert.ok(text("components/help/steps.tsx").includes("list-decimal space-y-4 pl-
 // The menu's highlight starts left of the text: the offset sits on the scrolling box itself, or it gets clipped.
 assert.ok(text("components/help/chapter-menu.tsx").includes('<nav aria-label="Help chapters" className="text-sm lg:sticky lg:-ml-3 '))
 
+// Help is reached from the footer, just before Terms, not from the header.
+assert.ok(!text("components/site-header-client.tsx").includes('href="/help"'))
+assert.ok(text("components/site-footer.tsx").includes("<LegalLinks showHelp showCookiePreferences />"))
+assert.ok(/showHelp &&[\s\S]*href="\/help"[\s\S]*href="\/terms"/.test(text("components/legal-links.tsx")))
+
 console.log("help: all checks passed")
