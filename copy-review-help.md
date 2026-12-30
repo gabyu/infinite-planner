@@ -1,5 +1,7 @@
 # Copy review: help manual
 
+**Approved by Gab on 2026-12-30.** The statements listed under "Please check" have not been verified.
+
 All the text of the new `/help` pages, as rendered. Reply with your changes page by page, or approve as it stands. Explore is taken from the source, since the page does not exist until the library opens. Header and footer are not repeated.
 
 ## Please check: statements I could not verify
