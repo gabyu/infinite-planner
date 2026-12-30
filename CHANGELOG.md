@@ -7,6 +7,7 @@ All notable changes to Infinite Planner are documented here.
 ### Changed
 - **The help page is now a manual**: a contents page, one page per subject (import, Route Sketch, editor, dashboard, account, FAQ) with screenshots, and one guide each for computers, iPhone and iPad, and Android. An Explore chapter appears when the library opens.
 - `/faq` and `/how-it-works` lead to the new pages, and Help is also in the footer, so it can be reached on a phone.
+- Each help page has the list of chapters beside it (behind **All chapters** on a phone).
 
 ## 2026-12-30 (Convert on phones)
 

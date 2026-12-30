@@ -55,4 +55,11 @@ assert.ok(!text("lib/faq.ts").includes("Report this flight plan"))
 assert.ok(!text("components/faq-selector.tsx").includes("Report this flight plan"))
 assert.ok(page("explore").includes("<strong>Public</strong>"))
 
+// Every chapter carries the chapter menu, which marks the current one and follows the launch switch.
+assert.ok(text("components/help/help-shell.tsx").includes("<ChapterMenu current={slug} launched={launched}"))
+assert.ok(text("components/help/chapter-menu.tsx").includes("helpChapters(launched)"))
+assert.ok(text("components/help/chapter-menu.tsx").includes('aria-current={chapter.slug === current ? "page" : undefined}'))
+// The step numbers stay inside the text's left edge.
+assert.ok(text("components/help/steps.tsx").includes("list-decimal space-y-4 pl-7"))
+
 console.log("help: all checks passed")
