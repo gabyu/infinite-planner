@@ -62,4 +62,7 @@ assert.ok(text("components/help/chapter-menu.tsx").includes('aria-current={chapt
 // The step numbers stay inside the text's left edge.
 assert.ok(text("components/help/steps.tsx").includes("list-decimal space-y-4 pl-7"))
 
+// The menu's highlight starts left of the text: the offset sits on the scrolling box itself, or it gets clipped.
+assert.ok(text("components/help/chapter-menu.tsx").includes('<nav aria-label="Help chapters" className="text-sm lg:sticky lg:-ml-3 '))
+
 console.log("help: all checks passed")
