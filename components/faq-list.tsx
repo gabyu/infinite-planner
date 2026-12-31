@@ -1,17 +1,16 @@
-"use client"
-
-import { useState } from "react"
+import { ChevronDown } from "lucide-react"
 import { FAQ_TEXT, type FaqId } from "@/lib/faq"
 
-// FAQ data with consistent structure
-export const faqData = [
+// One column of native disclosures, rendered on the server: every answer is in the page for search engines and
+// find-in-page, and #id in the address opens that question.
+const faqData = [
   {
     id: "file-formats",
     question: FAQ_TEXT["file-formats"].question,
     answer: (
       <div className="space-y-4">
         <p>Infinite Planner currently supports KML files from two major flight tracking services:</p>
-        <ul className="list-disc list-inside space-y-2">
+        <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>FlightRadar24 KML files</strong> - The recorded track of one flight
           </li>
@@ -36,7 +35,7 @@ export const faqData = [
           simulator itself, not our tool.
         </p>
         <p>When your imported KML file contains more than 250 waypoints, our intelligent simplification algorithm:</p>
-        <ul className="list-disc list-inside space-y-2">
+        <ul className="list-disc space-y-2 pl-5">
           <li>Preserves critical waypoints like turns and altitude changes</li>
           <li>Maintains 20% of waypoints for departure operations</li>
           <li>Keeps 60% for en-route navigation</li>
@@ -55,7 +54,7 @@ export const faqData = [
           Our flight plans are highly accurate and based on real-world flight data from FlightRadar24 and FlightAware.
           However, there are some considerations:
         </p>
-        <ul className="list-disc list-inside space-y-2">
+        <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Coordinate Accuracy:</strong> We preserve the original GPS coordinates from the source data
           </li>
@@ -80,7 +79,7 @@ export const faqData = [
     answer: (
       <div className="space-y-4">
         <p>If you're having trouble importing your KML file, try these troubleshooting steps:</p>
-        <ol className="list-decimal list-inside space-y-2">
+        <ol className="list-decimal space-y-2 pl-5">
           <li>
             <strong>Check file format:</strong> Ensure your file has a .kml extension
           </li>
@@ -110,13 +109,13 @@ export const faqData = [
     answer: (
       <div className="space-y-4">
         <p>Once you've exported your flight plan as an FPL file, follow these steps to use it in Infinite Flight:</p>
-        <ol className="list-decimal list-inside space-y-2">
+        <ol className="list-decimal space-y-2 pl-5">
           <li>
             <strong>Save the FPL file:</strong> Download the .fpl file to your device
           </li>
           <li>
             <strong>Import to Infinite Flight:</strong>
-            <ul className="list-disc list-inside ml-4 mt-2 space-y-1">
+            <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>Open Infinite Flight</li>
               <li>Go to the Flight Plan section</li>
               <li>Tap "Import" or the folder icon</li>
@@ -149,10 +148,10 @@ export const faqData = [
         </p>
 
         <div>
-          <h4 className="font-semibold mb-2">
+          <h3 className="font-semibold mb-2">
             <strong>Using FlightAware (Free Option):</strong>
-          </h4>
-          <ol className="list-decimal list-inside space-y-2">
+          </h3>
+          <ol className="list-decimal space-y-2 pl-5">
             <li>
               Go to{" "}
               <a
@@ -171,9 +170,9 @@ export const faqData = [
         </div>
 
         <div>
-          <h4 className="font-semibold mb-2">
+          <h3 className="font-semibold mb-2">
             <strong>Example - Amsterdam to San Francisco flights:</strong>
-          </h4>
+          </h3>
           <p>
             Visit:{" "}
             <a
@@ -209,10 +208,10 @@ export const faqData = [
         </p>
 
         <div>
-          <h4 className="font-semibold mb-2">
+          <h3 className="font-semibold mb-2">
             <strong>On iOS / iPadOS:</strong>
-          </h4>
-          <ol className="list-decimal list-inside space-y-2">
+          </h3>
+          <ol className="list-decimal space-y-2 pl-5">
             <li>Open the Files app</li>
             <li>In settings, turn "Show All Filename Extensions" ON</li>
             <li>Rename the file and remove ".xml" so it ends only with .fpl</li>
@@ -220,10 +219,10 @@ export const faqData = [
         </div>
 
         <div>
-          <h4 className="font-semibold mb-2">
+          <h3 className="font-semibold mb-2">
             <strong>On Android:</strong>
-          </h4>
-          <ol className="list-decimal list-inside space-y-2">
+          </h3>
+          <ol className="list-decimal space-y-2 pl-5">
             <li>Save the file in a folder where Infinite Flight has permission to read</li>
             <li>Using a file manager, make sure the filename ends with .fpl</li>
           </ol>
@@ -238,17 +237,17 @@ export const faqData = [
     question: FAQ_TEXT["atc-compatible"].question,
     answer: (
       <div className="space-y-4">
-        <p>Yes, landing with ATC is absolutely fine — but it's important to know how Infinite Planner works.</p>
         <p>
-          The flight plan you import and edit is what matters, and it's{" "}
-          <strong>always your responsibility to follow ATC instruction and ATIS information</strong> in Infinite Flight,
-          especially in Expert and Training servers.
+          <strong>Infinite Flight's automatic ATC does not support custom flight plans.</strong> If you fly with it, we
+          strongly recommend applying an approach in Infinite Flight itself, from the flight plan menu. Export{" "}
+          <strong>Without arrival</strong> so your file stops before the arrival, then add the approach in the game.
         </p>
         <p>
-          If ATC wants a published approach, export <strong>Without arrival</strong> and add the STAR and approach in
-          Infinite Flight.
+          With human ATC, your plan is fine to fly. It is{" "}
+          <strong>always your responsibility to follow ATC instructions and ATIS information</strong>, especially on the
+          Expert and Training servers.
         </p>
-        <ul className="list-disc list-inside space-y-2">
+        <ul className="list-disc space-y-2 pl-5">
           <li>
             If you import a plan from a <strong>recent real-world flight</strong>, there's a very good chance it will
             remain valid when you fly it.
@@ -260,7 +259,7 @@ export const faqData = [
           <li>
             If <strong>approach frequency is active</strong>, ATC may require you to follow the published ATIS and the
             preferred arrival route. In this case, you'll need to amend your flight plan:
-            <ul className="list-disc list-inside ml-4 mt-2 space-y-1">
+            <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>
                 <strong>Remove waypoints</strong> that don't match the arrival route
               </li>
@@ -325,48 +324,38 @@ export const faqData = [
   },
 ]
 
+const GROUPS: { title: string; ids: FaqId[] }[] = [
+  { title: "Files and import", ids: ["file-formats", "waypoint-limit", "accuracy", "import-issue", "subscription"] },
+  { title: "In Infinite Flight", ids: ["export-usage", "fpl-import", "atc-compatible"] },
+  { title: "Explore", ids: ["explore", "download-import", "report"] },
+]
+
 // `ids` is the list of questions to show (faqIds() in lib/help.ts leaves out Explore before it opens).
-export default function FAQSelector({ ids }: { ids: FaqId[] }) {
-  const faqs = faqData.filter((faq) => (ids as string[]).includes(faq.id))
-  const [selectedId, setSelectedId] = useState<string>(faqs[0]?.id ?? "")
-
-  const selectedFaq = faqs.find((faq) => faq.id === selectedId)
-
+export function FaqList({ ids }: { ids: FaqId[] }) {
   return (
-    <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-      {/* Questions List */}
-      <div className="lg:w-1/3 flex flex-col gap-3">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">All Questions</h3>
-        <div className="flex flex-col gap-2">
-          {faqs.map((faq) => (
-            <button
-              key={faq.id}
-              onClick={() => setSelectedId(faq.id)}
-              className={`text-left px-4 py-3 rounded-lg transition-all duration-200 border-2 ${
-                selectedId === faq.id
-                  ? "border-primary bg-primary/10 text-gray-900 dark:text-gray-100"
-                  : "border-gray-200 dark:border-gray-700 bg-transparent text-gray-900 dark:text-gray-100 hover:border-gray-300 dark:hover:border-gray-600"
-              }`}
-            >
-              <p className="font-medium text-sm leading-tight">{faq.question}</p>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Answer Display */}
-      <div className="lg:w-2/3">
-        {selectedFaq && (
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-6 lg:p-8 shadow-sm border border-gray-200 dark:border-gray-700">
-            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-              {selectedFaq.question}
-            </h2>
-            <div className="prose prose-sm lg:prose-base prose-gray dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
-              {selectedFaq.answer}
+    <div className="max-w-3xl space-y-10">
+      {GROUPS.map((group) => {
+        const faqs = faqData.filter((faq) => (group.ids as string[]).includes(faq.id) && (ids as string[]).includes(faq.id))
+        if (faqs.length === 0) return null
+        return (
+          <section key={group.title}>
+            <h2 className="font-display mb-2 text-2xl font-semibold tracking-[-0.02em]">{group.title}</h2>
+            <div className="divide-y divide-gray-200 border-y border-gray-200 dark:divide-gray-800 dark:border-gray-800">
+              {faqs.map((faq) => (
+                <details key={faq.id} className="group">
+                  <summary className="flex cursor-pointer list-none items-center gap-2 py-4 font-medium hover:text-primary [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-gray-500 group-open:rotate-180" />
+                  </summary>
+                  <div id={faq.id} className="scroll-mt-24 pb-5 text-gray-700 dark:text-gray-300">
+                    {faq.answer}
+                  </div>
+                </details>
+              ))}
             </div>
-          </div>
-        )}
-      </div>
+          </section>
+        )
+      })}
     </div>
   )
 }
