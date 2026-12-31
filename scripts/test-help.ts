@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { faqIds, helpChapters, helpNeighbours, helpPath } from "../lib/help"
+import { FAQ_TEXT } from "../lib/faq"
 import { PAGES, pageJsonLd } from "../lib/seo"
 
 assert.equal(helpPath("devices/ios"), "/help/devices/ios")
@@ -52,7 +53,7 @@ assert.ok(page("import").includes("<GetKml"))
 assert.ok(!page("account").includes('["Drafts saved while you work"'))
 assert.ok(!page("dashboard").includes("exported this year"))
 assert.ok(!text("lib/faq.ts").includes("Report this flight plan"))
-assert.ok(!text("components/faq-selector.tsx").includes("Report this flight plan"))
+assert.ok(!text("components/faq-list.tsx").includes("Report this flight plan"))
 assert.ok(page("explore").includes("<strong>Public</strong>"))
 
 // Every chapter carries the chapter menu, which marks the current one and follows the launch switch.
@@ -69,5 +70,22 @@ assert.ok(text("components/help/chapter-menu.tsx").includes('<nav aria-label="He
 assert.ok(!text("components/site-header-client.tsx").includes('href="/help"'))
 assert.ok(text("components/site-footer.tsx").includes("<LegalLinks showHelp showCookiePreferences />"))
 assert.ok(/showHelp &&[\s\S]*href="\/help"[\s\S]*href="\/terms"/.test(text("components/legal-links.tsx")))
+
+// The FAQ is one column of native disclosures, rendered on the server: every answer is in the page for search
+// engines and find-in-page, and each has its own address (/help/faq#atc-compatible).
+const faqList = text("components/faq-list.tsx")
+assert.ok(!faqList.includes("use client"))
+assert.ok(faqList.includes("<details") && faqList.includes("id={faq.id}"))
+for (const id of Object.keys(FAQ_TEXT)) assert.ok(faqList.includes(`"${id}"`), `FAQ group for ${id}`)
+
+// Infinite Flight's automatic ATC does not follow custom plans: said wherever a pilot meets ATC.
+for (const file of [
+  "components/faq-list.tsx",
+  "lib/faq.ts",
+  "app/help/editor/page.tsx",
+  "components/help/open-in-infinite-flight.tsx",
+]) {
+  assert.match(text(file).replace(/\s+/g, " "), /automatic ATC does not support custom flight plans/, file)
+}
 
 console.log("help: all checks passed")

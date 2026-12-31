@@ -4,6 +4,15 @@
 
 All the text of the new `/help` pages, as rendered. Reply with your changes page by page, or approve as it stands. Explore is taken from the source, since the page does not exist until the library opens. Header and footer are not repeated.
 
+## Changes of 2026-12-31 (from Gab's feedback, wording to be reviewed)
+
+- FAQ, "Will ATC accept our custom flight plan?": "Infinite Flight's automatic ATC does not support custom flight plans. If you fly with it, we strongly recommend applying an approach in Infinite Flight itself, from the flight plan menu. Export Without arrival so your file stops before the arrival, then add the approach in the game." and "With human ATC, your plan is fine to fly. It is always your responsibility to follow ATC instructions and ATIS information, especially on the Expert and Training servers."
+- Adjust and export, "Without arrival": the same warning, then "To prepare for that, switch on Without arrival above the export button. [...]"
+- Device guides, last step: "Infinite Flight's automatic ATC does not support custom flight plans. If you fly with it, we strongly recommend applying an approach from the flight plan menu in Infinite Flight."
+- FAQ group headings: "Files and import", "In Infinite Flight", "Explore".
+
+The text below is the version approved on 2026-12-30.
+
 ## Please check: statements I could not verify
 
 | # | Statement | Where |

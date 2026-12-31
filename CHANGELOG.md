@@ -2,6 +2,12 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2026-12-31 (FAQ and automatic ATC)
+
+### Changed
+- **FAQ**: one column of questions grouped by subject, each opening in place with its own address, instead of the list and answer panel side by side.
+- **Automatic ATC**: the FAQ, the editor chapter and the device guides now say that Infinite Flight's automatic ATC does not support custom flight plans, and recommend applying an approach in the game.
+
 ## 2026-12-30 (help manual)
 
 ### Changed

@@ -17,6 +17,10 @@ export function OpenInInfiniteFlight({ file }: { file: string }) {
         </Step>
         <Step title="Check the plan before you fly">
           <p>Look over the waypoints and altitudes, then add the runways and procedures ATC asks for.</p>
+          <p>
+            Infinite Flight's automatic ATC does not support custom flight plans. If you fly with it, we strongly
+            recommend applying an approach from the flight plan menu in Infinite Flight.
+          </p>
         </Step>
       </Steps>
     </>

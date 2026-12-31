@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import FAQSelector from "@/components/faq-selector"
+import { FaqList } from "@/components/faq-list"
 import { HelpShell } from "@/components/help/help-shell"
 import { JsonLd } from "@/components/seo/json-ld"
 import { faqIds } from "@/lib/help"
@@ -13,9 +13,9 @@ export default async function FaqPage() {
   const launched = await getLibraryLaunched().catch(() => false)
 
   return (
-    <HelpShell slug="faq" intro="Quick answers, then what to check when something does not work." wide>
+    <HelpShell slug="faq" intro="Quick answers, then what to check when something does not work.">
       <JsonLd data={pageJsonLd("help/faq", launched)} />
-      <FAQSelector ids={faqIds(launched)} />
+      <FaqList ids={faqIds(launched)} />
 
       <section className="mt-12 max-w-3xl space-y-3" aria-labelledby="troubleshooting">
         <h2 id="troubleshooting" className="font-display text-2xl font-semibold tracking-[-0.02em]">
