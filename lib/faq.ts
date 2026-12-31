@@ -1,4 +1,4 @@
-// The Help page's questions as plain text: the single source for the FAQ's questions (components/faq-selector.tsx
+// The Help page's questions as plain text: the single source for the FAQ's questions (components/faq-list.tsx
 // renders the rich answers) and for the FAQPage structured data, which needs text, not JSX. When an answer
 // changes in the selector, change its summary here too.
 export const FAQ_TEXT = {
@@ -40,7 +40,7 @@ export const FAQ_TEXT = {
   "atc-compatible": {
     question: "Will ATC accept our custom flight plan?",
     answer:
-      "Yes, you can land with ATC. Always follow ATC instructions and the ATIS. A plan from a recent real flight usually stays valid; if approach is active, replace the final waypoints with the arrival route ATC gives you.",
+      "Infinite Flight's automatic ATC does not support custom flight plans: with it, we strongly recommend applying an approach in Infinite Flight, from the flight plan menu. With human ATC, your plan is fine to fly; always follow ATC instructions and the ATIS.",
   },
   explore: {
     question: "What is Explore, and who can see my flight plans?",

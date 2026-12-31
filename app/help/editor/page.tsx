@@ -91,9 +91,13 @@ export default async function EditorHelpPage() {
 
       <h2>Without arrival</h2>
       <p>
-        When ATC in Infinite Flight wants a published approach, switch on <strong>Without arrival</strong> above the
-        export button. The downloaded file stops before the arrival, so you can add the STAR and approach in Infinite
-        Flight. You can move the cut point. Your saved plan keeps the whole route.
+        Infinite Flight's automatic ATC does not support custom flight plans. If you fly with it, we strongly recommend
+        applying an approach in Infinite Flight itself, from the flight plan menu.
+      </p>
+      <p>
+        To prepare for that, switch on <strong>Without arrival</strong> above the export button. The downloaded file stops
+        before the arrival, so you can add the STAR and approach in Infinite Flight. You can move the cut point. Your
+        saved plan keeps the whole route.
       </p>
 
       <h2>Export</h2>
