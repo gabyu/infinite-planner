@@ -82,6 +82,8 @@ CREATE TABLE profiles (
   `admin_recent_activity(limit)` (latest exported plans with the author's Discord name, for the Activity feed; `20261014000000_admin_recent_activity.sql`) and `admin_flight_export_times(since)`
   (one timestamp per exported flight plan, for the activity heatmap, bucketed per day in the
   admin's own timezone in the browser). The public key still can't read `flight_statistics`.
+- **Sign-in methods**: `admin_list_users` also returns the providers of each account's `auth.identities` (provider names only), for
+  the Sign-in column of Admin → Users (`20270101000100_admin_list_users_sign_in.sql`).
 - **Promoting a Discord account**: "Create admin" detects an email that already belongs to a Discord account
   (`admin_lookup_user(email)`, executable by the service role only, from
   `20261002000100_admin_lookup_user.sql`) and offers to promote it. Promotion sets a temporary password

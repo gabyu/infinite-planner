@@ -10,6 +10,16 @@ export function greetingName(identities: Identity[] | undefined, profileName: st
   return discord?.custom_claims?.global_name ?? discord?.full_name ?? profileName
 }
 
+// How an account can sign in, for the admin Users list: the providers of its auth identities (admin_list_users).
+// Connected methods, not the one used for the current session.
+export function signInMethods(providers: string[] | null | undefined): string {
+  const methods = [
+    providers?.includes("discord") && "Discord",
+    providers?.includes("custom:infinite-flight") && "Infinite Flight",
+  ].filter(Boolean)
+  return methods.join(" · ") || "—"
+}
+
 // The name an account gets before its pilot chooses one (see sync_oauth_profile in the migrations).
 export const isDefaultPublicName = (name: string) => /^Pilot [0-9a-f]{6}$/i.test(name)
 
