@@ -7,6 +7,11 @@ All notable changes to Infinite Planner are documented here.
 ### Added
 - **Admin, Users**: a Sign-in column shows with icons whether each account uses Discord, Infinite Flight (∞) or both. Needs migration `20270101000100`.
 
+## Unreleased (Explore front editor)
+
+### Changed
+- **Admin, Explore**: pinning, unpinning, reordering and notes now change the screen at once, and one Save button writes the whole selection. Needs migration `20270101000200`.
+
 ## Unreleased (Explore pick order)
 
 ### Fixed
