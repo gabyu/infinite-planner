@@ -63,7 +63,8 @@ pnpm test:<name>         # route-phases, runway-choice, runway-wind, weather, pr
 `PROD_ROLLOUT.local.md`, `PROD_MIGRATIONS*.local.sql`, `RELEASE_*.local.md` (per-feature release notes,
 useful history), `test-kml/`. Treat the `.local.md` files as sensitive.
 
-## Status (2027-01-01, confirm with Gab before assuming anything is live)
+## Status (2027-01-02, confirm with Gab before assuming anything is live)
+- Released 2027-01-02: Admin Explore edits the front on screen with one Save (migration `20270101000200` on both).
 - Admin Users sign-in column and Explore pin-order fix released to production 2027-01-01 (Gab ran migrations `20270101000000` and `20270101000100` on prod).
 - Help manual, Help in the footer and Convert phone fix released to production 2026-12-30; single-column FAQ and automatic ATC warning on 2026-12-31. Still to take: account, dashboard and Infinite Flight app screenshots; statements listed in `copy-review-help.md` unverified.
 - Infinite Flight sign-in live since 2026-12-29 (`NEXT_PUBLIC_IF_LOGIN_ENABLED`, migrations on both). Stores only the account link (scope `openid`). The public-name box for Infinite Flight-only pilots was never seen live.

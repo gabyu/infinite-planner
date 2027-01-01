@@ -2,6 +2,11 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2027-01-02 (Explore front editor)
+
+### Changed
+- **Admin, Explore**: pinning, unpinning, reordering and notes now change the screen at once, and one Save button writes the whole selection. Needs migration `20270101000200`.
+
 ## 2027-01-01 (admin sign-in column)
 
 ### Added
