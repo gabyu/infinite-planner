@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input"
 import { RoleTag } from "@/components/admin/role-tag"
 import { LocalDate } from "@/components/admin/local-date"
 import { ADMIN_BASE, getSessionContext } from "@/lib/admin/auth"
-import { signInMethods } from "@/lib/auth/names"
+import { SignInIcons } from "@/components/admin/sign-in-icons"
 
 const PAGE_SIZE = 25
 
@@ -150,7 +150,7 @@ export async function UsersSection({
           <TableHeader>
             <TableRow>
               {header("name", "User")}
-              <TableHead className="w-44">Sign-in</TableHead>
+              <TableHead className="w-20">Sign-in</TableHead>
               {header("signed_up", "Signed up", "w-32")}
               {header("exported", "Exported", "w-28")}
               {header("drafts", "Drafts", "w-24")}
@@ -180,7 +180,9 @@ export async function UsersSection({
                     <RoleTag role={user.role} />
                   </div>
                 </TableCell>
-                <TableCell className="whitespace-nowrap text-muted-foreground">{signInMethods(user.providers)}</TableCell>
+                <TableCell className="whitespace-nowrap text-muted-foreground">
+                  <SignInIcons providers={user.providers} />
+                </TableCell>
                 <TableCell className="text-muted-foreground">
                   <LocalDate iso={user.created_at} timezone={timezone} />
                 </TableCell>

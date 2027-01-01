@@ -5,7 +5,7 @@ All notable changes to Infinite Planner are documented here.
 ## Unreleased (admin sign-in column)
 
 ### Added
-- **Admin, Users**: a Sign-in column says whether each account uses Discord, Infinite Flight or both. Needs migration `20270101000100`.
+- **Admin, Users**: a Sign-in column shows with icons whether each account uses Discord, Infinite Flight (∞) or both. Needs migration `20270101000100`.
 
 ## 2026-12-31 (FAQ and automatic ATC)
 
