@@ -2,12 +2,12 @@
 
 All notable changes to Infinite Planner are documented here.
 
-## Unreleased (Explore front editor)
+## 2027-01-02 (Explore front editor)
 
 ### Changed
 - **Admin, Explore**: pinning, unpinning, reordering and notes now change the screen at once, and one Save button writes the whole selection. Needs migration `20270101000200`.
 
-## Unreleased (Explore pick order)
+## 2027-01-02 (Explore pick order)
 
 ### Fixed
 - **Admin, Explore**: the arrows that reorder the pinned plans now work after a pinned plan has been deleted (migration `20270101000000_explore_pick_order.sql`).
