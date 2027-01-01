@@ -1,7 +1,7 @@
 // Run with `pnpm test:if-login`. Plain asserts: the project has no test runner.
 import assert from "node:assert/strict"
 import { parseProvider, signInPagePath, supabaseProviderId } from "@/lib/auth/providers"
-import { checkPublicName, greetingName, isDefaultPublicName } from "@/lib/auth/names"
+import { checkPublicName, greetingName, isDefaultPublicName, signInMethods } from "@/lib/auth/names"
 import { canDiscard } from "@/lib/auth/duplicate-account"
 import { safeNextPath } from "@/lib/safe-redirect"
 import { ifOpenIdConfiguration as oidc } from "@/lib/auth/if-discovery"
@@ -64,4 +64,12 @@ for (const bad of ["", " ", "A", "x".repeat(33), "Infinite Planner admin", "ADMI
   assert.ok("error" in checkPublicName(bad), JSON.stringify(bad))
 assert.equal(isDefaultPublicName("Pilot 1a2b3c"), true)
 assert.equal(isDefaultPublicName("Ana B"), false)
+
+// The admin Users list says how each account can sign in, Discord first whatever the database's order.
+assert.equal(signInMethods(["discord"]), "Discord")
+assert.equal(signInMethods(["custom:infinite-flight"]), "Infinite Flight")
+assert.equal(signInMethods(["custom:infinite-flight", "discord"]), "Discord · Infinite Flight")
+// An admin's e-mail login is not one of the two, and the column is absent until the migration is applied.
+assert.equal(signInMethods(["email", "discord"]), "Discord")
+for (const none of [[], ["email"], null, undefined]) assert.equal(signInMethods(none), "—", JSON.stringify(none))
 console.log("if-login: ok")
