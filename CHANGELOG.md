@@ -2,6 +2,16 @@
 
 All notable changes to Infinite Planner are documented here.
 
+## 2027-01-01 (admin sign-in column)
+
+### Added
+- **Admin, Users**: a Sign-in column shows with icons whether each account uses Discord, Infinite Flight (∞) or both. Needs migration `20270101000100`.
+
+## 2027-01-01 (Explore pick order)
+
+### Fixed
+- **Admin, Explore**: the arrows that reorder the pinned plans now work after a pinned plan has been deleted (migration `20270101000000_explore_pick_order.sql`).
+
 ## 2026-12-31 (FAQ and automatic ATC)
 
 ### Changed

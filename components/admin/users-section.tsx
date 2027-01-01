@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { RoleTag } from "@/components/admin/role-tag"
 import { LocalDate } from "@/components/admin/local-date"
 import { ADMIN_BASE, getSessionContext } from "@/lib/admin/auth"
+import { SignInIcons } from "@/components/admin/sign-in-icons"
 
 const PAGE_SIZE = 25
 
@@ -37,6 +38,7 @@ interface UserRow {
   share_downloads: number
   last_active: string | null
   total_count: number
+  providers?: string[] // missing until 20270101000100 is applied
 }
 
 function usersHref(params: { page?: number; q: string; sort: SortKey; dir: SortDir }) {
@@ -51,7 +53,7 @@ function usersHref(params: { page?: number; q: string; sort: SortKey; dir: SortD
   return `${ADMIN_BASE}${qs ? `?${qs}` : ""}#members`
 }
 
-// Discord accounts with their flight activity. Search, sorting and paging all happen in the
+// Member accounts with their sign-in methods and flight activity. Search, sorting and paging all happen in the
 // admin_list_users SQL function and are driven by the URL, so this page needs no client JS.
 export async function UsersSection({
   page,
@@ -148,6 +150,7 @@ export async function UsersSection({
           <TableHeader>
             <TableRow>
               {header("name", "User")}
+              <TableHead className="w-20">Sign-in</TableHead>
               {header("signed_up", "Signed up", "w-32")}
               {header("exported", "Exported", "w-28")}
               {header("drafts", "Drafts", "w-24")}
@@ -158,7 +161,7 @@ export async function UsersSection({
           <TableBody>
             {users.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={7} className="py-10 text-center text-muted-foreground">
                   {q ? `No user matches "${q}".` : "No one has signed in yet."}
                 </TableCell>
               </TableRow>
@@ -176,6 +179,9 @@ export async function UsersSection({
                     <span className="font-medium">{user.discord_username ?? "Unknown"}</span>
                     <RoleTag role={user.role} />
                   </div>
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-muted-foreground">
+                  <SignInIcons providers={user.providers} />
                 </TableCell>
                 <TableCell className="text-muted-foreground">
                   <LocalDate iso={user.created_at} timezone={timezone} />
